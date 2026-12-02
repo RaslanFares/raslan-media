@@ -1,0 +1,393 @@
+/* =========================================================
+   THE CAMERA JOURNEY — LONGITUDINAL FULLSCREEN VIDEO TRACK
+   Sticky 100vw x 100vh canvas stays full-bleed edge-to-edge
+   while 5 vertical storytelling chapters scroll naturally over it!
+   ========================================================= */
+.camera-journey-track {
+  position: relative;
+  width: 100%;
+  background-color: var(--bg-stage);
+}
+
+.camera-sticky-viewport {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  background-color: var(--bg-stage);
+  overflow: hidden;
+  z-index: 1;
+}
+
+.cinema-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: var(--z-canvas);
+  display: block;
+}
+
+.cinema-fallback-video {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Gentle radial contrast protection ONLY near outer framing */
+.cinema-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-vignette);
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(5, 6, 10, 0.28) 0%, transparent 18%, transparent 78%, rgba(5, 6, 10, 0.48) 100%),
+    radial-gradient(circle at 50% 50%, transparent 52%, rgba(5, 6, 10, 0.36) 100%);
+}
+
+/* Translucent Micro-HUD Floating Inside Corner (Zero White Bars Eating Video!) */
+.cinema-micro-hud {
+  position: absolute;
+  bottom: 1rem;
+  inset-inline: var(--container-pad);
+  z-index: var(--z-hud);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.cinema-micro-hud.is-visible {
+  opacity: 1;
+}
+
+.cinema-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.34rem 0.8rem;
+  border-radius: 999px;
+  background: rgba(5, 6, 10, 0.52);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: #f8fafc;
+}
+
+.cinema-micro-hud.is-visible .cinema-status-pill,
+.cinema-micro-hud.is-visible .cinema-chapters-rail {
+  pointer-events: auto;
+}
+
+.cinema-rec-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--brand-orange);
+  box-shadow: 0 0 8px var(--brand-orange);
+}
+
+.cinema-chapter-code {
+  color: #38bdf8;
+  font-weight: 700;
+}
+
+.cinema-timecode {
+  color: #cbd5e1;
+  padding-inline-start: 0.45rem;
+  border-inline-start: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.cinema-chapters-rail {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+}
+
+.chapter-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.28rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(5, 6, 10, 0.48);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  color: #cbd5e1;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.25s ease, color 0.25s ease, background-color 0.25s ease;
+}
+
+.chapter-pill:hover,
+.chapter-pill.is-active {
+  color: #ffffff;
+  border-color: #38bdf8;
+  background: rgba(0, 102, 255, 0.55);
+}
+
+.chapter-pill__name {
+  display: none;
+}
+
+/* 2px Chromatic Progress Hairline at Very Bottom Edge */
+.cinema-progress-track {
+  position: absolute;
+  bottom: 0;
+  inset-inline: 0;
+  height: 3px;
+  z-index: var(--z-hud);
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.cinema-progress-fill {
+  width: 100%;
+  height: 100%;
+  transform-origin: left center;
+  transform: scaleX(0);
+  background: var(--grad-prism);
+}
+
+html[dir='rtl'] .cinema-progress-fill {
+  transform-origin: right center;
+}
+
+/* =========================================================
+   LONGITUDINAL SCROLLING CHAPTERS OVER THE STICKY VIDEO
+   Borderless Editorial Typography in Varied Positions
+   ========================================================= */
+.journey-chapters {
+  position: relative;
+  z-index: 3;
+  margin-top: -100vh;
+  margin-top: -100dvh;
+  pointer-events: none;
+}
+
+.journey-chapter {
+  position: relative;
+  width: 100%;
+  padding: 2.5rem var(--container-pad) clamp(6rem, 16vh, 9.5rem);
+  display: block;
+}
+
+/* Scene 1 fits completely above the fold under the 64px flow header on initial load */
+.journey-chapter[data-scene='1'] {
+  min-height: calc(100vh - 64px);
+  min-height: calc(100dvh - 64px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  padding-top: 2rem;
+  padding-bottom: clamp(4.8rem, 10.5vh, 6.8rem);
+}
+
+/* Generous proportional vertical chapters aligned with film cadence — slow, deliberate scroll
+   so visitors linger on each scene before the chapter scrolls cleanly out of view */
+.journey-chapter[data-scene='2'],
+.journey-chapter[data-scene='3'],
+.journey-chapter[data-scene='4'] {
+  padding-bottom: clamp(22rem, 50vh, 32rem);
+}
+
+.journey-chapter[data-scene='2'] {
+  min-height: 235vh;
+}
+
+.journey-chapter[data-scene='3'] {
+  min-height: 215vh;
+}
+
+.journey-chapter[data-scene='4'] {
+  min-height: 235vh;
+}
+
+.journey-chapter[data-scene='5'] {
+  min-height: 190vh;
+  padding-bottom: clamp(16rem, 36vh, 24rem);
+}
+
+.journey-chapter__copy {
+  max-width: min(440px, 84vw);
+  pointer-events: auto;
+}
+
+.journey-chapter[data-scene='2'] .journey-chapter__copy {
+  position: sticky;
+  top: clamp(4.2rem, 10vh, 5.5rem);
+  margin-inline-end: auto;
+  text-align: start;
+}
+
+.journey-chapter[data-scene='3'] .journey-chapter__copy {
+  position: sticky;
+  top: clamp(20rem, 48vh, 28rem);
+  margin-inline-start: auto;
+  text-align: end;
+}
+
+.journey-chapter[data-scene='4'] .journey-chapter__copy {
+  position: sticky;
+  top: clamp(13rem, 32vh, 20rem);
+  margin-inline-end: auto;
+  text-align: start;
+}
+
+.journey-chapter[data-scene='5'] .journey-chapter__copy {
+  position: sticky;
+  top: clamp(8.5rem, 23vh, 14rem);
+  max-width: min(640px, 88vw);
+  margin-inline: auto;
+  text-align: center;
+}
+
+.cinema-beat__kicker {
+  margin: 0 0 0.28rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #fbbf24;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.96);
+}
+
+html[lang='ar'] .cinema-beat__kicker {
+  font-family: var(--font-sans);
+  letter-spacing: 0.02em;
+}
+
+.cinema-beat__headline {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.22rem, 2.05vw, 1.85rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  color: #ffffff;
+  text-shadow: 0 3px 18px rgba(0, 0, 0, 0.95), 0 1px 4px rgba(0, 0, 0, 0.98);
+}
+
+html[lang='ar'] .cinema-beat__headline {
+  letter-spacing: 0;
+  line-height: 1.28;
+  font-size: clamp(1.3rem, 2.25vw, 2.02rem);
+}
+
+.cinema-beat__subline {
+  margin: 0.45rem 0 0;
+  font-size: clamp(0.84rem, 1.05vw, 0.95rem);
+  font-weight: 500;
+  line-height: 1.5;
+  color: #f1f5f9;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.96), 0 1px 3px rgba(0, 0, 0, 0.98);
+  max-width: 46ch;
+}
+
+.journey-chapter[data-scene='3'] .cinema-beat__subline {
+  margin-inline-start: auto;
+}
+
+.journey-chapter[data-scene='5'] .cinema-beat__subline {
+  margin-inline: auto;
+}
+
+.chapter-inline-links {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 0.9rem;
+}
+
+.chapter-link-subtle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #38bdf8;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.96);
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.chapter-link-subtle:hover {
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.cinema-mode-note {
+  position: absolute;
+  top: 0.85rem;
+  inset-inline-start: var(--container-pad);
+  z-index: var(--z-hud);
+  padding: 0.42rem 0.85rem;
+  border-radius: 999px;
+  background: rgba(11, 18, 38, 0.88);
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  font-size: 0.75rem;
+  color: #f8fafc;
+}
+
+/* Reduced Motion Simplification */
+.camera-journey-track.is-reduced-motion .journey-chapter {
+  min-height: 75vh;
+}
+
+@media (min-width: 1120px) {
+  .chapter-pill__name {
+    display: inline;
+    font-family: var(--font-sans);
+    font-size: 0.7rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .cinema-micro-hud {
+    bottom: 0.75rem;
+    inset-inline: 0.85rem;
+  }
+  .cinema-timecode {
+    display: none;
+  }
+  .journey-chapter {
+    padding-inline: 1rem;
+    padding-bottom: 8.5rem;
+  }
+  .journey-chapter[data-scene='1'] {
+    padding-bottom: clamp(7.2rem, 15vh, 9.2rem);
+  }
+  .journey-chapter[data-scene='2'] .journey-chapter__copy {
+    top: clamp(4.2rem, 9vh, 5rem);
+  }
+  .journey-chapter[data-scene='3'] .journey-chapter__copy {
+    top: clamp(14rem, 32vh, 19rem);
+    margin-inline-start: 0;
+    text-align: start;
+  }
+  .journey-chapter[data-scene='4'] .journey-chapter__copy {
+    top: clamp(11rem, 25vh, 15rem);
+  }
+  .journey-chapter[data-scene='5'] .journey-chapter__copy {
+    top: clamp(8rem, 20vh, 12rem);
+    margin-inline: auto;
+    text-align: center;
+  }
+  .journey-chapter[data-scene='3'] .cinema-beat__subline {
+    margin-inline-start: 0;
+  }
+  .cinema-beat__headline {
+    font-size: clamp(1.15rem, 4.8vw, 1.48rem);
+  }
+}

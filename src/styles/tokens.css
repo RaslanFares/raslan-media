@@ -1,0 +1,64 @@
+:root {
+  /* RASLAN MEDIA — Studio Light Theme With Official 3D Emblem Accents */
+  --bg-cinema: #f8fafc;
+  --bg-surface: #ffffff;
+  --bg-band: #edf2f8;
+  --bg-navy: #0b1226;
+  --bg-stage: #05060a;
+
+  /* Official Brand Prism Colors */
+  --brand-blue: #0066ff;
+  --brand-cyan: #00d4ff;
+  --brand-orange: #ff6b00;
+  --brand-gold: #ffc400;
+  --brand-magenta: #ff0099;
+  --brand-purple: #6b00d7;
+
+  /* Accessible Ink Colors on Light Background (WCAG AA/AAA) */
+  --text-primary: #0b1226;
+  --text-secondary: #334155;
+  --text-muted: #52607a;
+  --ink-blue: #0057e7;
+  --ink-cyan: #0277bd;
+  --ink-orange: #d94e00;
+  --ink-gold: #b45309;
+  --ink-magenta: #c20078;
+
+  /* Light Surfaces Borders */
+  --border-subtle: rgba(11, 18, 38, 0.09);
+  --border-strong: rgba(11, 18, 38, 0.18);
+  --border-cyan: rgba(2, 119, 189, 0.4);
+
+  /* Signature Subtle Gradients */
+  --grad-prism: linear-gradient(120deg, var(--brand-cyan) 0%, var(--brand-blue) 32%, var(--brand-orange) 68%, var(--brand-magenta) 100%);
+  --grad-navy: linear-gradient(135deg, #0b1226 0%, #0f2557 58%, #1f1b4d 100%);
+
+  /* Refined Editorial Typography (Compact, Clean, Bilingual) */
+  --font-display: 'Outfit', 'Plus Jakarta Sans', 'IBM Plex Sans Arabic', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Plus Jakarta Sans', 'IBM Plex Sans Arabic', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Layout & Spacing */
+  --container-max: 1360px;
+  --container-pad: clamp(1.25rem, 4vw, 3.25rem);
+  --header-height: 74px;
+  --section-pad: clamp(4rem, 7.5vw, 7rem);
+
+  /* Motion */
+  --ease-cinema: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Layering */
+  --z-canvas: 1;
+  --z-vignette: 2;
+  --z-overlays: 4;
+  --z-hud: 6;
+  --z-header: 50;
+  --z-drawer: 60;
+  --z-modal: 80;
+  --z-loader: 100;
+}
+
+html[lang='ar'] {
+  --font-display: 'Cairo', 'IBM Plex Sans Arabic', system-ui, sans-serif;
+  --font-sans: 'IBM Plex Sans Arabic', 'Cairo', 'Tahoma', system-ui, sans-serif;
+}

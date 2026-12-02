@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>لوحة التحكم والـ SEO | رسلان ميديا</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/favicon-32.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #070b18;
+      --surface: #0f172a;
+      --card: #131d36;
+      --border: rgba(255,255,255,0.09);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --blue: #0066ff;
+      --cyan: #00d4ff;
+      --green: #10b981;
+      --amber: #f59e0b;
+      --red: #ef4444;
+    }
+    body { font-family: 'IBM Plex Sans Arabic', 'Cairo', system-ui, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+      padding: 14px 26px; background: var(--surface); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 40;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand img { width: 42px; height: auto; }
+    .brand h1 { font-family: 'Cairo', sans-serif; font-size: 1.15rem; font-weight: 800; }
+    .brand span { font-size: 0.78rem; color: var(--cyan); display: block; }
+    .top-actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 7px; padding: 9px 15px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--card); color: var(--text); font-weight: 600; font-size: 0.88rem;
+      cursor: pointer; text-decoration: none; transition: opacity .2s, transform .12s;
+    }
+    .btn:hover { opacity: 0.92; }
+    .btn:disabled { opacity: 0.55; cursor: wait; }
+    .btn-primary { background: linear-gradient(120deg, var(--blue), #0095ff); border-color: transparent; }
+    .btn-success { background: #059669; border-color: transparent; }
+    .btn-amber { background: #d97706; border-color: transparent; }
+    .btn-danger { background: rgba(239,68,68,0.2); border-color: rgba(239,68,68,0.45); color: #fecaca; }
+    .wrap { max-width: 1320px; margin: 0 auto; padding: 24px 20px 60px; }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-bottom: 24px; }
+    .stat { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 18px 20px; }
+    .stat-label { font-size: 0.84rem; color: var(--muted); margin-bottom: 6px; }
+    .stat-val { font-family: 'Cairo', sans-serif; font-size: 1.85rem; font-weight: 800; color: #fff; }
+    .stat-sub { font-size: 0.78rem; color: var(--cyan); margin-top: 4px; }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; border-bottom: 1px solid var(--border); padding-bottom: 12px; }
+    .tab-btn {
+      padding: 9px 16px; border-radius: 10px; border: 1px solid var(--border); background: transparent; color: var(--muted);
+      font-weight: 700; cursor: pointer; font-size: 0.9rem;
+    }
+    .tab-btn.is-active { background: var(--blue); color: #fff; border-color: transparent; }
+    .panel { display: none; }
+    .panel.is-active { display: block; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 20px; margin-bottom: 20px; }
+    .card-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+    .card-head h2 { font-family: 'Cairo', sans-serif; font-size: 1.15rem; }
+    .toolbar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    input, select, textarea {
+      background: #070b18; border: 1px solid var(--border); color: #fff; border-radius: 10px; padding: 10px 12px; font-size: 0.92rem;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th, td { padding: 11px 12px; text-align: right; border-bottom: 1px solid var(--border); vertical-align: middle; }
+    th { color: var(--muted); font-weight: 700; background: rgba(255,255,255,0.02); }
+    .pill { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 0.76rem; font-weight: 700; }
+    .pill-pending { background: rgba(245,158,11,0.18); color: #fcd34d; }
+    .pill-published { background: rgba(16,185,129,0.18); color: #6ee7b7; }
+    .pill-generating { background: rgba(0,212,255,0.18); color: #67e8f9; }
+    .pill-landing { background: rgba(0,102,255,0.25); color: #93c5fd; }
+    .toast {
+      position: fixed; bottom: 24px; left: 24px; z-index: 90; padding: 12px 18px; border-radius: 12px;
+      background: #0f172a; border: 1px solid var(--cyan); color: #fff; box-shadow: 0 14px 40px rgba(0,0,0,0.5);
+      display: none; max-width: 420px; font-size: 0.9rem;
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+    .preview-box { background: #fff; color: #0b1226; border-radius: 14px; padding: 24px; max-height: 520px; overflow-y: auto; line-height: 1.85; }
+    .table-wrap { overflow-x: auto; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="/assets/brand/logo-mark.webp" alt="RASLAN MEDIA" />
+      <div>
+        <h1>لوحة تحكم رسلان ميديا</h1>
+        <span>raslanmedia.raslans.net · AI SEO &amp; Indexing Engine</span>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button id="btn-run-cron" class="btn btn-primary" type="button"><i class="fas fa-bolt"></i> تشغيل التوليد والأرشفة الآن</button>
+      <a href="/sitemap.xml" target="_blank" class="btn"><i class="fas fa-sitemap"></i> Sitemap</a>
+      <a href="/blog.html" target="_blank" class="btn"><i class="fas fa-globe"></i> المدونة</a>
+      <button id="btn-logout" class="btn btn-danger" type="button"><i class="fas fa-sign-out-alt"></i> خروج</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="stats">
+      <div class="stat">
+        <div class="stat-label">المقالات المنشورة (Dynamic)</div>
+        <div class="stat-val" id="stat-articles">-</div>
+        <div class="stat-sub">+ 8 أدلة خدمات أساسية ثنائية اللغة</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">صفحات الهبوط (كل 24 ساعة)</div>
+        <div class="stat-val" id="stat-landings">-</div>
+        <div class="stat-sub" id="stat-next-landing">جاري التحميل...</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">كلمات قيد الانتظار</div>
+        <div class="stat-val" id="stat-pending">-</div>
+        <div class="stat-sub" id="stat-total-kw">من إجمالي - كلمة</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">المؤرشفات الحية (Index Log)</div>
+        <div class="stat-val" id="stat-indexed">-</div>
+        <div class="stat-sub">Google + Bing + IndexNow + Yandex</div>
+      </div>
+    </section>
+
+    <div class="tabs">
+      <button class="tab-btn is-active" data-tab="keywords"><i class="fas fa-key"></i> الكلمات المفتاحية</button>
+      <button class="tab-btn" data-tab="generator"><i class="fas fa-wand-magic-sparkles"></i> توليد فوري ونشر</button>
+      <button class="tab-btn" data-tab="posts"><i class="fas fa-newspaper"></i> المقالات وصفحات الهبوط</button>
+      <button class="tab-btn" data-tab="logs"><i class="fas fa-clipboard-list"></i> سجل الكرون والأرشفة</button>
+    </div>
+
+    <!-- TAB 1: KEYWORDS -->
+    <section id="tab-keywords" class="panel is-active">
+      <div class="card">
+        <div class="card-head">
+          <h2>إدارة كلمات الإنتاج المرئي والسينمائي</h2>
+          <div class="toolbar">
+            <button id="btn-seed" class="btn btn-success" type="button"><i class="fas fa-seedling"></i> إضافة كلمات البداية</button>
+            <button id="btn-discover" class="btn btn-primary" type="button"><i class="fas fa-robot"></i> اكتشاف بالذكاء الاصطناعي (GPT-OSS-120B)</button>
+            <button id="btn-dataforseo" class="btn btn-amber" type="button"><i class="fas fa-chart-bar"></i> جلب من DataForSEO</button>
+            <button id="btn-gsc-sync" class="btn" type="button"><i class="fab fa-google"></i> مزامنة Search Console</button>
+          </div>
+        </div>
+        <form id="add-kw-form" class="toolbar" style="margin-bottom:16px;">
+          <input id="new-kw" type="text" placeholder="أضف كلمة مفتاحية جديدة (مثلاً: شركة تصوير إعلانات تجارية في التجمع)" style="flex:1;min-width:260px;" required />
+          <select id="new-type">
+            <option value="article">مقال ثنائي اللغة (5 مراحل)</option>
+            <option value="landing">صفحة هبوط</option>
+          </select>
+          <select id="new-cluster">
+            <option value="cinematic-production">الإنتاج السينمائي</option>
+            <option value="commercial-video-production">الفيديو الإعلاني</option>
+            <option value="social-media-content-production">الريلز والسوشيال</option>
+            <option value="commercial-photography">التصوير التجاري والمنتجات</option>
+            <option value="ai-video-production">الفيديو بالذكاء الاصطناعي</option>
+            <option value="professional-video-editing">المونتاج وتصحيح الألوان</option>
+            <option value="brand-campaign-production">الحملات والبودكاست</option>
+          </select>
+          <button class="btn btn-primary" type="submit"><i class="fas fa-plus"></i> إضافة</button>
+        </form>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>الكلمة المفتاحية</th>
+                <th>النوع</th>
+                <th>السوق</th>
+                <th>المصدر</th>
+                <th>الحالة</th>
+                <th>إجراء</th>
+              </tr>
+            </thead>
+            <tbody id="kw-tbody">
+              <tr><td colspan="7" style="text-align:center;color:#94a3b8;">جاري التحميل...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: GENERATOR -->
+    <section id="tab-generator" class="panel">
+      <div class="card">
+        <div class="card-head">
+          <h2>مولد المقالات وصفحات الهبوط الفوري (openai/gpt-oss-120b)</h2>
+        </div>
+        <div class="grid-2" style="margin-bottom:16px;">
+          <input id="gen-kw" type="text" placeholder="اكتب الكلمة المفتاحية المستهدفة..." />
+          <div class="toolbar">
+            <select id="gen-type">
+              <option value="article">مقال ثنائي اللغة (عربي + إنجليزي)</option>
+              <option value="landing">صفحة هبوط (عربي + إنجليزي)</option>
+            </select>
+            <button id="btn-generate-now" class="btn btn-primary" type="button"><i class="fas fa-magic"></i> توليد معاينة</button>
+            <button id="btn-publish-now" class="btn btn-success" type="button" disabled><i class="fas fa-paper-plane"></i> نشر وأرشفة فوراً</button>
+          </div>
+        </div>
+        <div id="gen-meta" style="margin-bottom:12px;color:var(--cyan);font-size:0.9rem;"></div>
+        <div id="gen-preview" class="preview-box" style="display:none;"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: POSTS -->
+    <section id="tab-posts" class="panel">
+      <div class="card">
+        <div class="card-head">
+          <h2>المقالات وصفحات الهبوط المنشورة</h2>
+          <button id="btn-refresh-posts" class="btn" type="button"><i class="fas fa-sync"></i> تحديث</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>العنوان</th>
+                <th>النوع</th>
+                <th>Slug</th>
+                <th>النسخة الإنجليزية</th>
+                <th>التاريخ</th>
+                <th>إجراءات</th>
+              </tr>
+            </thead>
+            <tbody id="posts-tbody">
+              <tr><td colspan="6" style="text-align:center;color:#94a3b8;">جاري التحميل...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: LOGS -->
+    <section id="tab-logs" class="panel">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-head"><h2>سجل تشغيل الكرون (Cron Log)</h2></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>الوقت</th><th>الكلمة</th><th>النوع</th><th>الحالة</th></tr></thead>
+              <tbody id="cron-log-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h2>سجل الأرشفة الحقيقي (Index Log)</h2></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>الوقت</th><th>الروابط</th><th>النتيجة</th></tr></thead>
+              <tbody id="index-log-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    let generatedDraft = null;
+    const toastEl = document.getElementById('toast');
+    function toast(msg) {
+      toastEl.textContent = msg;
+      toastEl.style.display = 'block';
+      clearTimeout(window._tTimer);
+      window._tTimer = setTimeout(() => { toastEl.style.display = 'none'; }, 4500);
+    }
+
+    async function api(url, opts = {}) {
+      const token = localStorage.getItem('rm_admin_token');
+      const headers = { 'Content-Type': 'application/json', ...(opts.headers || {}) };
+      if (token) headers['Authorization'] = 'Bearer ' + token;
+      const res = await fetch(url, { credentials: 'include', ...opts, headers });
+      return res.json();
+    }
+
+    async function ensureAuth() {
+      try {
+        const res = await fetch('/api/admin-auth?action=verify', {
+          credentials: 'include',
+          headers: localStorage.getItem('rm_admin_token')
+            ? { Authorization: 'Bearer ' + localStorage.getItem('rm_admin_token') }
+            : {}
+        });
+        if (!res.ok) {
+          window.location.replace('/login');
+          return false;
+        }
+        return true;
+      } catch {
+        window.location.replace('/login');
+        return false;
+      }
+    }
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('is-active'));
+        document.querySelectorAll('.panel').forEach(p => p.classList.remove('is-active'));
+        btn.classList.add('is-active');
+        document.getElementById('tab-' + btn.dataset.tab).classList.add('is-active');
+      });
+    });
+
+    async function loadDashboard() {
+      const [pubRes, kwRes, dataRes, idxLog] = await Promise.all([
+        api('/api/publish'),
+        api('/api/keywords'),
+        api('/api/data?scope=blog'),
+        api('/api/seo-data?key=index-log')
+      ]);
+
+      if (pubRes?.stats) {
+        document.getElementById('stat-articles').textContent = pubRes.stats.total_articles ?? 0;
+        document.getElementById('stat-landings').textContent = pubRes.stats.total_landings ?? 0;
+        const lastLanding = pubRes.stats.last_landing_published_at;
+        document.getElementById('stat-next-landing').textContent = lastLanding
+          ? 'آخر صفحة هبوط: ' + new Date(lastLanding).toLocaleString('ar-EG')
+          : 'جاهز لتوليد أول صفحة هبوط في الدورة القادمة';
+      }
+
+      if (kwRes?.stats) {
+        document.getElementById('stat-pending').textContent = kwRes.stats.pending ?? 0;
+        document.getElementById('stat-total-kw').textContent = `من إجمالي ${kwRes.stats.total ?? 0} كلمة`;
+      }
+
+      const logs = Array.isArray(idxLog) ? idxLog : [];
+      document.getElementById('stat-indexed').textContent = logs.length;
+
+      renderKeywords(kwRes?.keywords || []);
+      renderPosts(dataRes?.blog || []);
+      renderLogs(kwRes?.cronLog || [], logs);
+    }
+
+    function renderKeywords(list) {
+      const tbody = document.getElementById('kw-tbody');
+      if (!list.length) {
+        tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:#94a3b8;">لا توجد كلمات مفتاحية بعد — اضغط "إضافة كلمات البداية" أو "اكتشاف بالذكاء الاصطناعي"</td></tr>';
+        return;
+      }
+      tbody.innerHTML = list.slice(0, 120).map((k, idx) => `
+        <tr>
+          <td>${idx + 1}</td>
+          <td><strong>${k.keyword}</strong>${k.last_error ? `<div style="color:#fca5a5;font-size:0.75rem;">${k.last_error}</div>` : ''}</td>
+          <td><span class="pill ${k.type === 'landing' ? 'pill-landing' : ''}">${k.type === 'landing' ? 'صفحة هبوط' : 'مقال'}</span></td>
+          <td>${k.market === 'saudi' ? '🇸🇦 السعودية' : '🇪🇬 مصر'}</td>
+          <td>${k.source || '-'}</td>
+          <td><span class="pill pill-${k.status}">${k.status}</span></td>
+          <td>
+            <button class="btn btn-danger" style="padding:5px 10px;font-size:0.78rem;" onclick="delKw(${k.id})">حذف</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function renderPosts(list) {
+      const tbody = document.getElementById('posts-tbody');
+      if (!list.length) {
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:#94a3b8;">لا توجد مقالات ديناميكية منشورة بعد</td></tr>';
+        return;
+      }
+      tbody.innerHTML = list.map(a => {
+        const arHref = a.type === 'landing' ? `/landing/${a.slug}` : `/pages/blog/${a.slug}`;
+        const enHref = a.type === 'landing' ? `/en/landing/${a.slug}` : `/en/pages/blog/${a.slug}`;
+        return `<tr>
+          <td><a href="${arHref}" target="_blank" style="color:#fff;font-weight:700;">${a.title}</a></td>
+          <td><span class="pill ${a.type === 'landing' ? 'pill-landing' : 'pill-published'}">${a.type === 'landing' ? 'صفحة هبوط' : 'مقال'}</span></td>
+          <td><code>${a.slug}</code></td>
+          <td>${a.title_en ? `<a href="${enHref}" target="_blank" style="color:#00d4ff;">EN ↗</a>` : '—'}</td>
+          <td>${a.date || '-'}</td>
+          <td class="toolbar">
+            <button class="btn btn-primary" style="padding:5px 10px;font-size:0.78rem;" onclick="reindexPost('${arHref}','${enHref}','${Boolean(a.title_en)}')">أرشفة</button>
+            <button class="btn btn-danger" style="padding:5px 10px;font-size:0.78rem;" onclick="delPost('${a.slug}')">حذف</button>
+          </td>
+        </tr>`;
+      }).join('');
+    }
+
+    function renderLogs(cronLog, indexLog) {
+      const ct = document.getElementById('cron-log-tbody');
+      ct.innerHTML = (cronLog.slice(-25).reverse()).map(c => `
+        <tr>
+          <td>${new Date(c.timestamp).toLocaleString('ar-EG')}</td>
+          <td>${c.keyword || '-'}</td>
+          <td>${c.type || 'article'}</td>
+          <td><span class="pill ${c.status === 'success' ? 'pill-published' : 'pill-pending'}">${c.status}${c.error ? ': ' + c.error : ''}</span></td>
+        </tr>
+      `).join('') || '<tr><td colspan="4" style="text-align:center;color:#94a3b8;">لا يوجد سجل بعد</td></tr>';
+
+      const it = document.getElementById('index-log-tbody');
+      it.innerHTML = (indexLog.slice(-25).reverse()).map(i => `
+        <tr>
+          <td>${new Date(i.timestamp).toLocaleString('ar-EG')}</td>
+          <td>${(i.urls || []).map(u => `<div><small>${u}</small></div>`).join('')}</td>
+          <td>${i.successful || 0} / ${i.services_count || 0} ✅</td>
+        </tr>
+      `).join('') || '<tr><td colspan="3" style="text-align:center;color:#94a3b8;">لا يوجد سجل أرشفة بعد</td></tr>';
+    }
+
+    window.delKw = async (id) => {
+      const r = await api('/api/keywords', { method: 'DELETE', body: JSON.stringify({ id }) });
+      if (r.success) { toast('تم حذف الكلمة'); loadDashboard(); }
+    };
+
+    window.delPost = async (slug) => {
+      const r = await api('/api/data', { method: 'DELETE', body: JSON.stringify({ slug }) });
+      if (r.success) { toast('تم حذف الصفحة'); loadDashboard(); }
+    };
+
+    window.reindexPost = async (arPath, enPath, hasEn) => {
+      const base = window.location.origin;
+      const urls = [base + arPath];
+      if (hasEn === 'true') urls.push(base + enPath);
+      const r = await api('/api/index-all', { method: 'POST', body: JSON.stringify({ urls, source: 'admin-reindex' }) });
+      toast(r.success ? `تم إرسال الأرشفة (${r.results.filter(x => x.success).length}/${r.results.length})` : 'تعذرت بعض خدمات الأرشفة');
+      loadDashboard();
+    };
+
+    document.getElementById('add-kw-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const kw = document.getElementById('new-kw').value.trim();
+      const type = document.getElementById('new-type').value;
+      const cluster = document.getElementById('new-cluster').value;
+      const r = await api('/api/keywords', { method: 'POST', body: JSON.stringify({ keyword: kw, type, cluster }) });
+      if (r.success) {
+        document.getElementById('new-kw').value = '';
+        toast(r.message);
+        loadDashboard();
+      }
+    });
+
+    document.getElementById('btn-seed').onclick = async () => {
+      const r = await api('/api/keywords?action=seed');
+      toast(r.message || 'تم');
+      loadDashboard();
+    };
+    document.getElementById('btn-discover').onclick = async (e) => {
+      e.currentTarget.disabled = true;
+      const r = await api('/api/keywords?action=discover');
+      e.currentTarget.disabled = false;
+      toast(r.message || 'تم');
+      loadDashboard();
+    };
+    document.getElementById('btn-dataforseo').onclick = async (e) => {
+      e.currentTarget.disabled = true;
+      const r = await api('/api/dataforseo');
+      e.currentTarget.disabled = false;
+      toast(r.message || 'تم');
+      loadDashboard();
+    };
+    document.getElementById('btn-gsc-sync').onclick = async (e) => {
+      e.currentTarget.disabled = true;
+      const r = await api('/api/search-console');
+      e.currentTarget.disabled = false;
+      toast(r.success ? `تمت مزامنة ${r.total_queries} كلمة من Google Search Console` : (r.message || 'فشلت المزامنة'));
+    };
+    document.getElementById('btn-run-cron').onclick = async (e) => {
+      e.currentTarget.disabled = true;
+      const r = await api('/api/cron-trigger', { method: 'POST' });
+      e.currentTarget.disabled = false;
+      toast(r.message || 'تم إرسال أمر التشغيل');
+    };
+    document.getElementById('btn-refresh-posts').onclick = loadDashboard;
+    document.getElementById('btn-logout').onclick = async () => {
+      await api('/api/admin-auth?action=logout', { method: 'POST' });
+      localStorage.removeItem('rm_admin_token');
+      window.location.replace('/login');
+    };
+
+    document.getElementById('btn-generate-now').onclick = async (e) => {
+      const keyword = document.getElementById('gen-kw').value.trim();
+      const type = document.getElementById('gen-type').value;
+      if (!keyword) return toast('اكتب الكلمة المفتاحية أولاً');
+      e.currentTarget.disabled = true;
+      toast('جاري التوليد بواسطة openai/gpt-oss-120b...');
+      const r = await api('/api/generate', { method: 'POST', body: JSON.stringify({ keyword, type, bilingual: true }) });
+      e.currentTarget.disabled = false;
+      if (r.success && r.article) {
+        generatedDraft = r.article;
+        document.getElementById('btn-publish-now').disabled = false;
+        document.getElementById('gen-meta').textContent = `العنوان: ${r.article.title} | Slug: ${r.article.slug} | EN: ${r.article.title_en || '—'}`;
+        const box = document.getElementById('gen-preview');
+        box.style.display = 'block';
+        box.innerHTML = r.article.content || '';
+        toast('تم التوليد بنجاح — جاهز للنشر والأرشفة');
+      } else {
+        toast(r.message || 'فشل التوليد');
+      }
+    };
+
+    document.getElementById('btn-publish-now').onclick = async (e) => {
+      if (!generatedDraft) return;
+      e.currentTarget.disabled = true;
+      const r = await api('/api/publish', { method: 'POST', body: JSON.stringify({ article: generatedDraft, autoIndex: true }) });
+      e.currentTarget.disabled = false;
+      if (r.success) {
+        toast(`✅ ${r.message}`);
+        loadDashboard();
+      } else {
+        toast(r.message || 'فشل النشر');
+      }
+    };
+
+    ensureAuth().then(ok => { if (ok) loadDashboard(); });
+  </script>
+</body>
+</html>

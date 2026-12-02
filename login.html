@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>تسجيل الدخول | لوحة تحكم رسلان ميديا</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/favicon-32.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'IBM Plex Sans Arabic', 'Cairo', system-ui, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: radial-gradient(circle at 20% 20%, rgba(0, 212, 255, 0.14), transparent 45%),
+                  radial-gradient(circle at 80% 80%, rgba(0, 102, 255, 0.2), transparent 50%),
+                  linear-gradient(135deg, #050814 0%, #0b1226 55%, #111c3d 100%);
+      color: #f8fafc;
+    }
+    .login-card {
+      width: 100%;
+      max-width: 420px;
+      background: rgba(15, 23, 42, 0.86);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 22px;
+      padding: 36px 30px;
+      backdrop-filter: blur(18px);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+    .brand { text-align: center; margin-bottom: 26px; }
+    .brand img { width: 68px; height: auto; margin-bottom: 10px; }
+    .brand h1 { font-family: 'Cairo', sans-serif; font-size: 1.45rem; font-weight: 800; margin-bottom: 4px; }
+    .brand p { font-size: 0.88rem; color: #94a3b8; }
+    .field { margin-bottom: 16px; }
+    .field label { display: block; font-size: 0.86rem; font-weight: 600; color: #cbd5e1; margin-bottom: 7px; }
+    .field input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(2, 6, 23, 0.6);
+      color: #fff;
+      font-size: 0.96rem;
+      outline: none;
+      transition: border-color .2s;
+    }
+    .field input:focus { border-color: #00d4ff; }
+    .btn-submit {
+      width: 100%;
+      margin-top: 8px;
+      padding: 13px 18px;
+      border: 0;
+      border-radius: 12px;
+      background: linear-gradient(120deg, #0066ff, #00a8ff);
+      color: #fff;
+      font-family: 'Cairo', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform .15s, opacity .2s;
+    }
+    .btn-submit:disabled { opacity: 0.6; cursor: wait; }
+    .err {
+      margin-top: 14px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(239, 68, 68, 0.16);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      color: #fecaca;
+      font-size: 0.88rem;
+      display: none;
+      text-align: center;
+    }
+    .back-link { display: block; text-align: center; margin-top: 18px; color: #94a3b8; font-size: 0.85rem; text-decoration: none; }
+    .back-link:hover { color: #00d4ff; }
+  </style>
+</head>
+<body>
+  <div class="login-card">
+    <div class="brand">
+      <img src="/assets/brand/logo-mark.webp" alt="RASLAN MEDIA" />
+      <h1>رسلان ميديا — لوحة الإدارة</h1>
+      <p>إدارة المقالات، صفحات الهبوط، والأرشفة الذكية</p>
+    </div>
+    <form id="login-form">
+      <div class="field">
+        <label for="username">اسم المستخدم</label>
+        <input id="username" name="username" type="text" autocomplete="username" required />
+      </div>
+      <div class="field">
+        <label for="password">كلمة المرور</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required />
+      </div>
+      <button id="submit-btn" class="btn-submit" type="submit">دخول إلى لوحة التحكم</button>
+      <div id="err-box" class="err"></div>
+    </form>
+    <a class="back-link" href="/">العودة إلى الموقع الرئيسي</a>
+  </div>
+  <script>
+    (async function () {
+      try {
+        const res = await fetch('/api/admin-auth?action=verify', { credentials: 'include' });
+        if (res.ok) window.location.replace('/admin');
+      } catch {}
+    })();
+
+    document.getElementById('login-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('submit-btn');
+      const errBox = document.getElementById('err-box');
+      errBox.style.display = 'none';
+      btn.disabled = true;
+      btn.textContent = 'جاري التحقق...';
+
+      try {
+        const res = await fetch('/api/admin-auth?action=login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'include',
+          body: JSON.stringify({
+            username: document.getElementById('username').value.trim(),
+            password: document.getElementById('password').value.trim()
+          })
+        });
+        const data = await res.json();
+        if (res.ok && data.success) {
+          if (data.token) localStorage.setItem('rm_admin_token', data.token);
+          window.location.replace('/admin');
+          return;
+        }
+        errBox.textContent = data.message || 'فشل تسجيل الدخول';
+        errBox.style.display = 'block';
+      } catch (err) {
+        errBox.textContent = 'تعذر الاتصال بالخادم';
+        errBox.style.display = 'block';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'دخول إلى لوحة التحكم';
+      }
+    });
+  </script>
+</body>
+</html>

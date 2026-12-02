@@ -1,0 +1,256 @@
+/* =========================================================
+   SESSION-ONCE OPTICAL LENS INTRO GATE (Zero Loading Bars)
+   Stage 1: Lens shrinks cleanly to disappearance
+   Stage 2: White backdrop fades from outer edges inward to center
+   ========================================================= */
+html.intro-pending,
+html.intro-pending body {
+  background-color: #ffffff;
+  overflow: hidden;
+}
+
+html.intro-pending body > *:not(#intro-gate) {
+  opacity: 0;
+  pointer-events: none;
+}
+
+html.intro-revealing body {
+  overflow: hidden;
+}
+
+.intro-gate {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  overflow: hidden;
+  pointer-events: auto;
+}
+
+.intro-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: #ffffff;
+  pointer-events: none;
+}
+
+.intro-stage {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%) scale(1);
+  width: min(96vw, 1140px);
+  aspect-ratio: 16 / 9;
+  transform-origin: center center;
+  transition: transform 0.48s cubic-bezier(0.55, 0.06, 0.35, 1), opacity 0.38s ease;
+}
+
+.intro-gate.is-shrinking-lens .intro-stage {
+  transform: translate(-50%, -50%) scale(0);
+  opacity: 0;
+}
+
+.intro-video,
+.intro-end-frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  pointer-events: none;
+}
+
+.intro-end-frame {
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.intro-gate.is-ready .intro-end-frame {
+  opacity: 1;
+}
+
+.intro-gate.is-ready .intro-video {
+  opacity: 0;
+}
+
+/* Interactive Circular Hotspot Exactly Over the Final Camera Lens */
+.intro-lens-trigger {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 24.5%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%) scale(0.92);
+  border-radius: 50%;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: default;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.intro-gate.is-ready .intro-lens-trigger {
+  opacity: 1;
+  pointer-events: auto;
+  cursor: pointer;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.intro-lens-ring {
+  position: absolute;
+  inset: -6%;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 0deg,
+    rgba(0, 87, 231, 0.55),
+    rgba(2, 132, 199, 0.55),
+    rgba(234, 88, 12, 0.55),
+    rgba(194, 0, 120, 0.55),
+    rgba(0, 87, 231, 0.55)
+  );
+  padding: 2px;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  animation: lensPulseGlow 2.4s ease-in-out infinite;
+  opacity: 0.72;
+}
+
+.intro-lens-trigger:hover .intro-lens-ring,
+.intro-lens-trigger:focus-visible .intro-lens-ring {
+  opacity: 1;
+  transform: scale(1.06);
+}
+
+.intro-lens-trigger:focus-visible {
+  outline: 2px solid var(--ink-blue);
+  outline-offset: 6px;
+}
+
+@keyframes lensPulseGlow {
+  0%,
+  100% {
+    transform: scale(0.98) rotate(0deg);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scale(1.05) rotate(180deg);
+    opacity: 0.95;
+  }
+}
+
+/* Hand-Drawn Curved/Twisted Arrow & Elegant Calligraphic Click Cue */
+.intro-callout {
+  position: absolute;
+  left: 50%;
+  top: 72%;
+  transform: translate(-50%, 6px);
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.1rem;
+  border: 0;
+  padding: 0.25rem 0.75rem;
+  background: transparent;
+  color: #0f172a;
+  cursor: pointer;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.45s ease 0.1s, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.1s;
+}
+
+.intro-gate.is-ready .intro-callout {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate(-50%, 0);
+}
+
+.intro-gate.is-shrinking-lens .intro-callout,
+.intro-gate.is-shrinking-lens .intro-lens-trigger {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease;
+}
+
+.intro-callout-arrow {
+  width: clamp(64px, 7vw, 88px);
+  height: auto;
+  overflow: visible;
+  color: #0f172a;
+  transform-origin: 50% 10%;
+  animation: arrowFloat 2.4s ease-in-out infinite;
+}
+
+.intro-arrow-stem {
+  stroke-dasharray: 240;
+  stroke-dashoffset: 240;
+  transition: stroke-dashoffset 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.15s;
+}
+
+.intro-arrow-head {
+  stroke-dasharray: 60;
+  stroke-dashoffset: 60;
+  transition: stroke-dashoffset 0.45s ease 0.85s;
+}
+
+.intro-gate.is-ready .intro-arrow-stem,
+.intro-gate.is-ready .intro-arrow-head {
+  stroke-dashoffset: 0;
+}
+
+@keyframes arrowFloat {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-5px) rotate(-2deg);
+  }
+}
+
+.intro-callout-label {
+  font-family: 'Amiri', 'Cairo', Georgia, serif;
+  font-size: clamp(1.32rem, 2.2vw, 1.72rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+  color: #0b1226;
+  text-shadow: 0 2px 10px rgba(255, 255, 255, 0.95);
+  transition: color 0.25s ease, transform 0.25s ease;
+}
+
+html[lang='en'] .intro-callout-label {
+  font-family: 'Cormorant Garamond', 'Outfit', Georgia, serif;
+  font-style: italic;
+  font-size: clamp(1.38rem, 2.3vw, 1.82rem);
+  letter-spacing: 0.03em;
+}
+
+.intro-callout:hover .intro-callout-label {
+  color: var(--ink-blue);
+  transform: translateY(-1px);
+}
+
+.intro-callout:focus-visible {
+  outline: 2px solid var(--ink-blue);
+  outline-offset: 4px;
+  border-radius: 12px;
+}
+
+@media (max-width: 640px) {
+  .intro-stage {
+    width: 132vw;
+  }
+  .intro-callout {
+    top: 72%;
+  }
+  .intro-callout-arrow {
+    width: 58px;
+  }
+  .intro-callout-label {
+    font-size: 1.32rem;
+  }
+}
