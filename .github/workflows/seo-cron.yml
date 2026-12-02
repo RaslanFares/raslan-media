@@ -2,8 +2,8 @@ name: RASLAN MEDIA SEO Content & Indexing Cron
 
 on:
   schedule:
-    # Runs every 5 hours (1 article every 5h, 1 landing page every 24h)
-    - cron: '0 */5 * * *'
+    # Runs every 5 hours at :17 (avoids top-of-hour GitHub scheduler drops)
+    - cron: '17 */5 * * *'
   workflow_dispatch:
 
 jobs:
