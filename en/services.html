@@ -8,11 +8,27 @@
 <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <script>
-      try {
-        if (!sessionStorage.getItem('raslan_intro_done')) {
+      (function () {
+        function needsIntro() {
+          try {
+            if (/[?&]intro=1(?:&|$)/.test(location.search)) return true;
+            return (
+              localStorage.getItem('raslan_intro_done') !== '1' &&
+              sessionStorage.getItem('raslan_intro_done') !== '1'
+            );
+          } catch {
+            return true;
+          }
+        }
+        if (needsIntro()) {
           document.documentElement.classList.add('intro-pending');
         }
-      } catch {}
+        window.addEventListener('pageshow', function () {
+          if (!needsIntro()) {
+            document.documentElement.classList.remove('intro-pending', 'intro-revealing');
+          }
+        });
+      })();
     </script>
     <title>Services | RASLAN MEDIA — Cinema Production</title>
     <meta
@@ -40,7 +56,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@600;700;800&family=Cormorant+Garamond:ital,wght@1,600;1,700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@600;700;800&family=Dancing+Script:wght@600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
     <script type="application/ld+json">

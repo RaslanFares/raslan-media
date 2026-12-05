@@ -8,11 +8,27 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <script>
-      try {
-        if (!sessionStorage.getItem('raslan_intro_done')) {
+      (function () {
+        function needsIntro() {
+          try {
+            if (/[?&]intro=1(?:&|$)/.test(location.search)) return true;
+            return (
+              localStorage.getItem('raslan_intro_done') !== '1' &&
+              sessionStorage.getItem('raslan_intro_done') !== '1'
+            );
+          } catch {
+            return true;
+          }
+        }
+        if (needsIntro()) {
           document.documentElement.classList.add('intro-pending');
         }
-      } catch {}
+        window.addEventListener('pageshow', function () {
+          if (!needsIntro()) {
+            document.documentElement.classList.remove('intro-pending', 'intro-revealing');
+          }
+        });
+      })();
     </script>
     <title>إنتاج الفيديو بالذكاء الاصطناعي | رسلان ميديا</title>
     <meta name="description" content="كيف نوظف أدوات الذكاء الاصطناعي بإشراف إخراجي احترافي لإنتاج مشاهد إعلانية ومفاهيم بصرية متماسكة ومبهرة." />
@@ -39,7 +55,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@600;700;800&family=Cormorant+Garamond:ital,wght@1,600;1,700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@600;700;800&family=Dancing+Script:wght@600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://raslanmedia.raslans.net/#organization","name":"رسلان ميديا","alternateName":["رسلان ميديا للإنتاج السينمائي","RASLAN MEDIA"],"url":"https://raslanmedia.raslans.net/","logo":"https://raslanmedia.raslans.net/assets/brand/logo-mark.webp","email":"raslan_media@raslans.net","telephone":"+201123300266","sameAs":["https://x.com/Raslan_media","https://www.pinterest.com/mediaraslan/","https://www.facebook.com/raslanmedia/","https://www.instagram.com/raslan_media_production"]},{"@type":"WebSite","@id":"https://raslanmedia.raslans.net/#website","name":"رسلان ميديا","alternateName":["رسلان ميديا للإنتاج السينمائي","RASLAN MEDIA"],"url":"https://raslanmedia.raslans.net/","inLanguage":"ar","publisher":{"@id":"https://raslanmedia.raslans.net/#organization"}},{"@type":"Article","headline":"إنتاج الفيديو بالذكاء الاصطناعي: دمج التوجيه السينمائي البشري مع قدرات التوليد الذكي","description":"كيف نوظف أدوات الذكاء الاصطناعي بإشراف إخراجي احترافي لإنتاج مشاهد إعلانية ومفاهيم بصرية متماسكة ومبهرة.","image":"https://raslanmedia.raslans.net/assets/stills/still-node-graph.webp","inLanguage":"ar","datePublished":"2026-10-01","dateModified":"2026-12-02","mainEntityOfPage":"https://raslanmedia.raslans.net/pages/blog/ai-video-production.html","author":{"@type":"Person","@id":"https://raslanmedia.raslans.net/#director","name":"فارس رسلان","jobTitle":"المدير الإبداعي والمنتج التنفيذي","url":"https://raslanmedia.raslans.net/about.html","worksFor":{"@id":"https://raslanmedia.raslans.net/#organization"},"sameAs":["https://x.com/Raslan_media","https://www.instagram.com/raslan_media_production","https://www.facebook.com/raslanmedia/"]},"publisher":{"@id":"https://raslanmedia.raslans.net/#organization"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://raslanmedia.raslans.net/"},{"@type":"ListItem","position":2,"name":"المدونة","item":"https://raslanmedia.raslans.net/blog.html"},{"@type":"ListItem","position":3,"name":"إنتاج الفيديو بالذكاء الاصطناعي"}]},{"@type":"FAQPage","inLanguage":"ar","mainEntity":[{"@type":"Question","name":"هل يغيّر الذكاء الاصطناعي شكل المنتج أو الشعار الحقيقي؟","acceptedAnswer":{"@type":"Answer","text":"لا؛ نحافظ على دقة المنتج والشعار الحقيقي عبر الدمج البصري والتركيب الاحترافي بدلاً من ترك الشكل للخوارزمية فقط."}},{"@type":"Question","name":"هل يصلح فيديو الذكاء الاصطناعي للإعلانات التجارية الرسمية؟","acceptedAnswer":{"@type":"Answer","text":"نعم، عند إخراجه وفق قواعد السينما وتدعيمه بالتلوين والمونتاج والتصميم الصوتي الاحترافي يحقق جذباً عالياً للانتباه."}},{"@type":"Question","name":"هل يمكن دمج تصويرنا الفعلي مع مشاهد ذكاء اصطناعي؟","acceptedAnswer":{"@type":"Answer","text":"نعم، الإنتاج الهجين يجمع بين واقعية الممثل أو المنتج في الاستوديو وبين البيئات البصرية الواسعة."}},{"@type":"Question","name":"ما ميزة الوقت في هذا النوع من الإنتاج؟","acceptedAnswer":{"@type":"Answer","text":"يختصر وقت بناء الديكورات والتنقل بين المواقع مع الحفاظ على جودة المراجعة الإخراجية والفنية."}},{"@type":"Question","name":"هل يمكن البدء بنموذج تصوري قبل تنفيذ الفيلم الكامل؟","acceptedAnswer":{"@type":"Answer","text":"بالتأكيد، نجهز لوحة مشاهد مبدئية لاعتماد الشكل النهائي قبل بدء التوليد والمونتاج."}}]}]}</script>

@@ -1,6 +1,12 @@
 import { detectPageLanguage } from './I18nManager';
 
-export const INTRO_SESSION_KEY = 'raslan_intro_done';
+export const INTRO_STORAGE_KEY = 'raslan_intro_done';
+export const INTRO_SESSION_KEY = INTRO_STORAGE_KEY;
+export const INTRO_PLAYBACK_RATE = 1.75;
+export const INTRO_REVEAL_LEAD_SEC = 0.35;
+export const INTRO_SAFETY_TIMEOUT_MS = 6800;
+export const INTRO_SHRINK_MS = 340;
+export const INTRO_FADE_MS = 500;
 
 export interface IntroGateHandle {
   mounted: boolean;
@@ -8,26 +14,82 @@ export interface IntroGateHandle {
 }
 
 /**
- * Displays the session-once white studio camera-to-logo-to-lens intro animation
- * on any initial entry URL (homepage, subpages, blog articles in AR or EN),
+ * Checks whether the current visitor has already completed the studio entrance intro
+ * across tabs, page navigations, or previous visits (with optional `?intro=1` preview override).
+ */
+export function hasIntroBeenSeen(
+  search: string = typeof window !== 'undefined' ? window.location.search : '',
+  storages: {
+    local?: Pick<Storage, 'getItem'> | null;
+    session?: Pick<Storage, 'getItem'> | null;
+  } = typeof window !== 'undefined'
+    ? { local: safeGetStorage('localStorage'), session: safeGetStorage('sessionStorage') }
+    : {}
+): boolean {
+  if (/[?&]intro=1(?:&|$)/.test(search)) {
+    return false;
+  }
+  try {
+    if (storages.local?.getItem(INTRO_STORAGE_KEY) === '1') return true;
+  } catch {
+    // Ignore storage read failure
+  }
+  try {
+    if (storages.session?.getItem(INTRO_STORAGE_KEY) === '1') return true;
+  } catch {
+    // Ignore storage read failure
+  }
+  return false;
+}
+
+/**
+ * Persists visitor intro completion across both persistent localStorage and current tab sessionStorage.
+ */
+export function markIntroSeen(
+  storages: {
+    local?: Pick<Storage, 'setItem'> | null;
+    session?: Pick<Storage, 'setItem'> | null;
+  } = typeof window !== 'undefined'
+    ? { local: safeGetStorage('localStorage'), session: safeGetStorage('sessionStorage') }
+    : {}
+): void {
+  try {
+    storages.local?.setItem(INTRO_STORAGE_KEY, '1');
+  } catch {
+    // Ignore storage write failure
+  }
+  try {
+    storages.session?.setItem(INTRO_STORAGE_KEY, '1');
+  } catch {
+    // Ignore storage write failure
+  }
+}
+
+function safeGetStorage(kind: 'localStorage' | 'sessionStorage'): Storage | null {
+  try {
+    return window[kind];
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Displays the visitor-once white studio camera-to-logo-to-lens intro animation
+ * on first visit only (skipped seamlessly across all page navigations, tabs, and revisits),
  * silently preloading assets underneath with zero progress bar UI.
  *
- * When finished, reveals an animated curved/twisted SVG arrow pointing toward
- * the lens alongside an elegant calligraphic click prompt ("اضغط هنا" / "Click here").
+ * When finished, reveals an animated twisted calligraphic arrow positioned at the
+ * upper-right corner pointing down-left into the lens alongside a crisp handwritten
+ * signature prompt ("اضغط هنا" / "Click here").
  * Clicking exits in two sequential stages:
- *   1) Lens smoothly shrinks to zero until it disappears (~460ms)
- *   2) White backdrop fades radially from outer edges inward to center (~700ms)
+ *   1) Lens cleanly shrinks away (~340ms)
+ *   2) White backdrop fades radially from outer edges inward to center (~500ms)
  */
 export function mountIntroGate(onEntered?: () => void): IntroGateHandle {
-  let alreadySeen = false;
-  try {
-    alreadySeen = window.sessionStorage.getItem(INTRO_SESSION_KEY) === '1';
-  } catch {
-    alreadySeen = false;
-  }
+  const alreadySeen = hasIntroBeenSeen();
 
   if (alreadySeen) {
-    document.documentElement.classList.remove('intro-pending');
+    document.documentElement.classList.remove('intro-pending', 'intro-revealing');
     return { mounted: false, destroy: () => undefined };
   }
 
@@ -68,6 +130,8 @@ export function mountIntroGate(onEntered?: () => void): IntroGateHandle {
   video.playsInline = true;
   video.autoplay = true;
   video.preload = 'auto';
+  video.defaultPlaybackRate = INTRO_PLAYBACK_RATE;
+  video.playbackRate = INTRO_PLAYBACK_RATE;
   video.setAttribute('muted', '');
   video.setAttribute('aria-hidden', 'true');
 
@@ -81,32 +145,41 @@ export function mountIntroGate(onEntered?: () => void): IntroGateHandle {
   ring.setAttribute('aria-hidden', 'true');
   lensBtn.appendChild(ring);
 
-  // Curved twisted hand-drawn SVG arrow sweeping up in a loop toward the lens + elegant label
+  // Upper-right calligraphic signature prompt + bold double-looped arrow pointing down-left toward lens
   const calloutBtn = document.createElement('button');
   calloutBtn.type = 'button';
   calloutBtn.className = 'intro-callout';
   calloutBtn.disabled = true;
   calloutBtn.setAttribute('aria-label', ariaLabel);
   calloutBtn.innerHTML = `
-    <svg class="intro-callout-arrow" viewBox="0 0 110 100" fill="none" aria-hidden="true">
+    <span class="intro-callout-label">${labelText}</span>
+    <svg class="intro-callout-arrow" viewBox="0 0 160 135" fill="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="intro-arrow-ink" x1="88%" y1="8%" x2="12%" y2="88%">
+          <stop offset="0%" stop-color="#0b1226" />
+          <stop offset="55%" stop-color="#0f2557" />
+          <stop offset="100%" stop-color="#0057e7" />
+        </linearGradient>
+      </defs>
       <path
         class="intro-arrow-stem"
-        d="M 76 92 C 98 78, 96 46, 68 48 C 44 50, 44 74, 64 70 C 86 65, 82 28, 52 10"
-        stroke="currentColor"
-        stroke-width="2.4"
+        pathLength="100"
+        d="M 138 12 C 132 34, 100 62, 66 56 C 40 51, 36 16, 64 16 C 94 16, 102 46, 84 62 C 66 78, 42 98, 16 116"
+        stroke="url(#intro-arrow-ink)"
+        stroke-width="3.8"
         stroke-linecap="round"
         stroke-linejoin="round"
       />
       <path
         class="intro-arrow-head"
-        d="M 41 21 L 51 8 L 65 18"
-        stroke="currentColor"
-        stroke-width="2.4"
+        pathLength="100"
+        d="M 25 95 L 16 116 L 38 116"
+        stroke="url(#intro-arrow-ink)"
+        stroke-width="3.8"
         stroke-linecap="round"
         stroke-linejoin="round"
       />
     </svg>
-    <span class="intro-callout-label">${labelText}</span>
   `;
 
   stage.append(endImg, video, lensBtn, calloutBtn);
@@ -121,6 +194,15 @@ export function mountIntroGate(onEntered?: () => void): IntroGateHandle {
   let shrinkTimer: number | null = null;
   let wipeRafId: number | null = null;
 
+  const applyPlaybackSpeed = () => {
+    try {
+      video.defaultPlaybackRate = INTRO_PLAYBACK_RATE;
+      video.playbackRate = INTRO_PLAYBACK_RATE;
+    } catch {
+      // Ignore playback rate restriction
+    }
+  };
+
   const revealInteractiveLens = () => {
     if (revealed || dismissed) return;
     revealed = true;
@@ -132,7 +214,11 @@ export function mountIntroGate(onEntered?: () => void): IntroGateHandle {
     gate.classList.add('is-ready');
     lensBtn.disabled = false;
     calloutBtn.disabled = false;
-    lensBtn.focus();
+    try {
+      lensBtn.focus({ preventScroll: true });
+    } catch {
+      lensBtn.focus();
+    }
   };
 
   const runEdgeToCenterFade = () => {
@@ -142,7 +228,7 @@ export function mountIntroGate(onEntered?: () => void): IntroGateHandle {
     backdrop.style.backgroundColor = 'transparent';
 
     const start = performance.now();
-    const duration = 740;
+    const duration = INTRO_FADE_MS;
 
     const step = (now: number) => {
       const t = Math.min(1, (now - start) / duration);
@@ -176,27 +262,46 @@ export function mountIntroGate(onEntered?: () => void): IntroGateHandle {
       window.clearTimeout(safetyTimer);
       safetyTimer = null;
     }
-    try {
-      window.sessionStorage.setItem(INTRO_SESSION_KEY, '1');
-    } catch {
-      // Ignore storage error
-    }
+    markIntroSeen();
 
-    // Stage 1: Shrink lens cleanly down to zero until it vanishes (~460ms)
+    // Stage 1: Shrink lens cleanly down to zero until it vanishes (~340ms)
     gate.classList.add('is-shrinking-lens');
 
     // Stage 2: Once lens disappears, fade white backdrop from outer edges inward to center
-    shrinkTimer = window.setTimeout(runEdgeToCenterFade, 460);
+    shrinkTimer = window.setTimeout(runEdgeToCenterFade, INTRO_SHRINK_MS);
+  };
+
+  const onPageShow = () => {
+    if (hasIntroBeenSeen()) {
+      dismissed = true;
+      if (safetyTimer !== null) window.clearTimeout(safetyTimer);
+      if (shrinkTimer !== null) window.clearTimeout(shrinkTimer);
+      if (wipeRafId !== null) window.cancelAnimationFrame(wipeRafId);
+      gate.remove();
+      document.documentElement.classList.remove('intro-pending', 'intro-revealing');
+    }
+  };
+
+  const onKeyDown = (e: KeyboardEvent) => {
+    if ((e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') && revealed && !dismissed) {
+      e.preventDefault();
+      enterSite();
+    }
   };
 
   lensBtn.addEventListener('click', enterSite);
   calloutBtn.addEventListener('click', enterSite);
+  window.addEventListener('pageshow', onPageShow);
+  window.addEventListener('keydown', onKeyDown);
 
   const onTimeUpdate = () => {
-    if (video.duration && video.currentTime >= video.duration - 0.14) {
+    if (video.duration && video.currentTime >= video.duration - INTRO_REVEAL_LEAD_SEC) {
       revealInteractiveLens();
     }
   };
+  video.addEventListener('loadedmetadata', applyPlaybackSpeed);
+  video.addEventListener('play', applyPlaybackSpeed);
+  video.addEventListener('playing', applyPlaybackSpeed);
   video.addEventListener('timeupdate', onTimeUpdate);
   video.addEventListener('ended', revealInteractiveLens, { once: true });
   video.addEventListener('error', revealInteractiveLens, { once: true });
@@ -205,13 +310,14 @@ export function mountIntroGate(onEntered?: () => void): IntroGateHandle {
   if (reducedMotion) {
     revealInteractiveLens();
   } else {
+    applyPlaybackSpeed();
     const playPromise = video.play();
     if (playPromise && typeof playPromise.catch === 'function') {
       playPromise.catch(() => {
         revealInteractiveLens();
       });
     }
-    safetyTimer = window.setTimeout(revealInteractiveLens, 11500);
+    safetyTimer = window.setTimeout(revealInteractiveLens, INTRO_SAFETY_TIMEOUT_MS);
   }
 
   return {
@@ -220,7 +326,12 @@ export function mountIntroGate(onEntered?: () => void): IntroGateHandle {
       if (safetyTimer !== null) window.clearTimeout(safetyTimer);
       if (shrinkTimer !== null) window.clearTimeout(shrinkTimer);
       if (wipeRafId !== null) window.cancelAnimationFrame(wipeRafId);
+      video.removeEventListener('loadedmetadata', applyPlaybackSpeed);
+      video.removeEventListener('play', applyPlaybackSpeed);
+      video.removeEventListener('playing', applyPlaybackSpeed);
       video.removeEventListener('timeupdate', onTimeUpdate);
+      window.removeEventListener('pageshow', onPageShow);
+      window.removeEventListener('keydown', onKeyDown);
       gate.remove();
       document.documentElement.classList.remove('intro-pending', 'intro-revealing');
     }

@@ -8,11 +8,27 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <script>
-      try {
-        if (!sessionStorage.getItem('raslan_intro_done')) {
+      (function () {
+        function needsIntro() {
+          try {
+            if (/[?&]intro=1(?:&|$)/.test(location.search)) return true;
+            return (
+              localStorage.getItem('raslan_intro_done') !== '1' &&
+              sessionStorage.getItem('raslan_intro_done') !== '1'
+            );
+          } catch {
+            return true;
+          }
+        }
+        if (needsIntro()) {
           document.documentElement.classList.add('intro-pending');
         }
-      } catch {}
+        window.addEventListener('pageshow', function () {
+          if (!needsIntro()) {
+            document.documentElement.classList.remove('intro-pending', 'intro-revealing');
+          }
+        });
+      })();
     </script>
     <title>Commercial Photography | RASLAN MEDIA</title>
     <meta name="description" content="Precision still photography built around specular control, crisp retouching, and campaign-ready visual consistency." />
@@ -39,7 +55,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@600;700;800&family=Cormorant+Garamond:ital,wght@1,600;1,700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@600;700;800&family=Dancing+Script:wght@600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://raslanmedia.raslans.net/#organization","name":"RASLAN MEDIA","alternateName":["Raslan Media","رسلان ميديا"],"url":"https://raslanmedia.raslans.net/en/","logo":"https://raslanmedia.raslans.net/assets/brand/logo-mark.webp","email":"raslan_media@raslans.net","telephone":"+201123300266","sameAs":["https://x.com/Raslan_media","https://www.pinterest.com/mediaraslan/","https://www.facebook.com/raslanmedia/","https://www.instagram.com/raslan_media_production"]},{"@type":"WebSite","@id":"https://raslanmedia.raslans.net/#website","name":"RASLAN MEDIA","alternateName":["Raslan Media","رسلان ميديا"],"url":"https://raslanmedia.raslans.net/en/","inLanguage":"en","publisher":{"@id":"https://raslanmedia.raslans.net/#organization"}},{"@type":"Article","headline":"Commercial Photography: Sculpted Light for Products, Hospitality & Brands","description":"Precision still photography built around specular control, crisp retouching, and campaign-ready visual consistency.","image":"https://raslanmedia.raslans.net/assets/stills/still-commercial-bottle.webp","inLanguage":"en","datePublished":"2026-10-01","dateModified":"2026-12-02","mainEntityOfPage":"https://raslanmedia.raslans.net/en/pages/blog/commercial-photography.html","author":{"@type":"Person","@id":"https://raslanmedia.raslans.net/#director","name":"Fares Raslan","jobTitle":"Creative Director & Executive Producer","url":"https://raslanmedia.raslans.net/en/about.html","worksFor":{"@id":"https://raslanmedia.raslans.net/#organization"},"sameAs":["https://x.com/Raslan_media","https://www.instagram.com/raslan_media_production","https://www.facebook.com/raslanmedia/"]},"publisher":{"@id":"https://raslanmedia.raslans.net/#organization"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://raslanmedia.raslans.net/en/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://raslanmedia.raslans.net/en/blog.html"},{"@type":"ListItem","position":3,"name":"Commercial Photography"}]},{"@type":"FAQPage","inLanguage":"en","mainEntity":[{"@type":"Question","name":"Do you handle both studio product shots and on-site hospitality/real estate?","acceptedAnswer":{"@type":"Answer","text":"Yes, we bring mobile studio strobes and modifiers on location or shoot inside controlled studio environments."}},{"@type":"Question","name":"Can photography happen on the same day as our commercial video?","acceptedAnswer":{"@type":"Answer","text":"Yes, coordinating film and stills in one shoot saves setup time and ensures identical lighting identity."}},{"@type":"Question","name":"Do you provide images formatted specifically for web speed?","acceptedAnswer":{"@type":"Answer","text":"Yes, alongside full-resolution masters we export optimized WebP/JPG sets ready for immediate upload."}},{"@type":"Question","name":"Can we specify exact aspect ratios for banners and social feeds?","acceptedAnswer":{"@type":"Answer","text":"Yes, just share your layout specs during pre-production so every shot leaves headroom for your graphics."}},{"@type":"Question","name":"How are final photos selected for retouching?","acceptedAnswer":{"@type":"Answer","text":"We present a curated proof gallery so you approve your exact favorites prior to final retouching."}}]}]}</script>

@@ -8,11 +8,27 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <script>
-      try {
-        if (!sessionStorage.getItem('raslan_intro_done')) {
+      (function () {
+        function needsIntro() {
+          try {
+            if (/[?&]intro=1(?:&|$)/.test(location.search)) return true;
+            return (
+              localStorage.getItem('raslan_intro_done') !== '1' &&
+              sessionStorage.getItem('raslan_intro_done') !== '1'
+            );
+          } catch {
+            return true;
+          }
+        }
+        if (needsIntro()) {
           document.documentElement.classList.add('intro-pending');
         }
-      } catch {}
+        window.addEventListener('pageshow', function () {
+          if (!needsIntro()) {
+            document.documentElement.classList.remove('intro-pending', 'intro-revealing');
+          }
+        });
+      })();
     </script>
     <title>Cinematic Production | RASLAN MEDIA</title>
     <meta name="description" content="A complete guide to RASLAN MEDIA full-scale film production—camera systems, lighting architecture, set direction, and cinema mastering." />
@@ -39,7 +55,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@600;700;800&family=Cormorant+Garamond:ital,wght@1,600;1,700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@600;700;800&family=Dancing+Script:wght@600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://raslanmedia.raslans.net/#organization","name":"RASLAN MEDIA","alternateName":["Raslan Media","رسلان ميديا"],"url":"https://raslanmedia.raslans.net/en/","logo":"https://raslanmedia.raslans.net/assets/brand/logo-mark.webp","email":"raslan_media@raslans.net","telephone":"+201123300266","sameAs":["https://x.com/Raslan_media","https://www.pinterest.com/mediaraslan/","https://www.facebook.com/raslanmedia/","https://www.instagram.com/raslan_media_production"]},{"@type":"WebSite","@id":"https://raslanmedia.raslans.net/#website","name":"RASLAN MEDIA","alternateName":["Raslan Media","رسلان ميديا"],"url":"https://raslanmedia.raslans.net/en/","inLanguage":"en","publisher":{"@id":"https://raslanmedia.raslans.net/#organization"}},{"@type":"Article","headline":"Cinematic Production: Transforming Brand Vision Into 4K Motion Cinema","description":"A complete guide to RASLAN MEDIA full-scale film production—camera systems, lighting architecture, set direction, and cinema mastering.","image":"https://raslanmedia.raslans.net/assets/stills/still-camera.webp","inLanguage":"en","datePublished":"2026-10-01","dateModified":"2026-12-02","mainEntityOfPage":"https://raslanmedia.raslans.net/en/pages/blog/cinematic-production.html","author":{"@type":"Person","@id":"https://raslanmedia.raslans.net/#director","name":"Fares Raslan","jobTitle":"Creative Director & Executive Producer","url":"https://raslanmedia.raslans.net/en/about.html","worksFor":{"@id":"https://raslanmedia.raslans.net/#organization"},"sameAs":["https://x.com/Raslan_media","https://www.instagram.com/raslan_media_production","https://www.facebook.com/raslanmedia/"]},"publisher":{"@id":"https://raslanmedia.raslans.net/#organization"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://raslanmedia.raslans.net/en/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://raslanmedia.raslans.net/en/blog.html"},{"@type":"ListItem","position":3,"name":"Cinematic Production"}]},{"@type":"FAQPage","inLanguage":"en","mainEntity":[{"@type":"Question","name":"What makes cinematic production different from standard video shooting?","acceptedAnswer":{"@type":"Answer","text":"Cinematic production prioritizes controlled light ratios, intentional lens selection, deliberate camera choreography, and calibrated color grading rather than flat ambient lighting and handheld point-and-shoot coverage."}},{"@type":"Question","name":"Can shoots take place both in-studio and on location?","acceptedAnswer":{"@type":"Answer","text":"Yes. We execute controlled shoots in dedicated soundstages as well as architectural, hospitality, retail, and outdoor locations."}},{"@type":"Question","name":"Do you handle script and concept development as well?","acceptedAnswer":{"@type":"Answer","text":"Yes, every cinematic project starts with alignment on narrative flow, key messaging, and visual storyboard/treatment."}},{"@type":"Question","name":"Which aspect ratios can be delivered from a single shoot?","acceptedAnswer":{"@type":"Answer","text":"We frame consciously during production to support both 16:9 widescreen masters and vertical 9:16 campaign adaptations when specified in scope."}},{"@type":"Question","name":"How do we book or scope a shoot with RASLAN MEDIA?","acceptedAnswer":{"@type":"Answer","text":"Use the WhatsApp consultation button or submit your Production Brief on our Contact page with your location, timeline, and references."}}]}]}</script>

@@ -8,11 +8,27 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <script>
-      try {
-        if (!sessionStorage.getItem('raslan_intro_done')) {
+      (function () {
+        function needsIntro() {
+          try {
+            if (/[?&]intro=1(?:&|$)/.test(location.search)) return true;
+            return (
+              localStorage.getItem('raslan_intro_done') !== '1' &&
+              sessionStorage.getItem('raslan_intro_done') !== '1'
+            );
+          } catch {
+            return true;
+          }
+        }
+        if (needsIntro()) {
           document.documentElement.classList.add('intro-pending');
         }
-      } catch {}
+        window.addEventListener('pageshow', function () {
+          if (!needsIntro()) {
+            document.documentElement.classList.remove('intro-pending', 'intro-revealing');
+          }
+        });
+      })();
     </script>
     <title>Professional Video Editing | RASLAN MEDIA</title>
     <meta name="description" content="Inside the finishing suite: transforming raw camera footage into cohesive, emotionally sharp cinema masters." />
@@ -39,7 +55,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@600;700;800&family=Cormorant+Garamond:ital,wght@1,600;1,700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@600;700;800&family=Dancing+Script:wght@600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://raslanmedia.raslans.net/#organization","name":"RASLAN MEDIA","alternateName":["Raslan Media","رسلان ميديا"],"url":"https://raslanmedia.raslans.net/en/","logo":"https://raslanmedia.raslans.net/assets/brand/logo-mark.webp","email":"raslan_media@raslans.net","telephone":"+201123300266","sameAs":["https://x.com/Raslan_media","https://www.pinterest.com/mediaraslan/","https://www.facebook.com/raslanmedia/","https://www.instagram.com/raslan_media_production"]},{"@type":"WebSite","@id":"https://raslanmedia.raslans.net/#website","name":"RASLAN MEDIA","alternateName":["Raslan Media","رسلان ميديا"],"url":"https://raslanmedia.raslans.net/en/","inLanguage":"en","publisher":{"@id":"https://raslanmedia.raslans.net/#organization"}},{"@type":"Article","headline":"Professional Video Editing: Precision Pacing, Cinema Color & Sound Design","description":"Inside the finishing suite: transforming raw camera footage into cohesive, emotionally sharp cinema masters.","image":"https://raslanmedia.raslans.net/assets/stills/still-color-suite.webp","inLanguage":"en","datePublished":"2026-10-01","dateModified":"2026-12-02","mainEntityOfPage":"https://raslanmedia.raslans.net/en/pages/blog/professional-video-editing.html","author":{"@type":"Person","@id":"https://raslanmedia.raslans.net/#director","name":"Fares Raslan","jobTitle":"Creative Director & Executive Producer","url":"https://raslanmedia.raslans.net/en/about.html","worksFor":{"@id":"https://raslanmedia.raslans.net/#organization"},"sameAs":["https://x.com/Raslan_media","https://www.instagram.com/raslan_media_production","https://www.facebook.com/raslanmedia/"]},"publisher":{"@id":"https://raslanmedia.raslans.net/#organization"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://raslanmedia.raslans.net/en/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://raslanmedia.raslans.net/en/blog.html"},{"@type":"ListItem","position":3,"name":"Professional Video Editing"}]},{"@type":"FAQPage","inLanguage":"en","mainEntity":[{"@type":"Question","name":"Can RASLAN MEDIA edit raw footage shot by another crew?","acceptedAnswer":{"@type":"Answer","text":"Yes, we regularly receive Log/RAW or Rec.709 footage from external teams and handle full assembly, grading, and sound mixing."}},{"@type":"Question","name":"How do you handle client feedback and revisions?","acceptedAnswer":{"@type":"Answer","text":"We provide structured draft previews where you note exact timecodes so every adjustment is applied precisely."}},{"@type":"Question","name":"Do you include Arabic and English subtitles or kinetic text?","acceptedAnswer":{"@type":"Answer","text":"Yes, both clean editorial subtitles and bespoke animated motion typography are available."}},{"@type":"Question","name":"What codecs do you deliver?","acceptedAnswer":{"@type":"Answer","text":"We deliver high-bitrate H.264/H.265 web masters as well as Apple ProRes masters when requested."}},{"@type":"Question","name":"Can you adapt one film into multiple social formats?","acceptedAnswer":{"@type":"Answer","text":"Yes, re-framing, custom title repositioning, and pacing cutdowns for 9:16, 4:5, and 16:9 are part of our finishing workflow."}}]}]}</script>

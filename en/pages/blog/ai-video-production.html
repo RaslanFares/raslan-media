@@ -8,11 +8,27 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <script>
-      try {
-        if (!sessionStorage.getItem('raslan_intro_done')) {
+      (function () {
+        function needsIntro() {
+          try {
+            if (/[?&]intro=1(?:&|$)/.test(location.search)) return true;
+            return (
+              localStorage.getItem('raslan_intro_done') !== '1' &&
+              sessionStorage.getItem('raslan_intro_done') !== '1'
+            );
+          } catch {
+            return true;
+          }
+        }
+        if (needsIntro()) {
           document.documentElement.classList.add('intro-pending');
         }
-      } catch {}
+        window.addEventListener('pageshow', function () {
+          if (!needsIntro()) {
+            document.documentElement.classList.remove('intro-pending', 'intro-revealing');
+          }
+        });
+      })();
     </script>
     <title>AI Video Production | RASLAN MEDIA</title>
     <meta name="description" content="How RASLAN MEDIA directs generative video pipelines without losing brand realism, visual coherence, or storytelling polish." />
@@ -39,7 +55,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@600;700;800&family=Cormorant+Garamond:ital,wght@1,600;1,700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@600;700;800&family=Dancing+Script:wght@600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://raslanmedia.raslans.net/#organization","name":"RASLAN MEDIA","alternateName":["Raslan Media","رسلان ميديا"],"url":"https://raslanmedia.raslans.net/en/","logo":"https://raslanmedia.raslans.net/assets/brand/logo-mark.webp","email":"raslan_media@raslans.net","telephone":"+201123300266","sameAs":["https://x.com/Raslan_media","https://www.pinterest.com/mediaraslan/","https://www.facebook.com/raslanmedia/","https://www.instagram.com/raslan_media_production"]},{"@type":"WebSite","@id":"https://raslanmedia.raslans.net/#website","name":"RASLAN MEDIA","alternateName":["Raslan Media","رسلان ميديا"],"url":"https://raslanmedia.raslans.net/en/","inLanguage":"en","publisher":{"@id":"https://raslanmedia.raslans.net/#organization"}},{"@type":"Article","headline":"AI Video Production: Human Creative Direction Meets Generative Cinema","description":"How RASLAN MEDIA directs generative video pipelines without losing brand realism, visual coherence, or storytelling polish.","image":"https://raslanmedia.raslans.net/assets/stills/still-node-graph.webp","inLanguage":"en","datePublished":"2026-10-01","dateModified":"2026-12-02","mainEntityOfPage":"https://raslanmedia.raslans.net/en/pages/blog/ai-video-production.html","author":{"@type":"Person","@id":"https://raslanmedia.raslans.net/#director","name":"Fares Raslan","jobTitle":"Creative Director & Executive Producer","url":"https://raslanmedia.raslans.net/en/about.html","worksFor":{"@id":"https://raslanmedia.raslans.net/#organization"},"sameAs":["https://x.com/Raslan_media","https://www.instagram.com/raslan_media_production","https://www.facebook.com/raslanmedia/"]},"publisher":{"@id":"https://raslanmedia.raslans.net/#organization"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://raslanmedia.raslans.net/en/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://raslanmedia.raslans.net/en/blog.html"},{"@type":"ListItem","position":3,"name":"AI Video Production"}]},{"@type":"FAQPage","inLanguage":"en","mainEntity":[{"@type":"Question","name":"Will AI distort my actual product logo or packaging?","acceptedAnswer":{"@type":"Answer","text":"Never—we composite or anchor your authentic product geometry and brand mark cleanly so packaging remains 100% accurate."}},{"@type":"Question","name":"Is AI video suitable for commercial advertising?","acceptedAnswer":{"@type":"Answer","text":"Yes, especially when directed like cinema with consistent art direction, upscaling, color grading, and professional sound."}},{"@type":"Question","name":"Can you blend real studio footage with AI environments?","acceptedAnswer":{"@type":"Answer","text":"Yes—hybrid production is one of our strongest workflows, merging real presenters or products with expansive environments."}},{"@type":"Question","name":"How fast is AI video production compared to traditional location builds?","acceptedAnswer":{"@type":"Answer","text":"It eliminates physical set construction and multi-city travel while still preserving disciplined editorial review stages."}},{"@type":"Question","name":"Can we start with a visual concept storyboard first?","acceptedAnswer":{"@type":"Answer","text":"Yes, we can generate a directed lookbook/storyboard treatment first for complete confidence before final rendering."}}]}]}</script>

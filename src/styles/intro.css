@@ -1,7 +1,7 @@
 /* =========================================================
-   SESSION-ONCE OPTICAL LENS INTRO GATE (Zero Loading Bars)
-   Stage 1: Lens shrinks cleanly to disappearance
-   Stage 2: White backdrop fades from outer edges inward to center
+   VISITOR-ONCE OPTICAL LENS INTRO GATE (Zero Loading Bars)
+   Stage 1: Lens shrinks cleanly to disappearance (~340ms)
+   Stage 2: White backdrop fades from outer edges inward (~500ms)
    ========================================================= */
 html.intro-pending,
 html.intro-pending body {
@@ -50,7 +50,7 @@ html.intro-revealing body {
   width: min(96vw, 1140px);
   aspect-ratio: 16 / 9;
   transform-origin: center center;
-  transition: transform 0.48s cubic-bezier(0.55, 0.06, 0.35, 1), opacity 0.38s ease;
+  transition: transform 0.34s cubic-bezier(0.55, 0.06, 0.35, 1), opacity 0.28s ease;
 }
 
 .intro-gate.is-shrinking-lens .intro-stage {
@@ -71,7 +71,7 @@ html.intro-revealing body {
 
 .intro-end-frame {
   opacity: 0;
-  transition: opacity 0.25s ease;
+  transition: opacity 0.22s ease;
 }
 
 .intro-gate.is-ready .intro-end-frame {
@@ -97,7 +97,7 @@ html.intro-revealing body {
   cursor: default;
   pointer-events: none;
   opacity: 0;
-  transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .intro-gate.is-ready .intro-lens-trigger {
@@ -113,19 +113,19 @@ html.intro-revealing body {
   border-radius: 50%;
   background: conic-gradient(
     from 0deg,
-    rgba(0, 87, 231, 0.55),
-    rgba(2, 132, 199, 0.55),
-    rgba(234, 88, 12, 0.55),
-    rgba(194, 0, 120, 0.55),
-    rgba(0, 87, 231, 0.55)
+    rgba(0, 87, 231, 0.65),
+    rgba(2, 132, 199, 0.65),
+    rgba(234, 88, 12, 0.65),
+    rgba(194, 0, 120, 0.65),
+    rgba(0, 87, 231, 0.65)
   );
-  padding: 2px;
+  padding: 2.5px;
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   mask-composite: exclude;
-  animation: lensPulseGlow 2.4s ease-in-out infinite;
-  opacity: 0.72;
+  animation: lensPulseGlow 2.2s ease-in-out infinite;
+  opacity: 0.78;
 }
 
 .intro-lens-trigger:hover .intro-lens-ring,
@@ -143,66 +143,101 @@ html.intro-revealing body {
   0%,
   100% {
     transform: scale(0.98) rotate(0deg);
-    opacity: 0.55;
+    opacity: 0.6;
   }
   50% {
     transform: scale(1.05) rotate(180deg);
-    opacity: 0.95;
+    opacity: 1;
   }
 }
 
-/* Hand-Drawn Curved/Twisted Arrow & Elegant Calligraphic Click Cue */
+/* Upper-Right Corner Twisted Loop Arrow & Readable Signature Prompt */
 .intro-callout {
   position: absolute;
-  left: 50%;
-  top: 72%;
-  transform: translate(-50%, 6px);
+  left: 57.5%;
+  top: 8.5%;
+  direction: ltr;
+  transform: translate(6px, -6px);
   display: inline-flex;
   flex-direction: column;
-  align-items: center;
-  gap: 0.1rem;
+  align-items: flex-start;
+  gap: 0.05rem;
   border: 0;
-  padding: 0.25rem 0.75rem;
+  padding: 0.35rem 0.75rem;
   background: transparent;
-  color: #0f172a;
+  color: #0b1226;
   cursor: pointer;
   pointer-events: none;
   opacity: 0;
-  transition: opacity 0.45s ease 0.1s, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.1s;
+  z-index: 3;
+  transition: opacity 0.36s ease 0.06s, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1) 0.06s;
 }
 
 .intro-gate.is-ready .intro-callout {
   opacity: 1;
   pointer-events: auto;
-  transform: translate(-50%, 0);
+  transform: translate(0, 0);
 }
 
 .intro-gate.is-shrinking-lens .intro-callout,
 .intro-gate.is-shrinking-lens .intro-lens-trigger {
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.18s ease;
+  transition: opacity 0.16s ease;
+}
+
+.intro-callout-label {
+  align-self: flex-end;
+  margin-right: -0.35rem;
+  font-family: 'Aref Ruqaa', 'Cairo', Georgia, serif;
+  font-size: clamp(1.55rem, 2.7vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: 0.01em;
+  color: #0b1226;
+  transform: rotate(-4deg);
+  text-shadow: 0 2px 12px rgba(255, 255, 255, 0.98);
+  white-space: nowrap;
+  transition: color 0.25s ease, transform 0.25s ease;
+}
+
+html[lang='en'] .intro-callout-label {
+  font-family: 'Dancing Script', 'Outfit', Georgia, cursive;
+  font-style: normal;
+  font-weight: 700;
+  font-size: clamp(1.7rem, 2.9vw, 2.4rem);
+  letter-spacing: 0.02em;
+  transform: rotate(-5deg);
+}
+
+.intro-callout:hover .intro-callout-label {
+  color: var(--ink-blue);
+  transform: rotate(-4deg) translateY(-2px);
+}
+
+html[lang='en'] .intro-callout:hover .intro-callout-label {
+  transform: rotate(-5deg) translateY(-2px);
 }
 
 .intro-callout-arrow {
-  width: clamp(64px, 7vw, 88px);
+  width: clamp(92px, 10.5vw, 134px);
   height: auto;
   overflow: visible;
-  color: #0f172a;
-  transform-origin: 50% 10%;
-  animation: arrowFloat 2.4s ease-in-out infinite;
+  filter: drop-shadow(0 2px 6px rgba(255, 255, 255, 0.95)) drop-shadow(0 4px 12px rgba(0, 87, 231, 0.2));
+  transform-origin: 85% 12%;
+  animation: arrowCornerPulse 2.1s ease-in-out infinite;
 }
 
 .intro-arrow-stem {
-  stroke-dasharray: 240;
-  stroke-dashoffset: 240;
-  transition: stroke-dashoffset 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.15s;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  transition: stroke-dashoffset 0.58s cubic-bezier(0.22, 1, 0.36, 1) 0.08s;
 }
 
 .intro-arrow-head {
-  stroke-dasharray: 60;
-  stroke-dashoffset: 60;
-  transition: stroke-dashoffset 0.45s ease 0.85s;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  transition: stroke-dashoffset 0.28s ease 0.54s;
 }
 
 .intro-gate.is-ready .intro-arrow-stem,
@@ -210,37 +245,14 @@ html.intro-revealing body {
   stroke-dashoffset: 0;
 }
 
-@keyframes arrowFloat {
+@keyframes arrowCornerPulse {
   0%,
   100% {
-    transform: translateY(0) rotate(0deg);
+    transform: translate(0, 0) rotate(0deg);
   }
   50% {
-    transform: translateY(-5px) rotate(-2deg);
+    transform: translate(-4px, 3px) rotate(-1.5deg);
   }
-}
-
-.intro-callout-label {
-  font-family: 'Amiri', 'Cairo', Georgia, serif;
-  font-size: clamp(1.32rem, 2.2vw, 1.72rem);
-  font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: 0.01em;
-  color: #0b1226;
-  text-shadow: 0 2px 10px rgba(255, 255, 255, 0.95);
-  transition: color 0.25s ease, transform 0.25s ease;
-}
-
-html[lang='en'] .intro-callout-label {
-  font-family: 'Cormorant Garamond', 'Outfit', Georgia, serif;
-  font-style: italic;
-  font-size: clamp(1.38rem, 2.3vw, 1.82rem);
-  letter-spacing: 0.03em;
-}
-
-.intro-callout:hover .intro-callout-label {
-  color: var(--ink-blue);
-  transform: translateY(-1px);
 }
 
 .intro-callout:focus-visible {
@@ -251,15 +263,33 @@ html[lang='en'] .intro-callout-label {
 
 @media (max-width: 640px) {
   .intro-stage {
-    width: 132vw;
+    width: 120vw;
   }
   .intro-callout {
-    top: 72%;
-  }
-  .intro-callout-arrow {
-    width: 58px;
+    left: 55.5%;
+    top: -16%;
+    padding: 0.25rem 0.5rem;
   }
   .intro-callout-label {
-    font-size: 1.32rem;
+    margin-right: 0;
+    font-size: 1.48rem;
+  }
+  html[lang='en'] .intro-callout-label {
+    font-size: 1.62rem;
+  }
+  .intro-callout-arrow {
+    width: 86px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-callout-arrow,
+  .intro-lens-ring {
+    animation: none;
+  }
+  .intro-arrow-stem,
+  .intro-arrow-head {
+    transition: none;
+    stroke-dashoffset: 0;
   }
 }

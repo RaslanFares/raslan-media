@@ -8,11 +8,27 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <script>
-      try {
-        if (!sessionStorage.getItem('raslan_intro_done')) {
+      (function () {
+        function needsIntro() {
+          try {
+            if (/[?&]intro=1(?:&|$)/.test(location.search)) return true;
+            return (
+              localStorage.getItem('raslan_intro_done') !== '1' &&
+              sessionStorage.getItem('raslan_intro_done') !== '1'
+            );
+          } catch {
+            return true;
+          }
+        }
+        if (needsIntro()) {
           document.documentElement.classList.add('intro-pending');
         }
-      } catch {}
+        window.addEventListener('pageshow', function () {
+          if (!needsIntro()) {
+            document.documentElement.classList.remove('intro-pending', 'intro-revealing');
+          }
+        });
+      })();
     </script>
     <title>مركز المعرفة ومصطلحات الإنتاج | رسلان ميديا</title>
     <meta
@@ -40,7 +56,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@600;700;800&family=Cormorant+Garamond:ital,wght@1,600;1,700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@600;700;800&family=Dancing+Script:wght@600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"DefinedTermSet","@id":"https://raslanmedia.raslans.net/glossary.html#terms","name":"قاموس مصطلحات الإنتاج السينمائي والإعلاني","description":"تعريفات تقنية مباشرة ومعايير إنتاج الفيديو الإعلاني 4K والمونتاج والريلز.","inLanguage":"ar","publisher":{"@id":"https://raslanmedia.raslans.net/#organization"},"hasDefinedTerm":[{"@type":"DefinedTerm","name":"التصوير السينمائي بدقة 4K RAW","url":"https://raslanmedia.raslans.net/glossary.html#term-4k-raw"},{"@type":"DefinedTerm","name":"تصحيح وتدريج الألوان (DaVinci Resolve)","url":"https://raslanmedia.raslans.net/glossary.html#term-color-grading"},{"@type":"DefinedTerm","name":"نسبة الخطاف البيعي (3-Second Hook Rate)","url":"https://raslanmedia.raslans.net/glossary.html#term-hook-rate"},{"@type":"DefinedTerm","name":"الفرق بين الإعلان التجاري والفيلم التعريفي","url":"https://raslanmedia.raslans.net/glossary.html#term-ad-vs-brand"},{"@type":"DefinedTerm","name":"التوجيه الإبداعي والـ Storyboard","url":"https://raslanmedia.raslans.net/glossary.html#term-storyboard"},{"@type":"DefinedTerm","name":"إنتاج الإعلان الهجين بالذكاء الاصطناعي","url":"https://raslanmedia.raslans.net/glossary.html#term-ai-video"},{"@type":"DefinedTerm","name":"تسليم نسختي 16:9 و 9:16","url":"https://raslanmedia.raslans.net/glossary.html#term-aspect-ratio"},{"@type":"DefinedTerm","name":"هندسة الصوت والمؤثرات الإعلانية","url":"https://raslanmedia.raslans.net/glossary.html#term-sound-design"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://raslanmedia.raslans.net/"},{"@type":"ListItem","position":2,"name":"مركز المعرفة"}]}]}</script>
