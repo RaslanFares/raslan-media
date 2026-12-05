@@ -46,6 +46,9 @@ export interface CinematicOverlayBeat {
   sceneIndex: number;
   sceneCode: string;
   align: 'bottom-left' | 'top-left' | 'bottom-right' | 'mid-left' | 'center';
+  /** Video timestamp bounds (in seconds at 48fps reference) controlling exact beat appearance */
+  startSec: number;
+  endSec: number;
   /** Normalized scroll range within the pinned cinematic journey [0..1] */
   start: number;
   peakIn: number;

@@ -43,6 +43,7 @@ export class OverlayTimeline {
   }
 
   private collectDom(): void {
+    this.container.classList.add('is-timed');
     for (const beat of CINEMATIC_OVERLAY_BEATS) {
       const el = this.container.querySelector<HTMLElement>(`[data-beat-id="${beat.id}"]`);
       if (!el) continue;
@@ -51,6 +52,8 @@ export class OverlayTimeline {
       const subline = el.querySelector<HTMLElement>('[data-beat-field="subline"]');
       const cta = el.querySelector<HTMLAnchorElement>('[data-beat-field="cta"]') ?? undefined;
       if (kicker && headline && subline) {
+        el.classList.toggle('is-active', beat.sceneIndex === 1);
+        el.setAttribute('aria-hidden', beat.sceneIndex === 1 ? 'false' : 'true');
         this.beats.push({ beatId: beat.id, el, kicker, headline, subline, cta });
       }
     }
@@ -75,23 +78,36 @@ export class OverlayTimeline {
 
   public update(progress: number, durationSec: number, fps: number): void {
     const p = Math.max(0, Math.min(1, progress));
+    const totalSeconds = p * durationSec;
 
     if (this.progressBarEl) {
       this.progressBarEl.style.transform = `scaleX(${p.toFixed(4)})`;
     }
 
     if (this.timecodeEl) {
-      const totalSeconds = p * durationSec;
-      const secs = Math.floor(totalSeconds);
-      const frames = Math.floor((totalSeconds - secs) * fps) % Math.max(1, Math.round(fps));
+      const safeFps = Math.max(1, Math.round(fps));
+      const totalFrames = Math.floor(totalSeconds * safeFps + 1e-4);
+      const secs = Math.floor(totalFrames / safeFps);
+      const frames = totalFrames % safeFps;
       this.timecodeEl.textContent = `00:00:${String(secs).padStart(2, '0')}:${String(frames).padStart(2, '0')}`;
     }
 
+    // Activate each scene beat precisely when video playback reaches its configured timecode
+    const eps = 1e-4;
+    for (const refs of this.beats) {
+      const def = CINEMATIC_OVERLAY_BEATS.find((b) => b.id === refs.beatId);
+      if (!def) continue;
+      const isVisible = totalSeconds + eps >= def.startSec && totalSeconds + eps < def.endSec;
+      refs.el.classList.toggle('is-active', isVisible);
+      refs.el.setAttribute('aria-hidden', isVisible ? 'false' : 'true');
+    }
+
     let sceneIdx = 1;
-    if (p >= 0.88) sceneIdx = 5;
-    else if (p >= 0.62) sceneIdx = 4;
-    else if (p >= 0.43) sceneIdx = 3;
-    else if (p >= 0.16) sceneIdx = 2;
+    for (const ch of SCENE_CHAPTERS) {
+      if (totalSeconds + eps >= ch.startSec) {
+        sceneIdx = ch.index;
+      }
+    }
 
     if (sceneIdx !== this.activeChapter) {
       this.activeChapter = sceneIdx;

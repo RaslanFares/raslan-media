@@ -1,5 +1,6 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { SCENE_CHAPTERS } from '../data/scenes';
 import { FrameSequenceEngine } from './FrameSequenceEngine';
 import { OverlayTimeline } from './OverlayTimeline';
 
@@ -144,16 +145,25 @@ export class CinematicController {
     for (const btn of this.options.hudRefs.chapterButtons) {
       btn.addEventListener('click', () => {
         const sceneIdx = Number(btn.dataset.sceneIndex);
-        const chapterEl = this.options.overlaysEl.querySelector<HTMLElement>(
-          `.journey-chapter[data-scene="${sceneIdx}"]`
-        );
-        if (!chapterEl) return;
+        if (this.reducedMotion) {
+          const chapterEl = this.options.overlaysEl.querySelector<HTMLElement>(
+            `.journey-chapter[data-scene="${sceneIdx}"]`
+          );
+          if (!chapterEl) return;
+          const targetScroll = chapterEl.offsetTop + this.options.sectionEl.offsetTop;
+          window.scrollTo({ top: targetScroll, behavior: 'auto' });
+          return;
+        }
 
-        const targetScroll = chapterEl.offsetTop + this.options.sectionEl.offsetTop;
+        const chapterMeta = SCENE_CHAPTERS.find((c) => c.index === sceneIdx);
+        if (!chapterMeta) return;
+        const maxTravel = Math.max(0, this.options.sectionEl.offsetHeight - window.innerHeight);
+        const targetScroll = this.options.sectionEl.offsetTop + maxTravel * chapterMeta.progress;
+
         if (this.options.scrollToY) {
           this.options.scrollToY(targetScroll);
         } else {
-          window.scrollTo({ top: targetScroll, behavior: this.reducedMotion ? 'auto' : 'smooth' });
+          window.scrollTo({ top: targetScroll, behavior: 'smooth' });
         }
       });
     }

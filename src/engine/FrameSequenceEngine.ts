@@ -91,7 +91,7 @@ export class FrameSequenceEngine {
   }
 
   public get durationSeconds(): number {
-    return this.manifest?.source.duration ?? 14.9;
+    return this.manifest?.source.duration ?? 14.9167;
   }
 
   public get fps(): number {
