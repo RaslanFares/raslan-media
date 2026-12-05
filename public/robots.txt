@@ -56,7 +56,9 @@ Allow: /
 User-agent: cohere-ai
 Allow: /
 
-# --- Sitemaps ---
+# --- Sitemaps & AI Context ---
+Allow: /llms.txt
+Allow: /llms-full.txt
 Sitemap: https://raslanmedia.raslans.net/sitemap.xml
 Sitemap: https://raslanmedia.raslans.net/sitemap-en.xml
 Sitemap: https://raslanmedia.raslans.net/sitemap-landing.xml

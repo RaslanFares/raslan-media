@@ -30,6 +30,7 @@
     <meta property="og:site_name" content="RASLAN MEDIA" />
     <meta property="og:url" content="https://raslanmedia.raslans.net/en/" />
     <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="ar_EG" />
     <meta property="og:title" content="RASLAN MEDIA — Cinema Production | The Camera Journey" />
     <meta
       property="og:description"
@@ -38,6 +39,7 @@
     <meta property="og:image" content="https://raslanmedia.raslans.net/assets/brand/og-cover.webp" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="RASLAN MEDIA — The Camera Journey" />
+    <meta name="twitter:description" content="4K cinema commercials, brand films, DaVinci color grading, AI video & integrated campaigns in Egypt & GCC." />
     <meta name="twitter:image" content="https://raslanmedia.raslans.net/assets/brand/og-cover.webp" />
 
     <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/favicon-32.png" />
@@ -55,14 +57,32 @@
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "Organization",
-        "name": "RASLAN MEDIA",
-        "alternateName": "رسلان ميديا للإنتاج السينمائي",
-        "url": "https://raslanmedia.raslans.net/en/",
-        "inLanguage": "en",
-        "logo": "https://raslanmedia.raslans.net/assets/brand/logo-mark.png",
-        "email": "raslan_media@raslans.net",
-        "sameAs": ["https://x.com/Raslan_media", "https://www.pinterest.com/mediaraslan/", "https://www.facebook.com/raslanmedia/", "https://www.instagram.com/raslan_media_production", "https://www.youtube.com/@raslans_marketing"]
+        "@graph": [
+          {
+            "@type": ["Organization", "ProfessionalService"],
+            "@id": "https://raslanmedia.raslans.net/#organization",
+            "name": "RASLAN MEDIA",
+            "alternateName": ["Raslan Media", "رسلان ميديا"],
+            "url": "https://raslanmedia.raslans.net/en/",
+            "inLanguage": "en",
+            "logo": "https://raslanmedia.raslans.net/assets/brand/logo-mark.webp",
+            "image": "https://raslanmedia.raslans.net/assets/brand/og-cover.webp",
+            "email": "raslan_media@raslans.net",
+            "telephone": "+201123300266",
+            "priceRange": "$$",
+            "areaServed": ["EG", "SA", "AE", "KW", "QA"],
+            "sameAs": ["https://x.com/Raslan_media", "https://www.pinterest.com/mediaraslan/", "https://www.facebook.com/raslanmedia/", "https://www.instagram.com/raslan_media_production"]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://raslanmedia.raslans.net/#website",
+            "name": "RASLAN MEDIA",
+            "alternateName": ["Raslan Media", "رسلان ميديا"],
+            "url": "https://raslanmedia.raslans.net/en/",
+            "inLanguage": "en",
+            "publisher": { "@id": "https://raslanmedia.raslans.net/#organization" }
+          }
+        ]
       }
     </script>
   </head>
@@ -350,7 +370,7 @@
           <div class="services-grid">
             <article class="service-card" data-service-id="cinematic-production">
               <div class="service-card__thumb">
-                <img src="/assets/stills/still-camera.webp" alt="Cinematic Production" loading="lazy" />
+                <img src="/assets/stills/still-camera.webp" alt="Cinematic Production" loading="lazy" width="1440" height="810" decoding="async" />
               </div>
               <div class="service-card__body">
                 <div class="service-card__top">
@@ -370,7 +390,7 @@
 
             <article class="service-card" data-service-id="commercial-video">
               <div class="service-card__thumb">
-                <img src="/assets/stills/still-director-monitor.webp" alt="Commercial Video Production" loading="lazy" />
+                <img src="/assets/stills/still-director-monitor.webp" alt="Commercial Video Production" loading="lazy" width="1440" height="810" decoding="async" />
               </div>
               <div class="service-card__body">
                 <div class="service-card__top">
@@ -390,7 +410,7 @@
 
             <article class="service-card" data-service-id="video-editing">
               <div class="service-card__thumb">
-                <img src="/assets/stills/still-color-suite.webp" alt="Professional Video Editing" loading="lazy" />
+                <img src="/assets/stills/still-color-suite.webp" alt="Professional Video Editing" loading="lazy" width="1440" height="810" decoding="async" />
               </div>
               <div class="service-card__body">
                 <div class="service-card__top">
@@ -410,7 +430,7 @@
 
             <article class="service-card" data-service-id="ai-video-production">
               <div class="service-card__thumb">
-                <img src="/assets/stills/still-soundstage.webp" alt="AI Video Production" loading="lazy" />
+                <img src="/assets/stills/still-soundstage.webp" alt="AI Video Production" loading="lazy" width="1440" height="810" decoding="async" />
               </div>
               <div class="service-card__body">
                 <div class="service-card__top">
@@ -430,7 +450,7 @@
 
             <article class="service-card" data-service-id="commercial-photography">
               <div class="service-card__thumb">
-                <img src="/assets/stills/still-commercial-bottle.webp" alt="Commercial Photography" loading="lazy" />
+                <img src="/assets/stills/still-commercial-bottle.webp" alt="Commercial Photography" loading="lazy" width="1440" height="810" decoding="async" />
               </div>
               <div class="service-card__body">
                 <div class="service-card__top">
@@ -450,7 +470,7 @@
 
             <article class="service-card" data-service-id="social-media-content">
               <div class="service-card__thumb">
-                <img src="/assets/stills/still-splash-finale.webp" alt="Social Media Content Production" loading="lazy" />
+                <img src="/assets/stills/still-splash-finale.webp" alt="Social Media Content Production" loading="lazy" width="1440" height="810" decoding="async" />
               </div>
               <div class="service-card__body">
                 <div class="service-card__top">
@@ -470,7 +490,7 @@
 
             <article class="service-card" data-service-id="creative-direction">
               <div class="service-card__thumb">
-                <img src="/assets/stills/still-lens-iris.webp" alt="Creative Direction" loading="lazy" />
+                <img src="/assets/stills/still-lens-iris.webp" alt="Creative Direction" loading="lazy" width="1440" height="810" decoding="async" />
               </div>
               <div class="service-card__body">
                 <div class="service-card__top">
@@ -490,7 +510,7 @@
 
             <article class="service-card" data-service-id="brand-campaign">
               <div class="service-card__thumb">
-                <img src="/assets/stills/still-node-graph.webp" alt="Brand Campaign Production" loading="lazy" />
+                <img src="/assets/stills/still-node-graph.webp" alt="Brand Campaign Production" loading="lazy" width="1440" height="810" decoding="async" />
               </div>
               <div class="service-card__body">
                 <div class="service-card__top">
@@ -586,7 +606,7 @@
           <div id="portfolio-grid" class="portfolio-grid">
             <article class="work-card" data-category="cinematic" data-work-id="client-capital-link-4k">
               <div class="work-thumb">
-                <img src="https://i.ytimg.com/vi/xdzrMQathzw/hqdefault.jpg" alt="Capital Link 4K Cinema Commercial" loading="lazy" />
+                <img src="https://i.ytimg.com/vi/xdzrMQathzw/hqdefault.jpg" alt="Capital Link 4K Cinema Commercial" loading="lazy" width="480" height="360" decoding="async" />
                 <span class="work-badge work-badge--client" data-work-badge>CLIENT PRODUCTION</span>
               </div>
               <div class="work-body">
@@ -606,7 +626,7 @@
 
             <article class="work-card" data-category="commercial" data-work-id="client-koshary-hend">
               <div class="work-thumb">
-                <img src="https://i.ytimg.com/vi/Nx7BgVZ8_BY/hqdefault.jpg" alt="Koshary Hend Cinema Commercial" loading="lazy" />
+                <img src="https://i.ytimg.com/vi/Nx7BgVZ8_BY/hqdefault.jpg" alt="Koshary Hend Cinema Commercial" loading="lazy" width="480" height="360" decoding="async" />
                 <span class="work-badge work-badge--client" data-work-badge>CLIENT PRODUCTION</span>
               </div>
               <div class="work-body">
@@ -626,7 +646,7 @@
 
             <article class="work-card" data-category="social" data-work-id="client-commercial-bts-short">
               <div class="work-thumb">
-                <img src="https://i.ytimg.com/vi/GcUfFNkDR0g/hq2.jpg" alt="Behind the scenes commercial production short" loading="lazy" />
+                <img src="https://i.ytimg.com/vi/GcUfFNkDR0g/hq2.jpg" alt="Behind the scenes commercial production short" loading="lazy" width="480" height="360" decoding="async" />
                 <span class="work-badge work-badge--client" data-work-badge>CLIENT PRODUCTION</span>
               </div>
               <div class="work-body">
@@ -671,7 +691,7 @@
           <div class="blog-grid">
             <article class="blog-card" data-blog-slug="cinematic-production">
               <div class="blog-card__thumb">
-                <img src="/assets/stills/still-camera.webp" alt="Cinematic Production Guide" loading="lazy" />
+                <img src="/assets/stills/still-camera.webp" alt="Cinematic Production Guide" loading="lazy" width="1440" height="810" decoding="async" />
               </div>
               <div class="blog-card__body">
                 <div class="blog-card__meta">
@@ -689,7 +709,7 @@
 
             <article class="blog-card" data-blog-slug="commercial-video-production">
               <div class="blog-card__thumb">
-                <img src="/assets/stills/still-director-monitor.webp" alt="Commercial Video Guide" loading="lazy" />
+                <img src="/assets/stills/still-director-monitor.webp" alt="Commercial Video Guide" loading="lazy" width="1440" height="810" decoding="async" />
               </div>
               <div class="blog-card__body">
                 <div class="blog-card__meta">
@@ -707,7 +727,7 @@
 
             <article class="blog-card" data-blog-slug="ai-video-production">
               <div class="blog-card__thumb">
-                <img src="/assets/stills/still-node-graph.webp" alt="AI Video Production Guide" loading="lazy" />
+                <img src="/assets/stills/still-node-graph.webp" alt="AI Video Production Guide" loading="lazy" width="1440" height="810" decoding="async" />
               </div>
               <div class="blog-card__body">
                 <div class="blog-card__meta">
@@ -725,7 +745,7 @@
 
             <article class="blog-card" data-blog-slug="brand-campaign-production">
               <div class="blog-card__thumb">
-                <img src="/assets/stills/still-soundstage.webp" alt="Brand Campaign Guide" loading="lazy" />
+                <img src="/assets/stills/still-soundstage.webp" alt="Brand Campaign Guide" loading="lazy" width="1440" height="810" decoding="async" />
               </div>
               <div class="blog-card__body">
                 <div class="blog-card__meta">
@@ -824,8 +844,7 @@
               src="/assets/brand/logo-full-light.webp"
               alt="RASLAN MEDIA — Cinema Production"
               class="footer-logo-full"
-              loading="lazy"
-            />
+              loading="lazy" width="900" height="525" decoding="async" />
             <p class="footer-about" data-i18n="footer.about">
               RASLAN MEDIA — Cinema Production studio crafting 4K commercials, cinematic productions, post-production
               grading, AI video, and integrated brand campaigns.
@@ -861,7 +880,6 @@
             <ul class="footer-links">
               <li><a href="https://wa.me/201123300266" target="_blank" rel="noopener noreferrer" data-en="WhatsApp: +20 112 330 0266" data-ar="واتساب: +20 112 330 0266">WhatsApp: +20 112 330 0266</a></li>
               <li><a href="mailto:raslan_media@raslans.net">raslan_media@raslans.net</a></li>
-              <li><a href="https://www.youtube.com/@raslans_marketing" target="_blank" rel="noopener noreferrer" data-en="YouTube: @raslans_marketing" data-ar="يوتيوب: @raslans_marketing">YouTube: @raslans_marketing</a></li>
               <li><a href="/en/work.html#flagship" data-en="Flagship 4K Reel: Capital Link" data-ar="العمل الرئيسي 4K: Capital Link">Flagship 4K Reel: Capital Link</a></li>
               <li><a href="https://raslanmedia.raslans.net/">raslanmedia.raslans.net</a></li>
             </ul>

@@ -22,6 +22,7 @@ export interface ControllerOptions {
   onLoadProgress?: (ratio: number, loaded: number, total: number) => void;
   onEngineReady?: () => void;
   scrollToY?: (y: number) => void;
+  deferFullFill?: boolean;
 }
 
 export class CinematicController {
@@ -41,18 +42,27 @@ export class CinematicController {
   constructor(options: ControllerOptions) {
     this.options = options;
     this.overlays = new OverlayTimeline(options.overlaysEl, options.hudRefs);
-    this.engine = new FrameSequenceEngine(options.canvasEl, options.fallbackVideoEl, {
-      onProgress: options.onLoadProgress,
-      onReady: () => {
-        this.engine.setProgress(this.renderedProgress);
-        this.engine.render(true);
-        this.overlays.update(this.renderedProgress, this.engine.durationSeconds, this.engine.fps);
-        options.onEngineReady?.();
+    this.engine = new FrameSequenceEngine(
+      options.canvasEl,
+      options.fallbackVideoEl,
+      {
+        onProgress: options.onLoadProgress,
+        onReady: () => {
+          this.engine.setProgress(this.renderedProgress);
+          this.engine.render(true);
+          this.overlays.update(this.renderedProgress, this.engine.durationSeconds, this.engine.fps);
+          options.onEngineReady?.();
+        },
+        onFallbackActivated: () => {
+          options.hudRefs.fallbackBadgeEl?.removeAttribute('hidden');
+        }
       },
-      onFallbackActivated: () => {
-        options.hudRefs.fallbackBadgeEl?.removeAttribute('hidden');
-      }
-    });
+      Boolean(options.deferFullFill)
+    );
+  }
+
+  public startFullSequence(): void {
+    this.engine.startFullBackgroundFill();
   }
 
   public async mount(): Promise<void> {

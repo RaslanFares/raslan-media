@@ -56,6 +56,8 @@ export function mountIntroGate(onEntered?: () => void): IntroGateHandle {
   const endImg = document.createElement('img');
   endImg.className = 'intro-end-frame';
   endImg.src = '/assets/brand/intro-lens-end.webp';
+  endImg.width = 1280;
+  endImg.height = 720;
   endImg.alt = '';
   endImg.setAttribute('aria-hidden', 'true');
 

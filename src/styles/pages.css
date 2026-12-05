@@ -695,13 +695,92 @@
   width: 100%;
 }
 
+/* SEO Regional Coverage Hubs, Case Studies & Capabilities */
+.seo-hub-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.9rem;
+  margin-top: 1.5rem;
+}
+
+.seo-hub-link {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 1rem 1.1rem;
+  border-radius: 14px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.seo-hub-link:hover {
+  transform: translateY(-2px);
+  border-color: var(--border-cyan);
+  box-shadow: 0 14px 30px -20px rgba(0, 87, 231, 0.24);
+}
+
+.seo-hub-link strong {
+  font-size: 0.95rem;
+  color: var(--ink-navy);
+}
+
+.seo-hub-link span {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.case-study-grid,
+.capabilities-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+}
+
+.case-study-card,
+.capability-card {
+  padding: 1.4rem 1.5rem;
+  border-radius: 18px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  box-shadow: 0 12px 30px -22px rgba(11, 18, 38, 0.14);
+}
+
+.case-study-card h3,
+.capability-card h3 {
+  margin: 0 0 0.55rem;
+  font-size: 1.08rem;
+  color: var(--ink-navy);
+}
+
+.case-study-card p,
+.capability-card p {
+  margin: 0 0 0.85rem;
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+}
+
+.case-study-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  font-size: 0.78rem;
+  color: var(--ink-blue);
+  font-weight: 600;
+}
+
 /* Responsive Sub-Page Overrides */
 @media (max-width: 1080px) {
   .gateway-card,
   .gateway-card--featured {
     grid-column: span 6;
   }
-  .blog-grid {
+  .blog-grid,
+  .seo-hub-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .article-layout {
@@ -715,7 +794,9 @@
 @media (max-width: 860px) {
   .service-detail-card,
   .featured-work-card,
-  .youtube-examples-grid {
+  .youtube-examples-grid,
+  .case-study-grid,
+  .capabilities-grid {
     grid-template-columns: 1fr;
   }
 }
@@ -727,7 +808,8 @@
   }
   .blog-grid,
   .article-features-grid,
-  .guarantees-list {
+  .guarantees-list,
+  .seo-hub-grid {
     grid-template-columns: 1fr;
   }
 }

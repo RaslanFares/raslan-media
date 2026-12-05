@@ -14,11 +14,17 @@ import { I18nManager } from './components/I18nManager';
 import { mountIntroGate } from './components/IntroGate';
 import { PortfolioSectionController } from './components/PortfolioSection';
 import { CinematicController } from './engine/CinematicController';
+import { trackAiReferral } from './utils/aiReferralTracker';
 
 gsap.registerPlugin(ScrollTrigger);
 
 function initHome(): void {
-  const intro = mountIntroGate();
+  trackAiReferral();
+  let cinematic: CinematicController | null = null;
+  const intro = mountIntroGate(() => {
+    cinematic?.startFullSequence();
+    ScrollTrigger.refresh();
+  });
 
   const stageSection = document.getElementById('camera-journey');
   const canvasEl = document.getElementById('cinema-canvas') as HTMLCanvasElement | null;
@@ -64,11 +70,12 @@ function initHome(): void {
   header.mount();
   portfolio.mount();
 
-  const cinematic = new CinematicController({
+  cinematic = new CinematicController({
     sectionEl: stageSection,
     canvasEl,
     fallbackVideoEl,
     overlaysEl,
+    deferFullFill: intro.mounted,
     hudRefs: {
       chapterLabelEl: document.getElementById('hud-chapter-label'),
       chapterCodeEl: document.getElementById('hud-chapter-code'),
@@ -91,7 +98,7 @@ function initHome(): void {
   });
 
   const syncLanguage = (lang: 'en' | 'ar') => {
-    cinematic.overlays.applyLanguage(lang);
+    cinematic?.overlays.applyLanguage(lang);
     portfolio.setLanguage(lang);
     ScrollTrigger.refresh();
   };
@@ -125,7 +132,7 @@ function initHome(): void {
     if (lenisTickerFn) gsap.ticker.remove(lenisTickerFn);
     lenis?.destroy();
     intro.destroy();
-    cinematic.destroy();
+    cinematic?.destroy();
     header.destroy();
     portfolio.destroy();
     ScrollTrigger.getAll().forEach((st) => st.kill());

@@ -12,7 +12,8 @@
     "generate-articles": "node scripts/generate-article-pages.mjs",
     "generate-ar-pages": "node scripts/generate-ar-pages.mjs",
     "generate-pages": "node scripts/generate-article-pages.mjs && node scripts/generate-ar-pages.mjs",
-    "validate-assets": "node scripts/validate-assets.mjs"
+    "validate-assets": "node scripts/validate-assets.mjs",
+    "index:existing": "node scripts/index-existing-pages.mjs"
   },
   "dependencies": {
     "@netlify/blobs": "^8.1.0",

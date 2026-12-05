@@ -1388,7 +1388,7 @@ export const SERVICE_ARTICLES: ServiceArticleData[] = [
       {
         q: { en: 'Can we align deliverables with our performance marketing agency?', ar: 'هل يمكن التنسيق مع فريق التسويق أو الميديا باير؟' },
         a: {
-          en: 'Yes—in fact, Raslan Marketing / Raslan Media builds creatives engineered directly for conversion performance alongside brand storytelling.',
+          en: 'Yes—in fact, RASLAN MEDIA builds creatives engineered directly for conversion performance alongside brand storytelling.',
           ar: 'نعم بالتأكيد؛ ننسق مع خطة الإعلانات لتوفير بدايات اختبار ومقاسات مخصصة لرفع العائد.'
         }
       },

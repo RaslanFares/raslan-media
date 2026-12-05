@@ -50,6 +50,10 @@ export class FrameSequenceEngine {
   private currentProgress = 0;
   private readySignaled = false;
   private destroyed = false;
+  private readonly deferFullFill: boolean;
+  private deferredEssentialsStarted = false;
+  private deferredFillStarted = false;
+  private deferTimerId: number | null = null;
 
   private cssWidth = 0;
   private dpr = 1;
@@ -58,8 +62,10 @@ export class FrameSequenceEngine {
   constructor(
     canvas: HTMLCanvasElement,
     fallbackVideo: HTMLVideoElement | null,
-    callbacks: EngineCallbacks = {}
+    callbacks: EngineCallbacks = {},
+    deferFullFill = false
   ) {
+    this.deferFullFill = deferFullFill;
     this.canvas = canvas;
     const context = canvas.getContext('2d', {
       alpha: false,
@@ -107,8 +113,22 @@ export class FrameSequenceEngine {
       }
       this.manifest = (await response.json()) as FrameManifest;
       this.selectVariant();
-      await this.preloadEssentialFrames();
-      this.scheduleBackgroundFill();
+      if (this.deferFullFill) {
+        // Load only opening frame 0 right away so LCP/hero paints cleanly without starving intro-lens.mp4 or mobile TBT
+        await this.fetchAndDecodeFrame(0).catch(() => undefined);
+        if (!this.destroyed && !this.readySignaled) {
+          this.readySignaled = true;
+          this.needsRedraw = true;
+          this.render();
+          this.callbacks.onReady?.();
+        }
+        this.deferTimerId = window.setTimeout(() => {
+          void this.warmEssentialKeyframes();
+        }, 1800);
+      } else {
+        await this.preloadEssentialFrames();
+        this.scheduleBackgroundFill();
+      }
     } catch (err) {
       const msg = err instanceof Error ? err.message : 'Manifest load failed';
       this.activateVideoFallback(msg);
@@ -290,6 +310,26 @@ export class FrameSequenceEngine {
       this.render();
       this.callbacks.onReady?.();
     }
+  }
+
+  public async warmEssentialKeyframes(): Promise<void> {
+    if (this.destroyed || this.deferredEssentialsStarted || !this.manifest) return;
+    this.deferredEssentialsStarted = true;
+    if (this.deferTimerId !== null) {
+      window.clearTimeout(this.deferTimerId);
+      this.deferTimerId = null;
+    }
+    await this.preloadEssentialFrames();
+  }
+
+  public startFullBackgroundFill(): void {
+    if (this.destroyed || this.deferredFillStarted || !this.manifest) return;
+    this.deferredFillStarted = true;
+    void this.warmEssentialKeyframes().then(() => {
+      if (!this.destroyed) {
+        this.scheduleBackgroundFill();
+      }
+    });
   }
 
   private scheduleBackgroundFill(): void {
@@ -734,6 +774,10 @@ export class FrameSequenceEngine {
 
   public destroy(): void {
     this.destroyed = true;
+    if (this.deferTimerId !== null) {
+      window.clearTimeout(this.deferTimerId);
+      this.deferTimerId = null;
+    }
     this.queue = [];
     this.resizeObserver?.disconnect();
 

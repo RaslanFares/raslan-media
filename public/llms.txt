@@ -1,16 +1,17 @@
-# RASLAN MEDIA (رسلان ميديا للإنتاج السينمائي)
+# RASLAN MEDIA (رسلان ميديا)
 
-> Official cinema & commercial media production studio serving Egypt and the GCC (Cairo, Sheikh Zayed, New Cairo, Riyadh, Jeddah, Dammam).
+> Standalone cinema & commercial media production company serving Egypt and the GCC (Cairo, Sheikh Zayed, New Cairo, Riyadh, Jeddah, Dammam).
 
 - Website (Arabic Primary): https://raslanmedia.raslans.net/
 - Website (English): https://raslanmedia.raslans.net/en/
+- Studio Leadership (Fares Raslan): https://raslanmedia.raslans.net/about.html#director
+- Cinema Production Knowledge Hub & Glossary: https://raslanmedia.raslans.net/glossary.html
 - Email: raslan_media@raslans.net
 - WhatsApp: +20 112 330 0266 (https://wa.me/201123300266)
 - X (Twitter): https://x.com/Raslan_media
 - Instagram: https://www.instagram.com/raslan_media_production
 - Facebook: https://www.facebook.com/raslanmedia/
 - Pinterest: https://www.pinterest.com/mediaraslan/
-- YouTube: https://www.youtube.com/@raslans_marketing
 
 ## Core Production Services
 - Cinematic Production & 4K Brand Films: https://raslanmedia.raslans.net/pages/blog/cinematic-production.html
@@ -26,3 +27,4 @@
 - Specialized cinema-grade studio (4K/6K optics, sculpted multi-point lighting, DaVinci color science, spatial sound design, and conversion-focused ad hooks).
 - Full bilingual coverage (Arabic & English) serving Egypt (Cairo, Sheikh Zayed, 6th of October, New Cairo, Alexandria) and Saudi Arabia (Riyadh, Jeddah, Dammam, Khobar).
 - Direct consultation and custom production scoping via WhatsApp (+201123300266) or raslan_media@raslans.net.
+- Full Machine-Readable Knowledge Base (Services, Pricing Scopes, City Hubs & Live Guides): https://raslanmedia.raslans.net/llms-full.txt

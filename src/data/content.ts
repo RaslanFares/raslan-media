@@ -8,7 +8,7 @@ import type {
 
 /**
  * Editable Studio & Verified Contact Configuration
- * Verified channels from Raslan Marketing / Raslan Media official properties (raslans.net & @raslans_marketing).
+ * Independent studio entity: RASLAN MEDIA / رسلان ميديا.
  */
 export const STUDIO_CONFIG = {
   brandName: { en: 'RASLAN MEDIA', ar: 'رسلان ميديا' },
@@ -17,13 +17,11 @@ export const STUDIO_CONFIG = {
   contactEmail: 'raslan_media@raslans.net',
   whatsappNumber: '201123300266',
   whatsappDisplay: '+20 112 330 0266',
-  youtubeChannel: 'https://www.youtube.com/@raslans_marketing',
   socials: {
     x: 'https://x.com/Raslan_media',
     pinterest: 'https://www.pinterest.com/mediaraslan/',
     facebook: 'https://www.facebook.com/raslanmedia/',
-    instagram: 'https://www.instagram.com/raslan_media_production',
-    youtube: 'https://www.youtube.com/@raslans_marketing'
+    instagram: 'https://www.instagram.com/raslan_media_production'
   },
   backendEndpoint: null as string | null
 };
@@ -161,7 +159,7 @@ export const UI_COPY = {
     examplesHeading: { en: 'CLIENT COMMERCIAL EXAMPLES', ar: 'أمثلة حقيقية للأعمال' },
     samplesHeading: { en: 'STUDIO CAMERA JOURNEY SHOWCASE (DEMO REEL)', ar: 'نماذج استعراضية من فيلم الاستوديو' },
     notice: {
-      en: 'Above: Verified client productions by Raslan Media / Raslans Marketing. Below: Sample showcase clips clearly separated from client productions.',
+      en: 'Above: Verified client productions by RASLAN MEDIA. Below: Sample showcase clips clearly separated from client productions.',
       ar: 'في الأعلى: أعمال حقيقية منفذة لصالح عملائنا ومرفوعة على قناتنا الرسمية. في الأسفل: مقاطع استعراضية تجريبية مفصولة بوضوح عن أعمال العملاء.'
     },
     sampleBadge: { en: 'SAMPLE SHOWCASE', ar: 'نموذج عرض استوديو' },

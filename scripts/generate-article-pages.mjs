@@ -69,7 +69,6 @@ const CHROME_COPY = {
     footerColContact: 'Direct Channels',
     sitemapLabel: 'XML Sitemap',
     waChannel: 'WhatsApp: +20 112 330 0266',
-    ytChannel: 'YouTube: @raslans_marketing',
     flagshipChannel: 'Flagship 4K Reel: Capital Link',
     footerRights: '© 2026 RASLAN MEDIA — Cinema Production. All visual productions & studio branding reserved.',
     backToBlog: 'Back to All 8 Guides',
@@ -135,7 +134,6 @@ const CHROME_COPY = {
     footerColContact: 'التواصل والقنوات الرسمية',
     sitemapLabel: 'خريطة الموقع XML',
     waChannel: 'واتساب: +20 112 330 0266',
-    ytChannel: 'يوتيوب: @raslans_marketing',
     flagshipChannel: 'العمل الرئيسي 4K: Capital Link',
     footerRights: '© 2026 رسلان ميديا — للإنتاج السينمائي. جميع الحقوق محفوظة.',
     backToBlog: 'العودة إلى المدونة',
@@ -175,7 +173,13 @@ function buildArticleHtml(article, allArticles, lang) {
 
   const waHref = `https://wa.me/201123300266?text=${encodeURIComponent(article.whatsappMessage[lang])}`;
   const showcaseHref = article.showcaseWorkUrl.startsWith('/') ? `${prefix}${article.showcaseWorkUrl}` : article.showcaseWorkUrl;
-  const siteTitleSuffix = isAr ? 'رسلان ميديا للإنتاج السينمائي' : 'RASLAN MEDIA';
+  const siteTitleSuffix = isAr ? 'رسلان ميديا' : 'RASLAN MEDIA';
+  const rawTitle = article.title[lang];
+  const beforeColon = rawTitle.split(':')[0].trim();
+  const conciseCore = beforeColon.length >= 16 && beforeColon.length <= 46 ? beforeColon : rawTitle.slice(0, 44).replace(/\s+\S*$/, '');
+  const serpTitle = `${conciseCore} | ${siteTitleSuffix}`;
+  const rawDesc = article.lead[lang];
+  const conciseDesc = rawDesc.length <= 156 ? rawDesc : `${rawDesc.slice(0, 152).replace(/\s+\S*$/, '')}...`;
 
   const featuresHtml = article.features
     .map(
@@ -219,6 +223,38 @@ function buildArticleHtml(article, allArticles, lang) {
     .map((g, idx) => `<li data-guarantee="${idx}">${escapeHtml(g)}</li>`)
     .join('');
 
+  const cityHubsBySlug = {
+    'cinematic-production': ['cinema-production-in-cairo', 'cinema-production-in-jeddah'],
+    'commercial-video-production': ['commercial-video-in-sheikh-zayed', 'commercial-video-in-riyadh'],
+    'professional-video-editing': ['video-editing-in-cairo', 'video-editing-in-riyadh'],
+    'ai-video-production': ['ai-video-production-in-dammam', 'ai-video-production-in-cairo'],
+    'commercial-photography': ['product-photography-in-6-october', 'product-photography-in-riyadh'],
+    'social-media-content-production': ['reels-production-in-new-cairo', 'reels-production-in-riyadh'],
+    'creative-direction': ['cinema-production-in-cairo', 'commercial-video-in-riyadh'],
+    'brand-campaign-production': ['podcast-studio-in-alexandria', 'commercial-video-in-riyadh']
+  };
+  const cityLabelMap = {
+    'cinema-production-in-cairo': { ar: 'الإنتاج السينمائي في القاهرة', en: 'Cinema Production in Cairo' },
+    'cinema-production-in-jeddah': { ar: 'الإنتاج السينمائي في جدة', en: 'Cinema Production in Jeddah' },
+    'commercial-video-in-sheikh-zayed': { ar: 'تصوير الإعلانات في الشيخ زايد', en: 'Commercial Video in Sheikh Zayed' },
+    'commercial-video-in-riyadh': { ar: 'تصوير الإعلانات في الرياض', en: 'Commercial Video in Riyadh' },
+    'video-editing-in-cairo': { ar: 'المونتاج الاحترافي في القاهرة', en: 'Video Editing in Cairo' },
+    'video-editing-in-riyadh': { ar: 'المونتاج الاحترافي في الرياض', en: 'Video Editing in Riyadh' },
+    'ai-video-production-in-dammam': { ar: 'إنتاج الفيديو بالذكاء الاصطناعي في الدمام', en: 'AI Video Production in Dammam' },
+    'ai-video-production-in-cairo': { ar: 'إنتاج الفيديو بالذكاء الاصطناعي في القاهرة', en: 'AI Video Production in Cairo' },
+    'product-photography-in-6-october': { ar: 'تصوير المنتجات في 6 أكتوبر', en: 'Product Photography in 6th of October' },
+    'product-photography-in-riyadh': { ar: 'تصوير المنتجات في الرياض', en: 'Product Photography in Riyadh' },
+    'reels-production-in-new-cairo': { ar: 'تصوير الريلز في القاهرة الجديدة', en: 'Reels Production in New Cairo' },
+    'reels-production-in-riyadh': { ar: 'تصوير الريلز في الرياض', en: 'Reels Production in Riyadh' },
+    'podcast-studio-in-alexandria': { ar: 'استوديو البودكاست في الإسكندرية', en: 'Podcast Studio in Alexandria' }
+  };
+  const cityHubLinksHtml = (cityHubsBySlug[article.slug] || [])
+    .map((hubSlug) => {
+      const lbl = cityLabelMap[hubSlug]?.[lang] || hubSlug;
+      return `<a href="${route(`/landing/${hubSlug}`)}" class="btn-ghost btn-compact">${escapeHtml(lbl)}</a>`;
+    })
+    .join('');
+
   const faqsHtml = article.faqs
     .map(
       (faq, idx) => `
@@ -236,7 +272,7 @@ function buildArticleHtml(article, allArticles, lang) {
       return `
               <a href="${route(`/pages/blog/${rel.slug}.html`)}" class="blog-card no-underline">
                 <div class="blog-card__thumb">
-                  <img src="${rel.heroImage}" alt="${escapeHtml(rel.title[lang])}" loading="lazy" />
+                  <img src="${rel.heroImage}" alt="${escapeHtml(rel.title[lang])}" width="1440" height="810" loading="lazy" decoding="async" />
                 </div>
                 <div class="blog-card__body">
                   <div class="blog-card__meta">
@@ -253,20 +289,85 @@ function buildArticleHtml(article, allArticles, lang) {
     .map((s) => `<li><a href="${route(`/pages/blog/${s.slug}.html`)}">${escapeHtml(s.label)}</a></li>`)
     .join('\n              ');
 
-  const faqSchema = {
+  const schemaGraph = {
     '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    inLanguage: lang,
-    mainEntity: article.faqs.map((f) => ({
-      '@type': 'Question',
-      name: f.q[lang],
-      acceptedAnswer: { '@type': 'Answer', text: f.a[lang] }
-    }))
+    '@graph': [
+      {
+        '@type': 'Organization',
+        '@id': 'https://raslanmedia.raslans.net/#organization',
+        name: isAr ? 'رسلان ميديا' : 'RASLAN MEDIA',
+        alternateName: isAr ? ['رسلان ميديا للإنتاج السينمائي', 'RASLAN MEDIA'] : ['Raslan Media', 'رسلان ميديا'],
+        url: isAr ? 'https://raslanmedia.raslans.net/' : 'https://raslanmedia.raslans.net/en/',
+        logo: 'https://raslanmedia.raslans.net/assets/brand/logo-mark.webp',
+        email: 'raslan_media@raslans.net',
+        telephone: '+201123300266',
+        sameAs: [
+          'https://x.com/Raslan_media',
+          'https://www.pinterest.com/mediaraslan/',
+          'https://www.facebook.com/raslanmedia/',
+          'https://www.instagram.com/raslan_media_production'
+        ]
+      },
+      {
+        '@type': 'WebSite',
+        '@id': 'https://raslanmedia.raslans.net/#website',
+        name: isAr ? 'رسلان ميديا' : 'RASLAN MEDIA',
+        alternateName: isAr ? ['رسلان ميديا للإنتاج السينمائي', 'RASLAN MEDIA'] : ['Raslan Media', 'رسلان ميديا'],
+        url: isAr ? 'https://raslanmedia.raslans.net/' : 'https://raslanmedia.raslans.net/en/',
+        inLanguage: lang,
+        publisher: { '@id': 'https://raslanmedia.raslans.net/#organization' }
+      },
+      {
+        '@type': 'Article',
+        headline: article.title[lang],
+        description: conciseDesc,
+        image: `https://raslanmedia.raslans.net${article.heroImage}`,
+        inLanguage: lang,
+        datePublished: '2026-10-01',
+        dateModified: '2026-12-02',
+        mainEntityOfPage: canonicalUrl,
+        author: {
+          '@type': 'Person',
+          '@id': 'https://raslanmedia.raslans.net/#director',
+          name: isAr ? 'فارس رسلان' : 'Fares Raslan',
+          jobTitle: isAr ? 'المدير الإبداعي والمنتج التنفيذي' : 'Creative Director & Executive Producer',
+          url: `https://raslanmedia.raslans.net${route('/about.html')}`,
+          worksFor: { '@id': 'https://raslanmedia.raslans.net/#organization' },
+          sameAs: [
+            'https://x.com/Raslan_media',
+            'https://www.instagram.com/raslan_media_production',
+            'https://www.facebook.com/raslanmedia/'
+          ]
+        },
+        publisher: { '@id': 'https://raslanmedia.raslans.net/#organization' }
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: c.navHome, item: `https://raslanmedia.raslans.net${route('/')}` },
+          { '@type': 'ListItem', position: 2, name: c.navBlog, item: `https://raslanmedia.raslans.net${route('/blog.html')}` },
+          { '@type': 'ListItem', position: 3, name: conciseCore }
+        ]
+      },
+      {
+        '@type': 'FAQPage',
+        inLanguage: lang,
+        mainEntity: article.faqs.map((f) => ({
+          '@type': 'Question',
+          name: f.q[lang],
+          acceptedAnswer: { '@type': 'Answer', text: f.a[lang] }
+        }))
+      }
+    ]
   };
 
   return `<!doctype html>
 <html lang="${lang}" dir="${dir}">
   <head>
+    <!-- Google Tag Manager & GA4 -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-PRP9WTVN');</script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-2QBM58YRV2"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-2QBM58YRV2');</script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <script>
@@ -276,18 +377,26 @@ function buildArticleHtml(article, allArticles, lang) {
         }
       } catch {}
     </script>
-    <title>${escapeHtml(article.title[lang])} | ${siteTitleSuffix}</title>
-    <meta name="description" content="${escapeHtml(article.lead[lang])}" />
+    <title>${escapeHtml(serpTitle)}</title>
+    <meta name="description" content="${escapeHtml(conciseDesc)}" />
     <link rel="canonical" href="${canonicalUrl}" />
     <link rel="alternate" hreflang="ar" href="${arUrl}" />
     <link rel="alternate" hreflang="en" href="${enUrl}" />
     <link rel="alternate" hreflang="x-default" href="${arUrl}" />
+    <link rel="alternate" type="application/rss+xml" title="رسلان ميديا للإنتاج السينمائي — المدونة" href="https://raslanmedia.raslans.net/rss.xml" />
+    <link rel="alternate" type="application/rss+xml" title="RASLAN MEDIA — Production Journal" href="https://raslanmedia.raslans.net/rss-en.xml" />
     <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="${escapeHtml(isAr ? 'رسلان ميديا' : 'RASLAN MEDIA')}" />
     <meta property="og:locale" content="${isAr ? 'ar_EG' : 'en_US'}" />
+    <meta property="og:locale:alternate" content="${isAr ? 'en_US' : 'ar_EG'}" />
     <meta property="og:url" content="${canonicalUrl}" />
-    <meta property="og:title" content="${escapeHtml(article.title[lang])}" />
-    <meta property="og:description" content="${escapeHtml(article.lead[lang])}" />
+    <meta property="og:title" content="${escapeHtml(serpTitle)}" />
+    <meta property="og:description" content="${escapeHtml(conciseDesc)}" />
     <meta property="og:image" content="https://raslanmedia.raslans.net${article.heroImage}" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="${escapeHtml(serpTitle)}" />
+    <meta name="twitter:description" content="${escapeHtml(conciseDesc)}" />
+    <meta name="twitter:image" content="https://raslanmedia.raslans.net${article.heroImage}" />
     <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/favicon-32.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/assets/brand/apple-touch-icon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -296,9 +405,10 @@ function buildArticleHtml(article, allArticles, lang) {
       href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@600;700;800&family=Cormorant+Garamond:ital,wght@1,600;1,700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <script type="application/ld+json">${JSON.stringify(faqSchema)}</script>
+    <script type="application/ld+json">${JSON.stringify(schemaGraph)}</script>
   </head>
   <body data-page="blog-article" data-article-slug="${article.slug}">
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PRP9WTVN" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <a class="skip-link" href="#article-main">${escapeHtml(c.skipToArticle)}</a>
 
     <header id="site-header" class="site-header is-scrolled">
@@ -351,7 +461,7 @@ function buildArticleHtml(article, allArticles, lang) {
     <main id="article-main">
       <section class="page-hero">
         <div class="page-hero__bg" aria-hidden="true">
-          <img src="${article.heroImage}" alt="" />
+          <img src="${article.heroImage}" alt="" width="1440" height="810" decoding="async" />
         </div>
         <div class="container page-hero__inner">
           <nav class="breadcrumbs" aria-label="${escapeHtml(c.breadcrumbAria)}">
@@ -363,7 +473,9 @@ function buildArticleHtml(article, allArticles, lang) {
           </nav>
           <p class="section-eyebrow">
             <span data-art="badge">${escapeHtml(article.badge[lang])}</span> &middot;
-            <span data-art="read-time">${escapeHtml(article.readTime[lang])}</span>
+            <span data-art="read-time">${escapeHtml(article.readTime[lang])}</span> &middot;
+            <span><a href="${route('/about.html#director')}" class="no-underline">${isAr ? 'إعداد ومراجعة: فارس رسلان' : 'By Fares Raslan'}</a></span> &middot;
+            <time datetime="2026-12-02">${isAr ? 'تحديث: ٢ ديسمبر ٢٠٢٦' : 'Updated: Dec 2, 2026'}</time>
           </p>
           <h1 class="section-title" data-art="title">${escapeHtml(article.title[lang])}</h1>
           <p class="section-lead" data-art="lead">${escapeHtml(article.lead[lang])}</p>
@@ -484,6 +596,7 @@ function buildArticleHtml(article, allArticles, lang) {
             <section id="section-5" class="article-block">
               <h2 data-art="guarantees-title">${escapeHtml(article.guaranteesTitle[lang])}</h2>
               <ul class="guarantees-list">${guaranteesHtml}</ul>
+              <div class="btn-row btn-row--spaced">${cityHubLinksHtml}</div>
             </section>
 
             <section id="faq" class="article-block">
@@ -578,7 +691,7 @@ function buildArticleHtml(article, allArticles, lang) {
       <div class="container">
         <div class="footer-grid">
           <div>
-            <img src="/assets/brand/logo-full-light.webp" alt="${escapeHtml(c.logoAlt)}" class="footer-logo-full" loading="lazy" />
+            <img src="/assets/brand/logo-full-light.webp" alt="${escapeHtml(c.logoAlt)}" class="footer-logo-full" width="900" height="525" loading="lazy" decoding="async" />
             <p class="footer-about" data-i18n="footer.about">
               ${escapeHtml(c.footerAbout)}
             </p>
@@ -606,7 +719,6 @@ function buildArticleHtml(article, allArticles, lang) {
             <ul class="footer-links">
               <li><a href="https://wa.me/201123300266" target="_blank" rel="noopener noreferrer">${escapeHtml(c.waChannel)}</a></li>
               <li><a href="mailto:raslan_media@raslans.net">raslan_media@raslans.net</a></li>
-              <li><a href="https://www.youtube.com/@raslans_marketing" target="_blank" rel="noopener noreferrer">${escapeHtml(c.ytChannel)}</a></li>
               <li><a href="${route('/work.html#flagship')}">${escapeHtml(c.flagshipChannel)}</a></li>
               <li><a href="https://raslanmedia.raslans.net/">raslanmedia.raslans.net</a></li>
             </ul>
@@ -643,43 +755,6 @@ async function main() {
     fs.writeFileSync(arFile, arHtml, 'utf8');
     console.log(`[OK] Generated ${path.relative(ROOT_DIR, arFile)}`);
   }
-
-  const pagePairs = [
-    { ar: 'https://raslanmedia.raslans.net/', en: 'https://raslanmedia.raslans.net/en/', priority: '1.0' },
-    { ar: 'https://raslanmedia.raslans.net/about.html', en: 'https://raslanmedia.raslans.net/en/about.html', priority: '0.8' },
-    { ar: 'https://raslanmedia.raslans.net/services.html', en: 'https://raslanmedia.raslans.net/en/services.html', priority: '0.9' },
-    { ar: 'https://raslanmedia.raslans.net/work.html', en: 'https://raslanmedia.raslans.net/en/work.html', priority: '0.9' },
-    { ar: 'https://raslanmedia.raslans.net/blog.html', en: 'https://raslanmedia.raslans.net/en/blog.html', priority: '0.8' },
-    { ar: 'https://raslanmedia.raslans.net/contact.html', en: 'https://raslanmedia.raslans.net/en/contact.html', priority: '0.8' },
-    ...SERVICE_ARTICLES.map((a) => ({
-      ar: `https://raslanmedia.raslans.net/pages/blog/${a.slug}.html`,
-      en: `https://raslanmedia.raslans.net/en/pages/blog/${a.slug}.html`,
-      priority: '0.8'
-    }))
-  ];
-
-  const urlEntries = [];
-  for (const pair of pagePairs) {
-    for (const loc of [pair.ar, pair.en]) {
-      urlEntries.push(`  <url>
-    <loc>${loc}</loc>
-    <xhtml:link rel="alternate" hreflang="ar" href="${pair.ar}" />
-    <xhtml:link rel="alternate" hreflang="en" href="${pair.en}" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="${pair.ar}" />
-    <changefreq>monthly</changefreq>
-    <priority>${pair.priority}</priority>
-  </url>`);
-    }
-  }
-
-  const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:xhtml="http://www.w3.org/1999/xhtml">
-${urlEntries.join('\n')}
-</urlset>
-`;
-  fs.writeFileSync(SITEMAP_PATH, sitemapXml, 'utf8');
-  console.log(`[OK] Updated public/sitemap.xml (${urlEntries.length} URLs across EN & AR)`);
 }
 
 main();

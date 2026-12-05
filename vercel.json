@@ -39,6 +39,10 @@
       "destination": "/api/index?_fn=seo-rss&lang=en"
     },
     {
+      "source": "/llms-full.txt",
+      "destination": "/api/index?_fn=seo-llms"
+    },
+    {
       "source": "/en/landing/:slug*",
       "destination": "/api/index?_fn=seo-landing&slug=:slug*&lang=en"
     },

@@ -9,8 +9,17 @@ html.intro-pending body {
   overflow: hidden;
 }
 
+/* Solid curtain lets underlying page load and paint at opacity: 1 for crawlers while users see the lens */
+html.intro-pending::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  background-color: #ffffff;
+  pointer-events: none;
+}
+
 html.intro-pending body > *:not(#intro-gate) {
-  opacity: 0;
   pointer-events: none;
 }
 

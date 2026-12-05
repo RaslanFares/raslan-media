@@ -80,15 +80,36 @@
       background: #0f172a; border: 1px solid var(--cyan); color: #fff; box-shadow: 0 14px 40px rgba(0,0,0,0.5);
       display: none; max-width: 420px; font-size: 0.9rem;
     }
+    .toast.is-visible { display: block; }
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
     .preview-box { background: #fff; color: #0b1226; border-radius: 14px; padding: 24px; max-height: 520px; overflow-y: auto; line-height: 1.85; }
+    .preview-box.is-hidden { display: none; }
     .table-wrap { overflow-x: auto; }
+    .mb-16 { margin-bottom: 16px; }
+    .kw-input-grow { flex: 1; min-width: 260px; }
+    .table-empty { text-align: center; color: #94a3b8; }
+    .gen-meta { margin-bottom: 12px; color: var(--cyan); font-size: 0.9rem; }
+    .geo-checklist { line-height: 2; font-size: 0.9rem; color: #cbd5e1; }
+    .geo-probe-input { width: 100%; margin-bottom: 10px; }
+    .geo-probe-result { font-size: 0.88rem; line-height: 1.75; color: #cbd5e1; }
+    .btn-sm { padding: 5px 10px; font-size: 0.78rem; }
+    .link-cyan { color: #00d4ff; text-decoration: none; }
+    .link-post { color: #fff; font-weight: 700; text-decoration: none; }
+    .muted-note { color: #94a3b8; font-size: 0.82rem; margin-bottom: 6px; }
+    .err-note { color: #fca5a5; font-size: 0.75rem; }
+    .geo-score { color: #00d4ff; font-weight: 800; }
+    .meta-sub { font-size: 0.76rem; color: var(--muted); margin-top: 3px; }
+    .metric-num { font-weight: 800; color: #fff; }
+    .metric-ai { color: var(--cyan); font-weight: 800; }
+    .pill-static { background: rgba(148,163,184,0.16); color: #cbd5e1; }
+    .index-summary-box { margin-bottom: 14px; padding: 12px 14px; border-radius: 12px; background: rgba(0,212,255,0.08); border: 1px solid rgba(0,212,255,0.28); font-size: 0.86rem; line-height: 1.7; color: #e2e8f0; }
+    .index-summary-box.is-hidden { display: none; }
   </style>
 </head>
 <body>
   <header class="topbar">
     <div class="brand">
-      <img src="/assets/brand/logo-mark.webp" alt="RASLAN MEDIA" />
+      <img src="/assets/brand/logo-mark.webp" alt="RASLAN MEDIA" width="40" height="40" />
       <div>
         <h1>لوحة تحكم رسلان ميديا</h1>
         <span>raslanmedia.raslans.net · AI SEO &amp; Indexing Engine</span>
@@ -124,13 +145,24 @@
         <div class="stat-val" id="stat-indexed">-</div>
         <div class="stat-sub">Google + Bing + IndexNow + Yandex</div>
       </div>
+      <div class="stat">
+        <div class="stat-label">زيارات المقالات والصفحات</div>
+        <div class="stat-val" id="stat-views">-</div>
+        <div class="stat-sub" id="stat-ai-views">زيارات محركات الذكاء: -</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">نقرات وظهور البحث (GSC)</div>
+        <div class="stat-val" id="stat-gsc-clicks">-</div>
+        <div class="stat-sub" id="stat-gsc-impr">الظهور: -</div>
+      </div>
     </section>
 
     <div class="tabs">
-      <button class="tab-btn is-active" data-tab="keywords"><i class="fas fa-key"></i> الكلمات المفتاحية</button>
-      <button class="tab-btn" data-tab="generator"><i class="fas fa-wand-magic-sparkles"></i> توليد فوري ونشر</button>
-      <button class="tab-btn" data-tab="posts"><i class="fas fa-newspaper"></i> المقالات وصفحات الهبوط</button>
-      <button class="tab-btn" data-tab="logs"><i class="fas fa-clipboard-list"></i> سجل الكرون والأرشفة</button>
+      <button class="tab-btn is-active" type="button" data-tab="keywords"><i class="fas fa-key"></i> الكلمات المفتاحية</button>
+      <button class="tab-btn" type="button" data-tab="generator"><i class="fas fa-wand-magic-sparkles"></i> توليد فوري ونشر</button>
+      <button class="tab-btn" type="button" data-tab="posts"><i class="fas fa-newspaper"></i> المقالات وتتبع الزيارات والبحث</button>
+      <button class="tab-btn" type="button" data-tab="geo"><i class="fas fa-brain"></i> GEO &amp; AEO + الأسئلة</button>
+      <button class="tab-btn" type="button" data-tab="logs"><i class="fas fa-clipboard-list"></i> سجل الكرون والأرشفة</button>
     </div>
 
     <!-- TAB 1: KEYWORDS -->
@@ -145,13 +177,13 @@
             <button id="btn-gsc-sync" class="btn" type="button"><i class="fab fa-google"></i> مزامنة Search Console</button>
           </div>
         </div>
-        <form id="add-kw-form" class="toolbar" style="margin-bottom:16px;">
-          <input id="new-kw" type="text" placeholder="أضف كلمة مفتاحية جديدة (مثلاً: شركة تصوير إعلانات تجارية في التجمع)" style="flex:1;min-width:260px;" required />
-          <select id="new-type">
+        <form id="add-kw-form" class="toolbar mb-16">
+          <input id="new-kw" class="kw-input-grow" type="text" aria-label="أضف كلمة مفتاحية جديدة" placeholder="أضف كلمة مفتاحية جديدة (مثلاً: شركة تصوير إعلانات تجارية في التجمع)" required />
+          <select id="new-type" aria-label="نوع المحتوى">
             <option value="article">مقال ثنائي اللغة (5 مراحل)</option>
             <option value="landing">صفحة هبوط</option>
           </select>
-          <select id="new-cluster">
+          <select id="new-cluster" aria-label="التخصص أو التصنيف">
             <option value="cinematic-production">الإنتاج السينمائي</option>
             <option value="commercial-video-production">الفيديو الإعلاني</option>
             <option value="social-media-content-production">الريلز والسوشيال</option>
@@ -176,7 +208,7 @@
               </tr>
             </thead>
             <tbody id="kw-tbody">
-              <tr><td colspan="7" style="text-align:center;color:#94a3b8;">جاري التحميل...</td></tr>
+              <tr><td colspan="7" class="table-empty">جاري التحميل...</td></tr>
             </tbody>
           </table>
         </div>
@@ -189,10 +221,10 @@
         <div class="card-head">
           <h2>مولد المقالات وصفحات الهبوط الفوري (openai/gpt-oss-120b)</h2>
         </div>
-        <div class="grid-2" style="margin-bottom:16px;">
-          <input id="gen-kw" type="text" placeholder="اكتب الكلمة المفتاحية المستهدفة..." />
+        <div class="grid-2 mb-16">
+          <input id="gen-kw" type="text" aria-label="الكلمة المفتاحية المستهدفة" placeholder="اكتب الكلمة المفتاحية المستهدفة..." />
           <div class="toolbar">
-            <select id="gen-type">
+            <select id="gen-type" aria-label="نوع الصفحة المولدة">
               <option value="article">مقال ثنائي اللغة (عربي + إنجليزي)</option>
               <option value="landing">صفحة هبوط (عربي + إنجليزي)</option>
             </select>
@@ -200,8 +232,8 @@
             <button id="btn-publish-now" class="btn btn-success" type="button" disabled><i class="fas fa-paper-plane"></i> نشر وأرشفة فوراً</button>
           </div>
         </div>
-        <div id="gen-meta" style="margin-bottom:12px;color:var(--cyan);font-size:0.9rem;"></div>
-        <div id="gen-preview" class="preview-box" style="display:none;"></div>
+        <div id="gen-meta" class="gen-meta"></div>
+        <div id="gen-preview" class="preview-box is-hidden"></div>
       </div>
     </section>
 
@@ -209,23 +241,89 @@
     <section id="tab-posts" class="panel">
       <div class="card">
         <div class="card-head">
-          <h2>المقالات وصفحات الهبوط المنشورة</h2>
-          <button id="btn-refresh-posts" class="btn" type="button"><i class="fas fa-sync"></i> تحديث</button>
+          <div>
+            <h2>تتبع المقالات وصفحات الهبوط (الزيارات + محركات البحث)</h2>
+            <div id="posts-sync-note" class="meta-sub">جاري تحميل إحصائيات الزيارات و Search Console...</div>
+          </div>
+          <div class="toolbar">
+            <button id="btn-posts-gsc-sync" class="btn btn-primary" type="button"><i class="fab fa-google"></i> مزامنة Search Console</button>
+            <button id="btn-refresh-posts" class="btn" type="button"><i class="fas fa-sync"></i> تحديث</button>
+          </div>
         </div>
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
-                <th>العنوان</th>
+                <th>العنوان / الرابط</th>
                 <th>النوع</th>
-                <th>Slug</th>
-                <th>النسخة الإنجليزية</th>
-                <th>التاريخ</th>
+                <th>الزيارات</th>
+                <th>زيارات AI</th>
+                <th>نقرات البحث</th>
+                <th>الظهور في البحث</th>
+                <th>الترتيب / CTR</th>
                 <th>إجراءات</th>
               </tr>
             </thead>
             <tbody id="posts-tbody">
-              <tr><td colspan="6" style="text-align:center;color:#94a3b8;">جاري التحميل...</td></tr>
+              <tr><td colspan="8" class="table-empty">جاري التحميل...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: GEO & AEO + QUESTION INTELLIGENCE -->
+    <section id="tab-geo" class="panel">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-head">
+            <h2>حالة جاهزية الكيان والـ GEO / AEO</h2>
+            <button id="btn-refresh-geo" class="btn" type="button"><i class="fas fa-sync"></i> تحديث</button>
+          </div>
+          <div id="geo-checklist" class="geo-checklist">جاري التحميل...</div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <h2>فحص الجاهزية والاستشهاد بالذكاء الاصطناعي (AI Probe)</h2>
+            <button id="btn-run-geo-probe" class="btn btn-primary" type="button"><i class="fas fa-radar"></i> فحص الجاهزية الآن</button>
+          </div>
+          <textarea id="geo-probes" class="geo-probe-input" rows="4" aria-label="أسئلة العملاء المستهدفة" placeholder="أدخل أسئلة العملاء المستهدفة (سؤال في كل سطر)..."></textarea>
+          <div id="geo-probe-result" class="geo-probe-result"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>ذكاء الأسئلة (Question Intelligence — من GSC وفرص AEO)</h2>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>السؤال المكتشف</th>
+                <th>الترتيب</th>
+                <th>الظهور</th>
+                <th>النقرات</th>
+                <th>الحالة</th>
+                <th>إجراء</th>
+              </tr>
+            </thead>
+            <tbody id="geo-questions-tbody">
+              <tr><td colspan="6" class="table-empty">جاري التحميل...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2>صفحات قريبة من الصفحة الأولى (Striking Distance · CTR Boost)</h2></div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Slug</th><th>الكلمة الأعلى ظهوراً</th><th>الترتيب</th><th>الظهور</th><th>CTR</th></tr>
+            </thead>
+            <tbody id="geo-striking-tbody">
+              <tr><td colspan="5" class="table-empty">اضغط "مزامنة Google Search Console" لرصد الفرص</td></tr>
             </tbody>
           </table>
         </div>
@@ -245,10 +343,17 @@
           </div>
         </div>
         <div class="card">
-          <div class="card-head"><h2>سجل الأرشفة الحقيقي (Index Log)</h2></div>
+          <div class="card-head">
+            <div>
+              <h2>سجل الأرشفة الحقيقي (Index Log)</h2>
+              <div class="meta-sub">يعرض عدد الصفحات المُرسلة لكل محرك (Google + Bing + IndexNow)</div>
+            </div>
+            <button id="btn-index-existing" class="btn btn-primary btn-sm" type="button"><i class="fas fa-paper-plane"></i> أرشفة كل صفحات الموقع (عدا المقالات المولّدة)</button>
+          </div>
+          <div id="existing-index-result" class="index-summary-box is-hidden"></div>
           <div class="table-wrap">
             <table>
-              <thead><tr><th>الوقت</th><th>الروابط</th><th>النتيجة</th></tr></thead>
+              <thead><tr><th>الوقت</th><th>عدد الصفحات والروابط</th><th>النتيجة</th></tr></thead>
               <tbody id="index-log-tbody"></tbody>
             </table>
           </div>
@@ -260,13 +365,29 @@
   <div id="toast" class="toast"></div>
 
   <script>
+    const STATIC_CORE_GUIDES = [
+      { slug: 'cinematic-production', title: 'الإنتاج السينمائي والأفلام التعريفية 4K', title_en: 'Cinematic Production & 4K Brand Films', type: 'guide', arHref: '/pages/blog/cinematic-production.html', enHref: '/en/pages/blog/cinematic-production.html' },
+      { slug: 'commercial-video-production', title: 'تصوير وإنتاج الإعلانات التجارية', title_en: 'Commercial Video Production', type: 'guide', arHref: '/pages/blog/commercial-video-production.html', enHref: '/en/pages/blog/commercial-video-production.html' },
+      { slug: 'professional-video-editing', title: 'المونتاج الاحترافي وتصحيح الألوان', title_en: 'Professional Video Editing & Color Grading', type: 'guide', arHref: '/pages/blog/professional-video-editing.html', enHref: '/en/pages/blog/professional-video-editing.html' },
+      { slug: 'ai-video-production', title: 'إنتاج الفيديو والإعلانات بالذكاء الاصطناعي', title_en: 'AI Video Production', type: 'guide', arHref: '/pages/blog/ai-video-production.html', enHref: '/en/pages/blog/ai-video-production.html' },
+      { slug: 'commercial-photography', title: 'التصوير التجاري وتصوير المنتجات', title_en: 'Commercial & Product Photography', type: 'guide', arHref: '/pages/blog/commercial-photography.html', enHref: '/en/pages/blog/commercial-photography.html' },
+      { slug: 'social-media-content-production', title: 'تصوير وإنتاج الريلز ومحتوى السوشيال ميديا', title_en: 'Social Media Content & Reels Production', type: 'guide', arHref: '/pages/blog/social-media-content-production.html', enHref: '/en/pages/blog/social-media-content-production.html' },
+      { slug: 'creative-direction', title: 'الإخراج الإبداعي وتطوير الهوية البصرية', title_en: 'Creative Direction & Visual Identity', type: 'guide', arHref: '/pages/blog/creative-direction.html', enHref: '/en/pages/blog/creative-direction.html' },
+      { slug: 'brand-campaign-production', title: 'إنتاج الحملات الإعلامية المتكاملة', title_en: 'Brand Campaign & Media Production', type: 'guide', arHref: '/pages/blog/brand-campaign-production.html', enHref: '/en/pages/blog/brand-campaign-production.html' },
+      { slug: 'glossary', title: 'مركز المعرفة ومصطلحات الإنتاج السينمائي', title_en: 'Production Knowledge Hub & Glossary', type: 'glossary', arHref: '/glossary.html', enHref: '/en/glossary.html' }
+    ];
+
+    function esc(v) {
+      return String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
     let generatedDraft = null;
     const toastEl = document.getElementById('toast');
     function toast(msg) {
       toastEl.textContent = msg;
-      toastEl.style.display = 'block';
+      toastEl.classList.add('is-visible');
       clearTimeout(window._tTimer);
-      window._tTimer = setTimeout(() => { toastEl.style.display = 'none'; }, 4500);
+      window._tTimer = setTimeout(() => { toastEl.classList.remove('is-visible'); }, 4500);
     }
 
     async function api(url, opts = {}) {
@@ -306,11 +427,14 @@
     });
 
     async function loadDashboard() {
-      const [pubRes, kwRes, dataRes, idxLog] = await Promise.all([
-        api('/api/publish'),
-        api('/api/keywords'),
-        api('/api/data?scope=blog'),
-        api('/api/seo-data?key=index-log')
+      const [pubRes, kwRes, dataRes, idxLog, geoRes, trackRes, gscData] = await Promise.all([
+        api('/api/publish').catch(() => null),
+        api('/api/keywords').catch(() => null),
+        api('/api/data?scope=blog').catch(() => null),
+        api('/api/seo-data?key=index-log').catch(() => []),
+        api('/api/geo-monitor').catch(() => null),
+        api('/api/track').catch(() => null),
+        api('/api/seo-data?key=search-console-data').catch(() => null)
       ]);
 
       if (pubRes?.stats) {
@@ -330,50 +454,155 @@
       const logs = Array.isArray(idxLog) ? idxLog : [];
       document.getElementById('stat-indexed').textContent = logs.length;
 
+      const trackTotals = trackRes?.totals || { totalViews: 0, totalAiViews: 0 };
+      document.getElementById('stat-views').textContent = Number(trackTotals.totalViews || 0).toLocaleString('ar-EG');
+      document.getElementById('stat-ai-views').textContent = `منها ${Number(trackTotals.totalAiViews || 0).toLocaleString('ar-EG')} عبر محركات AI`;
+
+      const gscClicks = gscData?.total_clicks ?? 0;
+      const gscImpr = gscData?.total_impressions ?? 0;
+      document.getElementById('stat-gsc-clicks').textContent = Number(gscClicks).toLocaleString('ar-EG');
+      document.getElementById('stat-gsc-impr').textContent = `الظهور: ${Number(gscImpr).toLocaleString('ar-EG')} (${gscData?.period || 'غير متزامن'})`;
+
+      const syncNoteEl = document.getElementById('posts-sync-note');
+      if (syncNoteEl) {
+        syncNoteEl.textContent = gscData?.synced_at
+          ? `آخر مزامنة Search Console: ${new Date(gscData.synced_at).toLocaleString('ar-EG')} · صفحات مرصودة في البحث: ${Object.keys(gscData.page_stats || {}).length}`
+          : 'يتم تسجيل الزيارات تلقائياً عند زيارة المقالات — اضغط "مزامنة Search Console" لجلب النقرات والظهور.';
+      }
+
       renderKeywords(kwRes?.keywords || []);
-      renderPosts(dataRes?.blog || []);
+      renderPosts(dataRes?.blog || [], trackRes?.stats || {}, gscData?.page_stats || {});
       renderLogs(kwRes?.cronLog || [], logs);
+      if (geoRes?.success) renderGeoPanel(geoRes);
     }
+
+    function renderGeoPanel(data) {
+      const ck = data.entityChecklist || {};
+      const checklistEl = document.getElementById('geo-checklist');
+      if (checklistEl) {
+        checklistEl.innerHTML = `
+          <div>✅ <strong>ملف الهوية والذكاء:</strong> <a class="link-cyan" href="/llms.txt" target="_blank">llms.txt</a> &middot; <a class="link-cyan" href="/llms-full.txt" target="_blank">llms-full.txt</a></div>
+          <div>✅ <strong>صفحة المؤسس والقيادة:</strong> <a class="link-cyan" href="/about.html#director" target="_blank">فارس رسلان (#director)</a></div>
+          <div>✅ <strong>مركز المعرفة والمصطلحات:</strong> <a class="link-cyan" href="/glossary.html" target="_blank">glossary.html (DefinedTermSet)</a></div>
+          <div>📍 <strong>تغطية المدن المبرمجة:</strong> ${ck.cityHubsCount || 112} صفحة هبوط محلية (مصر والسعودية)</div>
+          <div>📊 <strong>المقالات الديناميكية:</strong> ${ck.publishedDynamicArticles ?? 0} &middot; <strong>صفحات CTR Boost:</strong> ${ck.strikingDistanceCount ?? 0}</div>
+          <div>🕒 <strong>آخر مزامنة GSC:</strong> ${ck.gscSyncedAt ? new Date(ck.gscSyncedAt).toLocaleString('ar-EG') : 'لم تتم المزامنة بعد'}</div>
+        `;
+      }
+
+      const qTbody = document.getElementById('geo-questions-tbody');
+      const qs = Array.isArray(data.questions) ? data.questions : [];
+      if (qTbody) {
+        qTbody.innerHTML = qs.length
+          ? qs.map(q => `<tr>
+              <td><strong>${esc(q.question)}</strong></td>
+              <td>${q.position ?? '—'}</td>
+              <td>${q.impressions ?? 0}</td>
+              <td>${q.clicks ?? 0}</td>
+              <td><span class="pill ${q.alreadyTargeted ? 'pill-published' : 'pill-pending'}">${q.alreadyTargeted ? 'مستهدف' : (q.isSuggestedBaseline ? 'مقترح AEO' : 'فرصة جديدة')}</span></td>
+              <td>${q.alreadyTargeted ? '—' : `<button class="btn btn-primary btn-sm" type="button" onclick="queueQuestionKw(${JSON.stringify(q.question).replaceAll('"', '&quot;')})">أضف للكلمات</button>`}</td>
+            </tr>`).join('')
+          : '<tr><td colspan="6" class="table-empty">لا توجد أسئلة مكتشفة بعد</td></tr>';
+      }
+
+      const stTbody = document.getElementById('geo-striking-tbody');
+      const st = Array.isArray(data.strikingDistance) ? data.strikingDistance : [];
+      if (stTbody) {
+        stTbody.innerHTML = st.length
+          ? st.map(s => `<tr>
+              <td><code>${esc(s.slug)}</code></td>
+              <td>${esc(s.keyword)}</td>
+              <td>${s.position}</td>
+              <td>${s.impressions}</td>
+              <td>${s.ctr}%</td>
+            </tr>`).join('')
+          : '<tr><td colspan="5" class="table-empty">اضغط "مزامنة Google Search Console" لرصد صفحات الترتيب 4–18</td></tr>';
+      }
+
+      const latest = (data.history || []).slice(-1)[0];
+      const resBox = document.getElementById('geo-probe-result');
+      if (resBox && latest) {
+        resBox.innerHTML = `
+          <div><strong>متوسط الجاهزية (${new Date(latest.timestamp).toLocaleString('ar-EG')}):</strong> <span class="geo-score">${latest.avgReadinessScore}%</span></div>
+          <div class="muted-note">${esc(latest.note || '')}</div>
+          ${(latest.checks || []).map(c => `<div>• ${esc(c.prompt)} — <strong>${c.readinessScore}%</strong> (${c.matchedPagesCount} مطابقة)</div>`).join('')}
+        `;
+      }
+    }
+
+    window.queueQuestionKw = async (question) => {
+      const r = await api('/api/keywords', { method: 'POST', body: JSON.stringify({ keyword: question, type: 'article', cluster: 'commercial-video-production' }) });
+      toast(r.success ? `تمت إضافة السؤال لقائمة التوليد` : (r.message || 'تعذرت الإضافة'));
+      loadDashboard();
+    };
 
     function renderKeywords(list) {
       const tbody = document.getElementById('kw-tbody');
       if (!list.length) {
-        tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:#94a3b8;">لا توجد كلمات مفتاحية بعد — اضغط "إضافة كلمات البداية" أو "اكتشاف بالذكاء الاصطناعي"</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="7" class="table-empty">لا توجد كلمات مفتاحية بعد — اضغط "إضافة كلمات البداية" أو "اكتشاف بالذكاء الاصطناعي"</td></tr>';
         return;
       }
       tbody.innerHTML = list.slice(0, 120).map((k, idx) => `
         <tr>
           <td>${idx + 1}</td>
-          <td><strong>${k.keyword}</strong>${k.last_error ? `<div style="color:#fca5a5;font-size:0.75rem;">${k.last_error}</div>` : ''}</td>
+          <td><strong>${esc(k.keyword)}</strong>${k.last_error ? `<div class="err-note">${esc(k.last_error)}</div>` : ''}</td>
           <td><span class="pill ${k.type === 'landing' ? 'pill-landing' : ''}">${k.type === 'landing' ? 'صفحة هبوط' : 'مقال'}</span></td>
           <td>${k.market === 'saudi' ? '🇸🇦 السعودية' : '🇪🇬 مصر'}</td>
-          <td>${k.source || '-'}</td>
-          <td><span class="pill pill-${k.status}">${k.status}</span></td>
+          <td>${esc(k.source || '-')}</td>
+          <td><span class="pill pill-${k.status}">${esc(k.status)}</span></td>
           <td>
-            <button class="btn btn-danger" style="padding:5px 10px;font-size:0.78rem;" onclick="delKw(${k.id})">حذف</button>
+            <button class="btn btn-danger btn-sm" type="button" onclick="delKw(${k.id})">حذف</button>
           </td>
         </tr>
       `).join('');
     }
 
-    function renderPosts(list) {
+    function renderPosts(dynamicList, trackStats = {}, gscPageStats = {}) {
       const tbody = document.getElementById('posts-tbody');
-      if (!list.length) {
-        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:#94a3b8;">لا توجد مقالات ديناميكية منشورة بعد</td></tr>';
+      const dynamicItems = (dynamicList || []).map(a => ({
+        ...a,
+        isStatic: false,
+        arHref: a.type === 'landing' ? `/landing/${a.slug}` : `/pages/blog/${a.slug}`,
+        enHref: a.type === 'landing' ? `/en/landing/${a.slug}` : `/en/pages/blog/${a.slug}`
+      }));
+      const seenSlugs = new Set(dynamicItems.map(i => (i.slug || '').toLowerCase()));
+      const staticItems = STATIC_CORE_GUIDES
+        .filter(g => !seenSlugs.has(g.slug))
+        .map(g => ({ ...g, isStatic: true, date: 'أساسي' }));
+
+      const merged = [...dynamicItems, ...staticItems];
+      if (!merged.length) {
+        tbody.innerHTML = '<tr><td colspan="8" class="table-empty">لا توجد مقالات أو صفحات متاحة</td></tr>';
         return;
       }
-      tbody.innerHTML = list.map(a => {
-        const arHref = a.type === 'landing' ? `/landing/${a.slug}` : `/pages/blog/${a.slug}`;
-        const enHref = a.type === 'landing' ? `/en/landing/${a.slug}` : `/en/pages/blog/${a.slug}`;
+
+      tbody.innerHTML = merged.map(a => {
+        const key = String(a.slug || '').toLowerCase();
+        const tr = trackStats[key] || {};
+        const gsc = gscPageStats[key] || {};
+        const views = Number(tr.views || 0);
+        const aiViews = Number(tr.aiViews || 0);
+        const clicks = Number(gsc.clicks || 0);
+        const impr = Number(gsc.impressions || 0);
+        const posText = gsc.position ? `#${gsc.position} · ${gsc.ctr ?? 0}%` : '—';
+        const pillClass = a.type === 'landing' ? 'pill-landing' : (a.isStatic ? 'pill-static' : 'pill-published');
+        const typeLabel = a.type === 'landing' ? 'صفحة هبوط' : (a.type === 'glossary' ? 'مركز معرفة' : (a.isStatic ? 'دليل أساسي' : 'مقال'));
+
         return `<tr>
-          <td><a href="${arHref}" target="_blank" style="color:#fff;font-weight:700;">${a.title}</a></td>
-          <td><span class="pill ${a.type === 'landing' ? 'pill-landing' : 'pill-published'}">${a.type === 'landing' ? 'صفحة هبوط' : 'مقال'}</span></td>
-          <td><code>${a.slug}</code></td>
-          <td>${a.title_en ? `<a href="${enHref}" target="_blank" style="color:#00d4ff;">EN ↗</a>` : '—'}</td>
-          <td>${a.date || '-'}</td>
+          <td>
+            <a class="link-post" href="${a.arHref}" target="_blank">${esc(a.title)}</a>
+            ${a.title_en ? ` &middot; <a class="link-cyan" href="${a.enHref}" target="_blank">EN ↗</a>` : ''}
+            <div class="meta-sub"><code>${esc(a.slug)}</code> · ${esc(a.date || '-')}</div>
+          </td>
+          <td><span class="pill ${pillClass}">${typeLabel}</span></td>
+          <td class="metric-num">${views.toLocaleString('ar-EG')}</td>
+          <td class="metric-ai">${aiViews.toLocaleString('ar-EG')}</td>
+          <td class="metric-num">${clicks.toLocaleString('ar-EG')}</td>
+          <td>${impr.toLocaleString('ar-EG')}</td>
+          <td>${posText}</td>
           <td class="toolbar">
-            <button class="btn btn-primary" style="padding:5px 10px;font-size:0.78rem;" onclick="reindexPost('${arHref}','${enHref}','${Boolean(a.title_en)}')">أرشفة</button>
-            <button class="btn btn-danger" style="padding:5px 10px;font-size:0.78rem;" onclick="delPost('${a.slug}')">حذف</button>
+            <button class="btn btn-primary btn-sm" type="button" onclick="reindexPost('${a.arHref}','${a.enHref}','${Boolean(a.title_en)}')">أرشفة</button>
+            ${a.isStatic ? '' : `<button class="btn btn-danger btn-sm" type="button" onclick="delPost('${a.slug}')">حذف</button>`}
           </td>
         </tr>`;
       }).join('');
@@ -384,20 +613,30 @@
       ct.innerHTML = (cronLog.slice(-25).reverse()).map(c => `
         <tr>
           <td>${new Date(c.timestamp).toLocaleString('ar-EG')}</td>
-          <td>${c.keyword || '-'}</td>
-          <td>${c.type || 'article'}</td>
-          <td><span class="pill ${c.status === 'success' ? 'pill-published' : 'pill-pending'}">${c.status}${c.error ? ': ' + c.error : ''}</span></td>
+          <td>${esc(c.keyword || '-')}</td>
+          <td>${esc(c.type || 'article')}</td>
+          <td><span class="pill ${c.status === 'success' ? 'pill-published' : 'pill-pending'}">${esc(c.status)}${c.error ? ': ' + esc(c.error) : ''}</span></td>
         </tr>
-      `).join('') || '<tr><td colspan="4" style="text-align:center;color:#94a3b8;">لا يوجد سجل بعد</td></tr>';
+      `).join('') || '<tr><td colspan="4" class="table-empty">لا يوجد سجل بعد</td></tr>';
 
       const it = document.getElementById('index-log-tbody');
-      it.innerHTML = (indexLog.slice(-25).reverse()).map(i => `
-        <tr>
-          <td>${new Date(i.timestamp).toLocaleString('ar-EG')}</td>
-          <td>${(i.urls || []).map(u => `<div><small>${u}</small></div>`).join('')}</td>
+      it.innerHTML = (indexLog.slice(-25).reverse()).map(i => {
+        const list = Array.isArray(i.urls) ? i.urls : [];
+        const totalSent = Number(i.urls_count || list.length || 0);
+        const previewUrls = list.slice(0, 4).map(u => `<div><small>${esc(u)}</small></div>`).join('');
+        const extraNote = totalSent > 4 ? `<div class="meta-sub">+${(totalSent - 4).toLocaleString('ar-EG')} رابط إضافي</div>` : '';
+        return `<tr>
+          <td>
+            <div>${new Date(i.timestamp).toLocaleString('ar-EG')}</div>
+            <div class="meta-sub">${esc(i.source || 'manual')}</div>
+          </td>
+          <td>
+            <div><span class="pill pill-published">${totalSent.toLocaleString('ar-EG')} صفحة مُرسلة</span></div>
+            ${previewUrls}${extraNote}
+          </td>
           <td>${i.successful || 0} / ${i.services_count || 0} ✅</td>
-        </tr>
-      `).join('') || '<tr><td colspan="3" style="text-align:center;color:#94a3b8;">لا يوجد سجل أرشفة بعد</td></tr>';
+        </tr>`;
+      }).join('') || '<tr><td colspan="3" class="table-empty">لا يوجد سجل أرشفة بعد</td></tr>';
     }
 
     window.delKw = async (id) => {
@@ -451,12 +690,15 @@
       toast(r.message || 'تم');
       loadDashboard();
     };
-    document.getElementById('btn-gsc-sync').onclick = async (e) => {
-      e.currentTarget.disabled = true;
+    async function syncSearchConsole(btn) {
+      btn.disabled = true;
       const r = await api('/api/search-console');
-      e.currentTarget.disabled = false;
-      toast(r.success ? `تمت مزامنة ${r.total_queries} كلمة من Google Search Console` : (r.message || 'فشلت المزامنة'));
-    };
+      btn.disabled = false;
+      toast(r.success ? `تمت مزامنة ${r.total_queries} كلمة و ${Object.keys(r.page_stats || {}).length} صفحة من Google Search Console` : (r.message || 'فشلت المزامنة'));
+      if (r.success) loadDashboard();
+    }
+    document.getElementById('btn-gsc-sync').onclick = (e) => syncSearchConsole(e.currentTarget);
+    document.getElementById('btn-posts-gsc-sync').onclick = (e) => syncSearchConsole(e.currentTarget);
     document.getElementById('btn-run-cron').onclick = async (e) => {
       e.currentTarget.disabled = true;
       const r = await api('/api/cron-trigger', { method: 'POST' });
@@ -464,6 +706,72 @@
       toast(r.message || 'تم إرسال أمر التشغيل');
     };
     document.getElementById('btn-refresh-posts').onclick = loadDashboard;
+    document.getElementById('btn-index-existing').onclick = async (e) => {
+      const btn = e.currentTarget;
+      const box = document.getElementById('existing-index-result');
+      btn.disabled = true;
+      box.classList.remove('is-hidden');
+      box.textContent = 'جاري جمع روابط صفحات الموقع الحالية (باستثناء المقالات المولّدة)...';
+      try {
+        const listRes = await api('/api/index-all?scope=existing');
+        const urls = listRes?.urls || [];
+        const counts = listRes?.counts || {};
+        if (!urls.length) {
+          box.textContent = 'لم يتم العثور على روابط للأرشفة.';
+          return;
+        }
+        box.textContent = `جاري إرسال ${urls.length} صفحة (استبعاد ${counts.excludedGeneratedArticles || 0} مقال مولّد) إلى IndexNow وBing وGoogle Indexing API...`;
+
+        const inRes = await api('/api/index-now', {
+          method: 'POST',
+          body: JSON.stringify({ urls, source: 'admin-existing-pages' })
+        });
+
+        let gOk = 0;
+        let gFail = 0;
+        for (let i = 0; i < urls.length; i += 15) {
+          const chunk = urls.slice(i, i + 15);
+          const gRes = await api('/api/google-index', {
+            method: 'POST',
+            body: JSON.stringify({ urls: chunk, type: 'URL_UPDATED' })
+          });
+          const ok = Number(gRes?.succeeded_count ?? (gRes?.results || []).filter(r => r.success).length);
+          gOk += ok;
+          gFail += chunk.length - ok;
+        }
+
+        const inOk = (inRes?.results || []).some(r => r.service?.includes('IndexNow') && r.ok);
+        const bingNote = inRes?.bing_quota_exceeded
+          ? 'استنفاد الحصة اليومية'
+          : `${Number(inRes?.bing_submitted || 0)} رابط`;
+        box.innerHTML = `
+          <div><strong>تم إرسال ${urls.length} صفحة موجودة (واستبعاد ${counts.excludedGeneratedArticles || 0} مقال مولّد):</strong></div>
+          <div>• IndexNow: <strong>${inOk ? urls.length + ' صفحة مقبولة (HTTP 200)' : 'تعذر الإرسال'}</strong></div>
+          <div>• Bing Webmaster API: <strong>${bingNote}</strong></div>
+          <div>• Google Indexing API: <strong>${gOk} / ${urls.length}</strong>${gFail ? ` (${gFail} تعذر)` : ''}</div>
+        `;
+        toast(`تم إرسال ${urls.length} صفحة للأرشفة بنجاح`);
+        loadDashboard();
+      } catch (err) {
+        box.textContent = 'حدث خطأ أثناء الإرسال: ' + (err?.message || 'غير معروف');
+      } finally {
+        btn.disabled = false;
+      }
+    };
+    document.getElementById('btn-refresh-geo').onclick = loadDashboard;
+    document.getElementById('btn-run-geo-probe').onclick = async (e) => {
+      e.currentTarget.disabled = true;
+      const raw = (document.getElementById('geo-probes').value || '').split('\n').map(s => s.trim()).filter(Boolean);
+      const r = await api('/api/geo-monitor', { method: 'POST', body: JSON.stringify({ prompts: raw }) });
+      e.currentTarget.disabled = false;
+      if (r?.success) {
+        toast(`تم فحص جاهزية GEO (${r.latest?.avgReadinessScore ?? 0}%)`);
+        renderGeoPanel({ entityChecklist: {}, questions: r.questions || [], history: r.history || [] });
+        loadDashboard();
+      } else {
+        toast(r?.message || 'تعذر الفحص');
+      }
+    };
     document.getElementById('btn-logout').onclick = async () => {
       await api('/api/admin-auth?action=logout', { method: 'POST' });
       localStorage.removeItem('rm_admin_token');
@@ -483,7 +791,7 @@
         document.getElementById('btn-publish-now').disabled = false;
         document.getElementById('gen-meta').textContent = `العنوان: ${r.article.title} | Slug: ${r.article.slug} | EN: ${r.article.title_en || '—'}`;
         const box = document.getElementById('gen-preview');
-        box.style.display = 'block';
+        box.classList.remove('is-hidden');
         box.innerHTML = r.article.content || '';
         toast('تم التوليد بنجاح — جاهز للنشر والأرشفة');
       } else {

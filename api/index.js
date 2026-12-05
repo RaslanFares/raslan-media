@@ -8,13 +8,16 @@ import seoDataHandler from "../lib/seo/handlers/seo-data.mjs";
 import seoDataforseoHandler from "../lib/seo/handlers/seo-dataforseo.mjs";
 import seoGenerateHandler from "../lib/seo/handlers/seo-generate.mjs";
 import seoGscOpportunitiesHandler from "../lib/seo/handlers/seo-gsc-opportunities.mjs";
+import seoGeoMonitorHandler from "../lib/seo/handlers/seo-geo-monitor.mjs";
 import { seoGoogleIndexHandler, seoIndexAllHandler, seoIndexNowHandler } from "../lib/seo/handlers/seo-index.mjs";
 import seoKeywordsHandler from "../lib/seo/handlers/seo-keywords.mjs";
 import seoLandingHandler from "../lib/seo/handlers/seo-landing.mjs";
+import seoLlmsHandler from "../lib/seo/handlers/seo-llms.mjs";
 import seoPublishHandler from "../lib/seo/handlers/seo-publish.mjs";
 import seoRssHandler from "../lib/seo/handlers/seo-rss.mjs";
 import seoSearchConsoleHandler from "../lib/seo/handlers/seo-search-console.mjs";
 import seoSitemapHandler from "../lib/seo/handlers/seo-sitemap.mjs";
+import seoTrackHandler from "../lib/seo/handlers/seo-track.mjs";
 
 const routes = {
   "admin-auth": handleWeb(adminAuthHandler),
@@ -25,6 +28,7 @@ const routes = {
   "seo-publish": handleWeb(seoPublishHandler),
   "seo-article": handleWeb(seoArticleHandler),
   "seo-landing": handleWeb(seoLandingHandler),
+  "seo-llms": handleWeb(seoLlmsHandler),
   "seo-sitemap": handleWeb(seoSitemapHandler),
   "seo-rss": handleWeb(seoRssHandler),
   "seo-indexnow": handleWeb(seoIndexNowHandler),
@@ -32,9 +36,11 @@ const routes = {
   "seo-index-all": handleWeb(seoIndexAllHandler),
   "seo-search-console": handleWeb(seoSearchConsoleHandler),
   "seo-gsc-opportunities": handleWeb(seoGscOpportunitiesHandler),
+  "seo-geo-monitor": handleWeb(seoGeoMonitorHandler),
   "seo-dataforseo": handleWeb(seoDataforseoHandler),
   "seo-cron-trigger": handleWeb(seoCronTriggerHandler),
-  "seo-cron-worker": handleWeb(runSeoCronWorker)
+  "seo-cron-worker": handleWeb(runSeoCronWorker),
+  "seo-track": handleWeb(seoTrackHandler)
 };
 
 const aliases = {
@@ -45,9 +51,11 @@ const aliases = {
   "google-index": "seo-google-index",
   "index-all": "seo-index-all",
   "gsc-opportunities": "seo-gsc-opportunities",
+  "geo-monitor": "seo-geo-monitor",
   "search-console": "seo-search-console",
   "dataforseo": "seo-dataforseo",
-  "cron-trigger": "seo-cron-trigger"
+  "cron-trigger": "seo-cron-trigger",
+  "track": "seo-track"
 };
 
 export default async function dispatcher(req, res) {

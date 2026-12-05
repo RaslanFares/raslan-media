@@ -12,9 +12,10 @@ import { mountIntroGate } from '../components/IntroGate';
 import { SERVICE_ARTICLES } from '../data/articles';
 import { buildWhatsAppUrl } from '../data/content';
 import type { Language, ServiceArticleData } from '../types/cinematic';
+import { trackAiReferral, trackArticleVisit } from '../utils/aiReferralTracker';
 
 function renderArticleLanguage(article: ServiceArticleData, lang: Language): void {
-  const brandSuffix = lang === 'ar' ? 'رسلان ميديا للإنتاج السينمائي' : 'RASLAN MEDIA';
+  const brandSuffix = lang === 'ar' ? 'رسلان ميديا' : 'RASLAN MEDIA';
   document.title = `${article.title[lang]} | ${brandSuffix}`;
   const descMeta = document.querySelector<HTMLMetaElement>('meta[name="description"]');
   if (descMeta) descMeta.content = article.lead[lang];
@@ -84,6 +85,11 @@ function renderArticleLanguage(article: ServiceArticleData, lang: Language): voi
 }
 
 function initArticlePage(): void {
+  trackAiReferral();
+  const articleSlug = document.body.dataset.articleSlug || '';
+  if (articleSlug) {
+    trackArticleVisit({ slug: articleSlug, type: 'article' });
+  }
   const intro = mountIntroGate();
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let lenis: Lenis | null = null;

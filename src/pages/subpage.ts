@@ -13,10 +13,12 @@ import { HeaderController } from '../components/Header';
 import { I18nManager } from '../components/I18nManager';
 import { mountIntroGate } from '../components/IntroGate';
 import { PortfolioSectionController } from '../components/PortfolioSection';
+import { trackAiReferral, trackArticleVisit } from '../utils/aiReferralTracker';
 
 gsap.registerPlugin(ScrollTrigger);
 
 function initSubpage(): void {
+  trackAiReferral();
   const intro = mountIntroGate();
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let lenis: Lenis | null = null;
@@ -42,6 +44,9 @@ function initSubpage(): void {
   header.mount();
 
   const page = document.body.dataset.page || '';
+  if (page === 'glossary') {
+    trackArticleVisit({ slug: 'glossary', type: 'glossary' });
+  }
 
   let portfolio: PortfolioSectionController | null = null;
   let contact: ContactSectionController | null = null;
@@ -96,7 +101,7 @@ function initSubpage(): void {
             card.dataset.blogCat = 'production';
             card.dataset.blogSlug = post.slug;
             card.innerHTML = `
-              <div class="blog-card__thumb"><img src="${thumb}" alt="" loading="lazy" /></div>
+              <div class="blog-card__thumb"><img src="${thumb}" alt="${title}" width="1440" height="810" loading="lazy" decoding="async" /></div>
               <div class="blog-card__body">
                 <div class="blog-card__meta"><span>${post.category || (isEnPage ? 'Production Guide' : 'مقال إنتاج')}</span><span>${post.date || ''}</span></div>
                 <h2 class="blog-card__title"></h2>

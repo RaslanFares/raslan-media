@@ -22,6 +22,28 @@ const __dirname = path.dirname(__filename);
 const ROOT_DIR = path.resolve(__dirname, '..');
 const EN_DIR = path.join(ROOT_DIR, 'en');
 
+const SITE_URL = 'https://raslanmedia.raslans.net';
+const ORG_NODE_AR = {
+  '@type': ['Organization', 'ProfessionalService'],
+  '@id': `${SITE_URL}/#organization`,
+  name: 'رسلان ميديا',
+  alternateName: ['رسلان ميديا للإنتاج السينمائي', 'RASLAN MEDIA'],
+  url: `${SITE_URL}/`,
+  inLanguage: 'ar',
+  logo: `${SITE_URL}/assets/brand/logo-mark.webp`,
+  image: `${SITE_URL}/assets/brand/og-cover.webp`,
+  email: 'raslan_media@raslans.net',
+  telephone: '+201123300266',
+  priceRange: '$$',
+  areaServed: ['EG', 'SA', 'AE', 'KW', 'QA'],
+  sameAs: [
+    'https://x.com/Raslan_media',
+    'https://www.pinterest.com/mediaraslan/',
+    'https://www.facebook.com/raslanmedia/',
+    'https://www.instagram.com/raslan_media_production'
+  ]
+};
+
 const PAGE_META_AR = {
   'index.html': {
     title: 'رسلان ميديا — للإنتاج السينمائي | رحلة الكاميرا',
@@ -30,55 +52,271 @@ const PAGE_META_AR = {
     ogTitle: 'رسلان ميديا — للإنتاج السينمائي | رحلة الكاميرا',
     ogDescription: 'من الإطار الأول إلى التحفة النهائية — استوديو إنتاج سينمائي وتجاري متكامل.',
     twitterTitle: 'رسلان ميديا — رحلة الكاميرا للإنتاج السينمائي',
-    enCanonical: 'https://raslanmedia.raslans.net/en/',
-    arCanonical: 'https://raslanmedia.raslans.net/',
+    ogImage: `${SITE_URL}/assets/brand/og-cover.webp`,
+    enCanonical: `${SITE_URL}/en/`,
+    arCanonical: `${SITE_URL}/`,
     enSwitchHref: '/en/',
-    skipLabel: 'الانتقال إلى الخدمات'
+    skipLabel: 'الانتقال إلى الخدمات',
+    schemaGraph: [
+      ORG_NODE_AR,
+      {
+        '@type': 'WebSite',
+        '@id': `${SITE_URL}/#website`,
+        name: 'رسلان ميديا',
+        alternateName: ['رسلان ميديا للإنتاج السينمائي', 'RASLAN MEDIA'],
+        url: `${SITE_URL}/`,
+        inLanguage: 'ar',
+        publisher: { '@id': `${SITE_URL}/#organization` }
+      }
+    ]
   },
   'about.html': {
     title: 'من نحن | رسلان ميديا — للإنتاج السينمائي',
     description:
       'تعرّف على رسلان ميديا — استوديو إنتاج سينمائي متخصص في تحويل الأفكار إلى أفلام سينمائية، إعلانات تجارية مؤثرة، ومونتاج وتصحيح ألوان احترافي.',
-    enCanonical: 'https://raslanmedia.raslans.net/en/about.html',
-    arCanonical: 'https://raslanmedia.raslans.net/about.html',
+    ogTitle: 'من نحن | رسلان ميديا — للإنتاج السينمائي',
+    ogDescription: 'تعرّف على رسلان ميديا — استوديو إنتاج سينمائي وتجاري متكامل في مصر والخليج.',
+    twitterTitle: 'من نحن | رسلان ميديا للإنتاج السينمائي',
+    ogImage: `${SITE_URL}/assets/brand/og-cover.webp`,
+    enCanonical: `${SITE_URL}/en/about.html`,
+    arCanonical: `${SITE_URL}/about.html`,
     enSwitchHref: '/en/about.html',
-    skipLabel: 'الانتقال إلى المحتوى'
+    skipLabel: 'الانتقال إلى المحتوى',
+    schemaGraph: [
+      {
+        '@type': 'AboutPage',
+        name: 'من نحن والمؤسس فارس رسلان | رسلان ميديا',
+        url: `${SITE_URL}/about.html`,
+        inLanguage: 'ar',
+        isPartOf: { '@id': `${SITE_URL}/#website` },
+        about: { '@id': `${SITE_URL}/#organization` },
+        mainEntity: { '@id': `${SITE_URL}/#director` }
+      },
+      {
+        '@type': 'Person',
+        '@id': `${SITE_URL}/#director`,
+        name: 'فارس رسلان',
+        jobTitle: 'المؤسس والمدير الإبداعي والمنتج التنفيذي',
+        description: 'مؤسس استوديو رسلان ميديا للإنتاج السينمائي ومدير التصوير المشرف على إعلانات 4K وتصحيح الألوان DaVinci والحملات التجارية في مصر والخليج.',
+        url: `${SITE_URL}/about.html#director`,
+        worksFor: { '@id': `${SITE_URL}/#organization` },
+        sameAs: [
+          'https://x.com/Raslan_media',
+          'https://www.instagram.com/raslan_media_production'
+        ]
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'الرئيسية', item: `${SITE_URL}/` },
+          { '@type': 'ListItem', position: 2, name: 'من نحن' }
+        ]
+      }
+    ]
   },
   'services.html': {
     title: 'خدماتنا | رسلان ميديا — للإنتاج السينمائي',
     description:
-      'استكشف خدماتنا الثماني المتكاملة في رسلان ميديا: الإنتاج السينمائي، إنتاج الفيديو الإعلاني، المونتاج الاحترافي، الإنتاج بالذكاء الاصطناعي، التصوير التجاري، محتوى التواصل، التوجيه الإبداعي، والحملات المتكاملة.',
-    enCanonical: 'https://raslanmedia.raslans.net/en/services.html',
-    arCanonical: 'https://raslanmedia.raslans.net/services.html',
+      'ثماني خدمات إنتاج سينمائي وتجاري من رسلان ميديا: أفلام 4K، إعلانات تجارية، مونتاج وتصحيح ألوان، ذكاء اصطناعي، تصوير منتجات، وحملات متكاملة.',
+    ogTitle: 'خدماتنا | رسلان ميديا — للإنتاج السينمائي',
+    ogDescription: 'ثماني خدمات إنتاج سينمائي وتجاري متكاملة للشركات والعلامات التجارية في مصر والسعودية.',
+    twitterTitle: 'خدمات رسلان ميديا للإنتاج السينمائي والتجاري',
+    ogImage: `${SITE_URL}/assets/stills/still-camera.webp`,
+    enCanonical: `${SITE_URL}/en/services.html`,
+    arCanonical: `${SITE_URL}/services.html`,
     enSwitchHref: '/en/services.html',
-    skipLabel: 'الانتقال إلى الخدمات'
+    skipLabel: 'الانتقال إلى الخدمات',
+    schemaGraph: [
+      {
+        '@type': 'CollectionPage',
+        name: 'خدمات رسلان ميديا للإنتاج السينمائي',
+        url: `${SITE_URL}/services.html`,
+        inLanguage: 'ar',
+        mainEntity: {
+          '@type': 'OfferCatalog',
+          name: 'خدمات الإنتاج السينمائي والتجاري',
+          itemListElement: [
+            { '@type': 'Service', name: 'الإنتاج السينمائي', url: `${SITE_URL}/pages/blog/cinematic-production.html` },
+            { '@type': 'Service', name: 'إنتاج الفيديو الإعلاني', url: `${SITE_URL}/pages/blog/commercial-video-production.html` },
+            { '@type': 'Service', name: 'المونتاج الاحترافي', url: `${SITE_URL}/pages/blog/professional-video-editing.html` },
+            { '@type': 'Service', name: 'إنتاج الفيديو بالذكاء الاصطناعي', url: `${SITE_URL}/pages/blog/ai-video-production.html` },
+            { '@type': 'Service', name: 'التصوير التجاري', url: `${SITE_URL}/pages/blog/commercial-photography.html` },
+            { '@type': 'Service', name: 'محتوى منصات التواصل', url: `${SITE_URL}/pages/blog/social-media-content-production.html` },
+            { '@type': 'Service', name: 'التوجيه الإبداعي', url: `${SITE_URL}/pages/blog/creative-direction.html` },
+            { '@type': 'Service', name: 'إنتاج الحملات المتكاملة', url: `${SITE_URL}/pages/blog/brand-campaign-production.html` }
+          ]
+        }
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'الرئيسية', item: `${SITE_URL}/` },
+          { '@type': 'ListItem', position: 2, name: 'خدماتنا' }
+        ]
+      }
+    ]
   },
   'work.html': {
     title: 'سابقة أعمالنا | رسلان ميديا — للإنتاج السينمائي',
     description:
       'شاهد الإنتاجات التجارية الفعلية لاستوديو رسلان ميديا بما في ذلك إعلان شركة Capital Link العقاري 4K، إعلان كشري هند السينمائي، وكواليس التصوير.',
-    enCanonical: 'https://raslanmedia.raslans.net/en/work.html',
-    arCanonical: 'https://raslanmedia.raslans.net/work.html',
+    ogTitle: 'سابقة أعمالنا | رسلان ميديا — للإنتاج السينمائي',
+    ogDescription: 'شاهد أفلام وإعلانات 4K الحقيقية من تنفيذ استوديو رسلان ميديا.',
+    twitterTitle: 'سابقة أعمال رسلان ميديا — أفلام وإعلانات 4K',
+    ogImage: 'https://i.ytimg.com/vi/xdzrMQathzw/hqdefault.jpg',
+    enCanonical: `${SITE_URL}/en/work.html`,
+    arCanonical: `${SITE_URL}/work.html`,
     enSwitchHref: '/en/work.html',
-    skipLabel: 'الانتقال إلى الأعمال'
+    skipLabel: 'الانتقال إلى الأعمال',
+    schemaGraph: [
+      {
+        '@type': 'CollectionPage',
+        name: 'سابقة أعمال رسلان ميديا للإنتاج السينمائي',
+        url: `${SITE_URL}/work.html`,
+        inLanguage: 'ar'
+      },
+      {
+        '@type': 'VideoObject',
+        name: 'إعلان Capital Link للتطوير العقاري 4K — رسلان ميديا',
+        description: 'إعلان عقاري سينمائي بدقة 4K من إخراج وتصوير وتلوين استوديو رسلان ميديا.',
+        thumbnailUrl: ['https://i.ytimg.com/vi/xdzrMQathzw/hqdefault.jpg'],
+        uploadDate: '2026-08-01',
+        embedUrl: 'https://www.youtube.com/embed/xdzrMQathzw',
+        contentUrl: 'https://www.youtube.com/watch?v=xdzrMQathzw'
+      },
+      {
+        '@type': 'VideoObject',
+        name: 'إعلان مطعم كشري هند السينمائي — رسلان ميديا',
+        description: 'إعلان تجاري سريع الإيقاع للأطعمة والمطاعم من إنتاج رسلان ميديا.',
+        thumbnailUrl: ['https://i.ytimg.com/vi/Nx7BgVZ8_BY/hqdefault.jpg'],
+        uploadDate: '2026-08-15',
+        embedUrl: 'https://www.youtube.com/embed/Nx7BgVZ8_BY',
+        contentUrl: 'https://www.youtube.com/watch?v=Nx7BgVZ8_BY'
+      },
+      {
+        '@type': 'VideoObject',
+        name: 'كواليس تصوير الإعلانات التجارية — رسلان ميديا',
+        description: 'مقطع طولي 9:16 من كواليس مواقع تصوير الإعلانات في رسلان ميديا.',
+        thumbnailUrl: ['https://i.ytimg.com/vi/GcUfFNkDR0g/hq2.jpg'],
+        uploadDate: '2026-09-01',
+        embedUrl: 'https://www.youtube.com/embed/GcUfFNkDR0g',
+        contentUrl: 'https://www.youtube.com/shorts/GcUfFNkDR0g'
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'الرئيسية', item: `${SITE_URL}/` },
+          { '@type': 'ListItem', position: 2, name: 'سابقة أعمالنا' }
+        ]
+      }
+    ]
   },
   'blog.html': {
     title: 'المدونة وأدلة الخدمات | رسلان ميديا — للإنتاج السينمائي',
     description:
-      'ثمانية مقالات وأدلة شاملة من رسلان ميديا تغطي الإنتاج السينمائي، الإعلانات التجارية، المونتاج، الذكاء الاصطناعي، التصوير التجاري، محتوى السوشيال ميديا، التوجيه الإبداعي، والحملات المتكاملة.',
-    enCanonical: 'https://raslanmedia.raslans.net/en/blog.html',
-    arCanonical: 'https://raslanmedia.raslans.net/blog.html',
+      'ثمانية أدلة احترافية من رسلان ميديا حول الإنتاج السينمائي 4K، الإعلانات التجارية، المونتاج وتصحيح الألوان، الذكاء الاصطناعي، والحملات.',
+    ogTitle: 'المدونة وأدلة الخدمات | رسلان ميديا',
+    ogDescription: 'مقالات وأدلة إنتاجية تفصيلية لصناعة الفيديو والإعلانات التجارية.',
+    twitterTitle: 'مدونة رسلان ميديا وأدلة الإنتاج السينمائي',
+    ogImage: `${SITE_URL}/assets/stills/still-color-suite.webp`,
+    enCanonical: `${SITE_URL}/en/blog.html`,
+    arCanonical: `${SITE_URL}/blog.html`,
     enSwitchHref: '/en/blog.html',
-    skipLabel: 'الانتقال إلى المقالات'
+    skipLabel: 'الانتقال إلى المقالات',
+    schemaGraph: [
+      {
+        '@type': 'Blog',
+        name: 'مدونة رسلان ميديا للإنتاج السينمائي',
+        url: `${SITE_URL}/blog.html`,
+        inLanguage: 'ar',
+        publisher: { '@id': `${SITE_URL}/#organization` }
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'الرئيسية', item: `${SITE_URL}/` },
+          { '@type': 'ListItem', position: 2, name: 'المدونة' }
+        ]
+      }
+    ]
+  },
+  'glossary.html': {
+    title: 'مركز المعرفة ومصطلحات الإنتاج | رسلان ميديا',
+    description:
+      'تعريفات مباشرة ومقارنات تقنية للتصوير السينمائي 4K، تصحيح الألوان DaVinci، نسبة Hook Rate، وإنتاج الفيديو بالذكاء الاصطناعي.',
+    ogTitle: 'مركز المعرفة ومصطلحات الإنتاج السينمائي | رسلان ميديا',
+    ogDescription: 'مرجع الإجابات المباشرة والمصطلحات التقنية للشركات والعلامات التجارية قبل تصوير الإعلانات.',
+    twitterTitle: 'قاموس ومركز معرفة الإنتاج السينمائي | رسلان ميديا',
+    ogImage: `${SITE_URL}/assets/stills/still-color-suite.webp`,
+    enCanonical: `${SITE_URL}/en/glossary.html`,
+    arCanonical: `${SITE_URL}/glossary.html`,
+    enSwitchHref: '/en/glossary.html',
+    skipLabel: 'الانتقال إلى مركز المعرفة',
+    schemaGraph: [
+      {
+        '@type': 'DefinedTermSet',
+        '@id': `${SITE_URL}/glossary.html#terms`,
+        name: 'قاموس مصطلحات الإنتاج السينمائي والإعلاني',
+        description: 'تعريفات تقنية مباشرة ومعايير إنتاج الفيديو الإعلاني 4K والمونتاج والريلز.',
+        inLanguage: 'ar',
+        publisher: { '@id': `${SITE_URL}/#organization` },
+        hasDefinedTerm: [
+          { '@type': 'DefinedTerm', name: 'التصوير السينمائي بدقة 4K RAW', url: `${SITE_URL}/glossary.html#term-4k-raw` },
+          { '@type': 'DefinedTerm', name: 'تصحيح وتدريج الألوان (DaVinci Resolve)', url: `${SITE_URL}/glossary.html#term-color-grading` },
+          { '@type': 'DefinedTerm', name: 'نسبة الخطاف البيعي (3-Second Hook Rate)', url: `${SITE_URL}/glossary.html#term-hook-rate` },
+          { '@type': 'DefinedTerm', name: 'الفرق بين الإعلان التجاري والفيلم التعريفي', url: `${SITE_URL}/glossary.html#term-ad-vs-brand` },
+          { '@type': 'DefinedTerm', name: 'التوجيه الإبداعي والـ Storyboard', url: `${SITE_URL}/glossary.html#term-storyboard` },
+          { '@type': 'DefinedTerm', name: 'إنتاج الإعلان الهجين بالذكاء الاصطناعي', url: `${SITE_URL}/glossary.html#term-ai-video` },
+          { '@type': 'DefinedTerm', name: 'تسليم نسختي 16:9 و 9:16', url: `${SITE_URL}/glossary.html#term-aspect-ratio` },
+          { '@type': 'DefinedTerm', name: 'هندسة الصوت والمؤثرات الإعلانية', url: `${SITE_URL}/glossary.html#term-sound-design` }
+        ]
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'الرئيسية', item: `${SITE_URL}/` },
+          { '@type': 'ListItem', position: 2, name: 'مركز المعرفة' }
+        ]
+      }
+    ]
   },
   'contact.html': {
     title: 'تواصل معنا | رسلان ميديا — للإنتاج السينمائي',
     description:
-      'هل لديك قصة تستحق أن تُروى؟ تواصل مع فريق رسلان ميديا عبر واتساب أو البريد الإلكتروني أو أعدّ ملخص مشروعك الإنتاجي الآن.',
-    enCanonical: 'https://raslanmedia.raslans.net/en/contact.html',
-    arCanonical: 'https://raslanmedia.raslans.net/contact.html',
+      'هل لديك قصة تستحق أن تُروى؟ تواصل مع رسلان ميديا عبر واتساب (+201123300266) أو البريد الإلكتروني أو أعدّ ملخص مشروعك الإنتاجي الآن.',
+    ogTitle: 'تواصل معنا | رسلان ميديا — للإنتاج السينمائي',
+    ogDescription: 'احجز مشروعك الإعلاني أو السينمائي القادم في مصر والسعودية عبر واتساب أو نموذج التواصل.',
+    twitterTitle: 'تواصل مع استوديو رسلان ميديا للإنتاج السينمائي',
+    ogImage: `${SITE_URL}/assets/stills/still-lens-iris.webp`,
+    enCanonical: `${SITE_URL}/en/contact.html`,
+    arCanonical: `${SITE_URL}/contact.html`,
     enSwitchHref: '/en/contact.html',
-    skipLabel: 'الانتقال إلى نموذج التواصل'
+    skipLabel: 'الانتقال إلى نموذج التواصل',
+    schemaGraph: [
+      {
+        '@type': 'ContactPage',
+        name: 'تواصل مع رسلان ميديا',
+        url: `${SITE_URL}/contact.html`,
+        inLanguage: 'ar',
+        mainEntity: {
+          '@type': 'LocalBusiness',
+          name: 'رسلان ميديا للإنتاج السينمائي',
+          url: `${SITE_URL}/`,
+          image: `${SITE_URL}/assets/brand/og-cover.webp`,
+          email: 'raslan_media@raslans.net',
+          telephone: '+201123300266',
+          priceRange: '$$',
+          areaServed: ['القاهرة', 'الشيخ زايد', 'القاهرة الجديدة', 'الرياض', 'جدة', 'الدمام']
+        }
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'الرئيسية', item: `${SITE_URL}/` },
+          { '@type': 'ListItem', position: 2, name: 'تواصل معنا' }
+        ]
+      }
+    ]
   }
 };
 
@@ -232,29 +470,28 @@ async function main() {
       `<link rel="alternate" hreflang="ar" href="${meta.arCanonical}" />\n    <link rel="alternate" hreflang="en" href="${meta.enCanonical}" />\n    <link rel="alternate" hreflang="x-default" href="${meta.arCanonical}" />`
     );
 
-    if (filename === 'index.html') {
-      html = html
-        .replace(
-          /<meta property="og:url" content="[^"]*" \/>(?:\s*<meta property="og:locale" content="[^"]*" \/>)?/,
-          `<meta property="og:url" content="${meta.arCanonical}" />\n    <meta property="og:locale" content="ar_EG" />`
-        )
-        .replace(
-          /<meta property="og:title" content="[^"]*" \/>/,
-          `<meta property="og:title" content="${escapeHtml(meta.ogTitle)}" />`
-        )
-        .replace(
-          /<meta\s+property="og:description"[\s\S]*?content="[^"]*"\s*\/>/,
-          `<meta\n      property="og:description"\n      content="${escapeHtml(meta.ogDescription)}"\n    />`
-        )
-        .replace(
-          /<meta name="twitter:title" content="[^"]*" \/>/,
-          `<meta name="twitter:title" content="${escapeHtml(meta.twitterTitle)}" />`
-        )
-        .replace(
-          /"url": "https:\/\/raslanmedia\.raslans\.net\/en\/",\s*"inLanguage": "en",/,
-          `"url": "https://raslanmedia.raslans.net/",\n        "inLanguage": "ar",`
-        );
-    }
+    const ogTwitterBlock = [
+      '<meta property="og:type" content="website" />',
+      '<meta property="og:site_name" content="رسلان ميديا" />',
+      `<meta property="og:url" content="${meta.arCanonical}" />`,
+      '<meta property="og:locale" content="ar_EG" />',
+      '<meta property="og:locale:alternate" content="en_US" />',
+      `<meta property="og:title" content="${escapeHtml(meta.ogTitle)}" />`,
+      `<meta property="og:description" content="${escapeHtml(meta.ogDescription)}" />`,
+      `<meta property="og:image" content="${meta.ogImage}" />`,
+      '<meta name="twitter:card" content="summary_large_image" />',
+      `<meta name="twitter:title" content="${escapeHtml(meta.twitterTitle)}" />`,
+      `<meta name="twitter:description" content="${escapeHtml(meta.ogDescription)}" />`,
+      `<meta name="twitter:image" content="${meta.ogImage}" />`
+    ].join('\n    ');
+
+    html = html.replace(
+      /<meta property="og:type"[\s\S]*?<meta name="twitter:image"[^>]*\/>/i,
+      ogTwitterBlock
+    );
+
+    const arSchemaScript = `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': meta.schemaGraph })}</script>`;
+    html = html.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/i, arSchemaScript);
 
     // 3. Language switcher links MUST point to /en/ cleanly AFTER internal un-prefixing
     html = html.replace(
