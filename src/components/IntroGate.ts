@@ -97,7 +97,7 @@ export function mountIntroGate(onEntered?: () => void): IntroGateHandle {
   const lang = detectPageLanguage();
   const isAr = lang === 'ar';
 
-  const labelText = isAr ? 'اضغط هنا' : 'Click here';
+  const labelText = isAr ? 'إضغط هنا' : 'Click here';
   const ariaLabel = isAr ? 'اضغط هنا للدخول إلى الموقع' : 'Click here to enter the studio';
   const dialogLabel = isAr ? 'مقدمة استوديو رسلان ميديا' : 'RASLAN MEDIA Studio Entrance';
 
