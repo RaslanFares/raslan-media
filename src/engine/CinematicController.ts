@@ -106,7 +106,7 @@ export class CinematicController {
       trigger: this.options.sectionEl,
       start: 'top top',
       end: 'bottom bottom',
-      scrub: 1.15,
+      scrub: 1.3,
       invalidateOnRefresh: true,
       onUpdate: (self) => {
         this.targetProgress = self.progress;
@@ -125,7 +125,7 @@ export class CinematicController {
 
       const diff = this.targetProgress - this.renderedProgress;
       if (Math.abs(diff) > 0.0001) {
-        this.renderedProgress += diff * 0.12;
+        this.renderedProgress += diff * 0.095;
         if (Math.abs(this.targetProgress - this.renderedProgress) <= 0.00012) {
           this.renderedProgress = this.targetProgress;
         }

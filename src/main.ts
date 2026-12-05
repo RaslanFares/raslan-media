@@ -41,10 +41,10 @@ function initHome(): void {
 
   if (!prefersReducedMotion) {
     lenis = new Lenis({
-      lerp: 0.044,
+      lerp: 0.042,
       smoothWheel: true,
-      wheelMultiplier: 0.34,
-      touchMultiplier: 0.65
+      wheelMultiplier: 0.24,
+      touchMultiplier: 0.48
     });
     lenis.on('scroll', ScrollTrigger.update);
     lenisTickerFn = (time: number) => {
@@ -58,7 +58,7 @@ function initHome(): void {
     const target = document.querySelector<HTMLElement>(selector);
     if (!target) return;
     if (lenis) {
-      lenis.scrollTo(target, { duration: 1.65 });
+      lenis.scrollTo(target, { duration: 1.9 });
     } else {
       target.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' });
     }
@@ -90,7 +90,7 @@ function initHome(): void {
     },
     scrollToY: (y) => {
       if (lenis) {
-        lenis.scrollTo(y, { duration: 1.85 });
+        lenis.scrollTo(y, { duration: 2.1 });
       } else {
         window.scrollTo({ top: y, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
       }

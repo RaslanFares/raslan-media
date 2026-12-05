@@ -203,19 +203,19 @@ html[dir='rtl'] .cinema-progress-fill {
 }
 
 .journey-chapter[data-scene='2'] {
-  min-height: 235vh;
+  min-height: 265vh;
 }
 
 .journey-chapter[data-scene='3'] {
-  min-height: 215vh;
+  min-height: 245vh;
 }
 
 .journey-chapter[data-scene='4'] {
-  min-height: 235vh;
+  min-height: 265vh;
 }
 
 .journey-chapter[data-scene='5'] {
-  min-height: 190vh;
+  min-height: 215vh;
   padding-bottom: clamp(16rem, 36vh, 24rem);
 }
 
