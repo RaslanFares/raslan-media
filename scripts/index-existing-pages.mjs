@@ -49,12 +49,12 @@ async function main() {
   let modeLabel = "existing-non-generated";
 
   if (latestMode) {
-    modeLabel = "latest-20-generated-articles";
-    const listRes = await fetch(`${BASE_URL}/api/index-all?scope=latest-articles&limit=20`);
-    if (!listRes.ok) throw new Error(`Failed to fetch latest articles list: HTTP ${listRes.status}`);
+    modeLabel = "latest-30-articles-and-landings";
+    const listRes = await fetch(`${BASE_URL}/api/index-all?scope=latest-articles&limit=20&landingLimit=10`);
+    if (!listRes.ok) throw new Error(`Failed to fetch latest articles/landings list: HTTP ${listRes.status}`);
     const listJson = await listRes.json();
     candidates = listJson.urls || [];
-    console.log(`Latest generated articles: ${listJson.articlesCount || 0} (URLs: ${candidates.length})`);
+    console.log(`Latest pages: ${listJson.articlesCount || 0} articles + ${listJson.landingsCount || 0} landings = ${listJson.pagesCount || 0} pages (URLs: ${candidates.length})`);
   } else {
     const smRes = await fetch(`${BASE_URL}/sitemap.xml`);
     if (!smRes.ok) throw new Error(`Failed to fetch sitemap: HTTP ${smRes.status}`);

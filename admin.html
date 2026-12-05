@@ -350,7 +350,7 @@
             </div>
             <div class="toolbar">
               <button id="btn-index-existing" class="btn btn-primary btn-sm" type="button"><i class="fas fa-paper-plane"></i> أرشفة كل صفحات الموقع (عدا المقالات المولّدة)</button>
-              <button id="btn-index-latest-articles" class="btn btn-amber btn-sm" type="button"><i class="fas fa-newspaper"></i> أرشفة آخر 20 مقالة مولّدة</button>
+              <button id="btn-index-latest-articles" class="btn btn-amber btn-sm" type="button"><i class="fas fa-newspaper"></i> أرشفة آخر 20 مقالة + 10 صفحات هبوط (30 صفحة)</button>
             </div>
           </div>
           <div id="existing-index-result" class="index-summary-box is-hidden"></div>
@@ -715,7 +715,9 @@
       box.classList.remove('is-hidden');
       box.textContent = loadingMsg;
       try {
-        const query = scope === 'latest-articles' ? 'scope=latest-articles&limit=20' : 'scope=existing';
+        const query = scope === 'latest-articles'
+          ? 'scope=latest-articles&limit=20&landingLimit=10'
+          : 'scope=existing';
         const listRes = await api(`/api/index-all?${query}`);
         const urls = listRes?.urls || [];
         if (!urls.length) {
@@ -783,9 +785,9 @@
     document.getElementById('btn-index-latest-articles').onclick = (e) => runBulkIndexing({
       button: e.currentTarget,
       scope: 'latest-articles',
-      sourcePrefix: 'admin-latest-20-articles',
-      loadingMsg: 'جاري جلب آخر 20 مقالة مولّدة (عربي + إنجليزي)...',
-      formatHeadline: (res, urls) => `تم إرسال آخر ${res?.articlesCount || 0} مقالات مولّدة (${urls.length} رابطاً عربياً وإنجليزياً):`
+      sourcePrefix: 'admin-latest-30-pages',
+      loadingMsg: 'جاري جلب آخر 20 مقالة + 10 صفحات هبوط (30 صفحة)...',
+      formatHeadline: (res, urls) => `تم إرسال ${res?.articlesCount || 0} مقالة + ${res?.landingsCount || 0} صفحة هبوط (إجمالي ${res?.pagesCount || 0} صفحة / ${urls.length} رابطاً):`
     });
     document.getElementById('btn-refresh-geo').onclick = loadDashboard;
     document.getElementById('btn-run-geo-probe').onclick = async (e) => {
