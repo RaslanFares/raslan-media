@@ -346,7 +346,7 @@
           <div class="card-head">
             <div>
               <h2>سجل الأرشفة الحقيقي (Index Log)</h2>
-              <div class="meta-sub">يعرض عدد الصفحات المُرسلة لكل محرك (Google + Bing + IndexNow)</div>
+              <div id="batch-48h-status" class="meta-sub">يعرض عدد الصفحات المُرسلة لكل محرك (تشغيل تلقائي كل 48 ساعة لآخر 30 صفحة)</div>
             </div>
             <div class="toolbar">
               <button id="btn-index-existing" class="btn btn-primary btn-sm" type="button"><i class="fas fa-paper-plane"></i> أرشفة كل صفحات الموقع (عدا المقالات المولّدة)</button>
@@ -430,15 +430,26 @@
     });
 
     async function loadDashboard() {
-      const [pubRes, kwRes, dataRes, idxLog, geoRes, trackRes, gscData] = await Promise.all([
+      const [pubRes, kwRes, dataRes, idxLog, geoRes, trackRes, gscData, lastBatchAt] = await Promise.all([
         api('/api/publish').catch(() => null),
         api('/api/keywords').catch(() => null),
         api('/api/data?scope=blog').catch(() => null),
         api('/api/seo-data?key=index-log').catch(() => []),
         api('/api/geo-monitor').catch(() => null),
         api('/api/track').catch(() => null),
-        api('/api/seo-data?key=search-console-data').catch(() => null)
+        api('/api/seo-data?key=search-console-data').catch(() => null),
+        api('/api/seo-data?key=last-batch-reindex-at').catch(() => null)
       ]);
+
+      const batchEl = document.getElementById('batch-48h-status');
+      if (batchEl) {
+        if (lastBatchAt) {
+          const nextMs = new Date(lastBatchAt).getTime() + 48 * 60 * 60 * 1000;
+          batchEl.textContent = `التشغيل التلقائي كل 48 ساعة · آخر دفعة: ${new Date(lastBatchAt).toLocaleString('ar-EG')} · الموعد القادم: ${new Date(nextMs).toLocaleString('ar-EG')}`;
+        } else {
+          batchEl.textContent = 'التشغيل التلقائي كل 48 ساعة (آخر 20 مقالة + 10 صفحات هبوط) جاهز للدورة القادمة';
+        }
+      }
 
       if (pubRes?.stats) {
         document.getElementById('stat-articles').textContent = pubRes.stats.total_articles ?? 0;

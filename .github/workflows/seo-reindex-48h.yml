@@ -1,0 +1,29 @@
+name: RASLAN MEDIA 48h Batch Re-Indexing (Latest 20 Articles + 10 Landings)
+
+on:
+  schedule:
+    # Runs every 48 hours at 02:23 UTC (month boundary guarded by --respect-48h)
+    - cron: '23 2 */2 * *'
+  workflow_dispatch:
+
+jobs:
+  reindex-30-pages:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Re-Index Latest 20 Articles + 10 Landing Pages (30 Pages)
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            node scripts/index-existing-pages.mjs --latest-articles
+          else
+            node scripts/index-existing-pages.mjs --latest-articles --respect-48h
+          fi

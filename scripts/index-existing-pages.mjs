@@ -7,6 +7,8 @@
  */
 const args = process.argv.slice(2);
 const latestMode = args.includes("--latest-articles");
+const respect48h = args.includes("--respect-48h");
+const forceRun = args.includes("--force");
 const urlArg = args.find(a => a.startsWith("http"));
 const BASE_URL = (urlArg || "https://raslanmedia.raslans.net").replace(/\/+$/, "");
 
@@ -53,6 +55,10 @@ async function main() {
     const listRes = await fetch(`${BASE_URL}/api/index-all?scope=latest-articles&limit=20&landingLimit=10`);
     if (!listRes.ok) throw new Error(`Failed to fetch latest articles/landings list: HTTP ${listRes.status}`);
     const listJson = await listRes.json();
+    if (respect48h && !forceRun && listJson.batchSchedule && !listJson.batchSchedule.shouldRun) {
+      console.log(`Skipping: 48h cooldown active (${listJson.batchSchedule.hoursSinceLastBatch?.toFixed(1)}h elapsed, next at ${listJson.batchSchedule.nextEligibleAt})`);
+      return;
+    }
     candidates = listJson.urls || [];
     console.log(`Latest pages: ${listJson.articlesCount || 0} articles + ${listJson.landingsCount || 0} landings = ${listJson.pagesCount || 0} pages (URLs: ${candidates.length})`);
   } else {
@@ -71,7 +77,7 @@ async function main() {
   const inRes = await fetch(`${BASE_URL}/api/index-now`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ urls: liveUrls, source: `cli-${modeLabel}` })
+    body: JSON.stringify({ urls: liveUrls, source: `cli-${modeLabel}`, record48h: latestMode })
   });
   const inJson = await inRes.json().catch(() => ({}));
   console.log("IndexNow + Bing Webmaster:", JSON.stringify(inJson));
