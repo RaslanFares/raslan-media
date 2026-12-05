@@ -1,11 +1,14 @@
 /**
- * Submits all existing live website pages (excluding AI-generated blog articles)
- * to Google Indexing API, Bing Webmaster Indexing API, and IndexNow.
+ * Submits website URLs to Google Indexing API, Bing Webmaster Indexing API, and IndexNow.
  *
- * Usage:
- *   node scripts/index-existing-pages.mjs [https://raslanmedia.raslans.net]
+ * Modes:
+ *   Default (`existing`): fetches sitemap.xml and submits all live 200 pages excluding generated articles.
+ *   `--latest-articles`: fetches `/api/index-all?scope=latest-articles&limit=20` and submits latest generated articles.
  */
-const BASE_URL = (process.argv[2] || "https://raslanmedia.raslans.net").replace(/\/+$/, "");
+const args = process.argv.slice(2);
+const latestMode = args.includes("--latest-articles");
+const urlArg = args.find(a => a.startsWith("http"));
+const BASE_URL = (urlArg || "https://raslanmedia.raslans.net").replace(/\/+$/, "");
 
 const STATIC_GUIDES = new Set([
   "cinematic-production.html",
@@ -24,16 +27,7 @@ export function isGeneratedArticleUrl(url) {
   return !STATIC_GUIDES.has(m[1]);
 }
 
-async function main() {
-  const smRes = await fetch(`${BASE_URL}/sitemap.xml`);
-  if (!smRes.ok) throw new Error(`Failed to fetch sitemap: HTTP ${smRes.status}`);
-  const xml = await smRes.text();
-  const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
-
-  const candidates = locs.filter(u => !isGeneratedArticleUrl(u));
-  const excludedCount = locs.length - candidates.length;
-
-  // Verify live HTTP 200 status before submission
+async function verifyLiveUrls(candidates) {
   const liveUrls = [];
   let cursor = 0;
   await Promise.all(Array.from({ length: 15 }, async () => {
@@ -47,20 +41,41 @@ async function main() {
       } catch {}
     }
   }));
+  return liveUrls;
+}
 
-  console.log(`Sitemap URLs: ${locs.length} | Excluded generated articles: ${excludedCount} | Live 200 targets: ${liveUrls.length}`);
+async function main() {
+  let candidates = [];
+  let modeLabel = "existing-non-generated";
+
+  if (latestMode) {
+    modeLabel = "latest-20-generated-articles";
+    const listRes = await fetch(`${BASE_URL}/api/index-all?scope=latest-articles&limit=20`);
+    if (!listRes.ok) throw new Error(`Failed to fetch latest articles list: HTTP ${listRes.status}`);
+    const listJson = await listRes.json();
+    candidates = listJson.urls || [];
+    console.log(`Latest generated articles: ${listJson.articlesCount || 0} (URLs: ${candidates.length})`);
+  } else {
+    const smRes = await fetch(`${BASE_URL}/sitemap.xml`);
+    if (!smRes.ok) throw new Error(`Failed to fetch sitemap: HTTP ${smRes.status}`);
+    const xml = await smRes.text();
+    const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
+    candidates = locs.filter(u => !isGeneratedArticleUrl(u));
+    console.log(`Sitemap URLs: ${locs.length} | Excluded generated articles: ${locs.length - candidates.length}`);
+  }
+
+  const liveUrls = await verifyLiveUrls(candidates);
+  console.log(`Live HTTP 200 targets (${modeLabel}): ${liveUrls.length}`);
   if (!liveUrls.length) return;
 
-  // 1. IndexNow + Bing Webmaster API in one priority-sorted batch
   const inRes = await fetch(`${BASE_URL}/api/index-now`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ urls: liveUrls, source: "cli-existing-pages" })
+    body: JSON.stringify({ urls: liveUrls, source: `cli-${modeLabel}` })
   });
   const inJson = await inRes.json().catch(() => ({}));
   console.log("IndexNow + Bing Webmaster:", JSON.stringify(inJson));
 
-  // 2. Google Indexing API in safe batches of 15 URLs
   let gOk = 0;
   let gFail = 0;
   for (let i = 0; i < liveUrls.length; i += 15) {
@@ -68,7 +83,7 @@ async function main() {
     const gRes = await fetch(`${BASE_URL}/api/google-index`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ urls: chunk, type: "URL_UPDATED" })
+      body: JSON.stringify({ urls: chunk, type: "URL_UPDATED", logRun: true, source: `cli-${modeLabel}-google` })
     });
     const gJson = await gRes.json().catch(() => ({ results: [] }));
     const ok = (gJson.results || []).filter(r => r.success).length;

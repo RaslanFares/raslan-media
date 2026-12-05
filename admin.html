@@ -348,7 +348,10 @@
               <h2>سجل الأرشفة الحقيقي (Index Log)</h2>
               <div class="meta-sub">يعرض عدد الصفحات المُرسلة لكل محرك (Google + Bing + IndexNow)</div>
             </div>
-            <button id="btn-index-existing" class="btn btn-primary btn-sm" type="button"><i class="fas fa-paper-plane"></i> أرشفة كل صفحات الموقع (عدا المقالات المولّدة)</button>
+            <div class="toolbar">
+              <button id="btn-index-existing" class="btn btn-primary btn-sm" type="button"><i class="fas fa-paper-plane"></i> أرشفة كل صفحات الموقع (عدا المقالات المولّدة)</button>
+              <button id="btn-index-latest-articles" class="btn btn-amber btn-sm" type="button"><i class="fas fa-newspaper"></i> أرشفة آخر 20 مقالة مولّدة</button>
+            </div>
           </div>
           <div id="existing-index-result" class="index-summary-box is-hidden"></div>
           <div class="table-wrap">
@@ -706,58 +709,84 @@
       toast(r.message || 'تم إرسال أمر التشغيل');
     };
     document.getElementById('btn-refresh-posts').onclick = loadDashboard;
-    document.getElementById('btn-index-existing').onclick = async (e) => {
-      const btn = e.currentTarget;
+    async function runBulkIndexing({ button, scope, sourcePrefix, loadingMsg, formatHeadline }) {
       const box = document.getElementById('existing-index-result');
-      btn.disabled = true;
+      button.disabled = true;
       box.classList.remove('is-hidden');
-      box.textContent = 'جاري جمع روابط صفحات الموقع الحالية (باستثناء المقالات المولّدة)...';
+      box.textContent = loadingMsg;
       try {
-        const listRes = await api('/api/index-all?scope=existing');
+        const query = scope === 'latest-articles' ? 'scope=latest-articles&limit=20' : 'scope=existing';
+        const listRes = await api(`/api/index-all?${query}`);
         const urls = listRes?.urls || [];
-        const counts = listRes?.counts || {};
         if (!urls.length) {
           box.textContent = 'لم يتم العثور على روابط للأرشفة.';
           return;
         }
-        box.textContent = `جاري إرسال ${urls.length} صفحة (استبعاد ${counts.excludedGeneratedArticles || 0} مقال مولّد) إلى IndexNow وBing وGoogle Indexing API...`;
+        box.textContent = `جاري إرسال ${urls.length} رابط إلى IndexNow وBing وGoogle Indexing API...`;
 
         const inRes = await api('/api/index-now', {
           method: 'POST',
-          body: JSON.stringify({ urls, source: 'admin-existing-pages' })
+          body: JSON.stringify({ urls, source: `${sourcePrefix}-indexnow` })
         });
 
         let gOk = 0;
         let gFail = 0;
+        let gQuotaNote = '';
         for (let i = 0; i < urls.length; i += 15) {
           const chunk = urls.slice(i, i + 15);
           const gRes = await api('/api/google-index', {
             method: 'POST',
-            body: JSON.stringify({ urls: chunk, type: 'URL_UPDATED' })
+            body: JSON.stringify({
+              urls: chunk,
+              type: 'URL_UPDATED',
+              logRun: true,
+              source: `${sourcePrefix}-google`
+            })
           });
           const ok = Number(gRes?.succeeded_count ?? (gRes?.results || []).filter(r => r.success).length);
           gOk += ok;
           gFail += chunk.length - ok;
+          const qErr = (gRes?.results || []).find(r => r.status === 429 || /quota/i.test(r.error || ''));
+          if (qErr && !gQuotaNote) gQuotaNote = 'بلغت الحصة اليومية لـ Google (200/يوم)';
         }
 
         const inOk = (inRes?.results || []).some(r => r.service?.includes('IndexNow') && r.ok);
-        const bingNote = inRes?.bing_quota_exceeded
-          ? 'استنفاد الحصة اليومية'
-          : `${Number(inRes?.bing_submitted || 0)} رابط`;
+        const bingResult = (inRes?.results || []).find(r => r.service === 'Bing Webmaster API');
+        const bingHitCap = Boolean(inRes?.bing_quota_exceeded || /quota/i.test(bingResult?.error || ''));
+        const bingNote = bingHitCap
+          ? 'استُهلكت الحصة اليومية (100/يوم) — مقبول بالكامل في IndexNow'
+          : (bingResult?.ok ? `${Number(inRes?.bing_submitted ?? urls.length)} رابط مقبول` : esc(bingResult?.error || 'تعذر الإرسال'));
+
         box.innerHTML = `
-          <div><strong>تم إرسال ${urls.length} صفحة موجودة (واستبعاد ${counts.excludedGeneratedArticles || 0} مقال مولّد):</strong></div>
-          <div>• IndexNow: <strong>${inOk ? urls.length + ' صفحة مقبولة (HTTP 200)' : 'تعذر الإرسال'}</strong></div>
+          <div><strong>${formatHeadline(listRes, urls)}</strong></div>
+          <div>• IndexNow: <strong>${inOk ? urls.length + ' رابط مقبول (HTTP 200)' : 'تعذر الإرسال'}</strong></div>
           <div>• Bing Webmaster API: <strong>${bingNote}</strong></div>
-          <div>• Google Indexing API: <strong>${gOk} / ${urls.length}</strong>${gFail ? ` (${gFail} تعذر)` : ''}</div>
+          <div>• Google Indexing API: <strong>${gOk} / ${urls.length}</strong>${gFail ? ` (${gFail} تعذر${gQuotaNote ? ' — ' + gQuotaNote : ''})` : ''}</div>
         `;
-        toast(`تم إرسال ${urls.length} صفحة للأرشفة بنجاح`);
+        toast(`تمت معالجة ${urls.length} رابط للأرشفة`);
         loadDashboard();
       } catch (err) {
         box.textContent = 'حدث خطأ أثناء الإرسال: ' + (err?.message || 'غير معروف');
       } finally {
-        btn.disabled = false;
+        button.disabled = false;
       }
-    };
+    }
+
+    document.getElementById('btn-index-existing').onclick = (e) => runBulkIndexing({
+      button: e.currentTarget,
+      scope: 'existing',
+      sourcePrefix: 'admin-existing-pages',
+      loadingMsg: 'جاري جمع روابط صفحات الموقع الحالية (باستثناء المقالات المولّدة)...',
+      formatHeadline: (res, urls) => `تم إرسال ${urls.length} صفحة موجودة (واستبعاد ${res?.counts?.excludedGeneratedArticles || 0} مقال مولّد):`
+    });
+
+    document.getElementById('btn-index-latest-articles').onclick = (e) => runBulkIndexing({
+      button: e.currentTarget,
+      scope: 'latest-articles',
+      sourcePrefix: 'admin-latest-20-articles',
+      loadingMsg: 'جاري جلب آخر 20 مقالة مولّدة (عربي + إنجليزي)...',
+      formatHeadline: (res, urls) => `تم إرسال آخر ${res?.articlesCount || 0} مقالات مولّدة (${urls.length} رابطاً عربياً وإنجليزياً):`
+    });
     document.getElementById('btn-refresh-geo').onclick = loadDashboard;
     document.getElementById('btn-run-geo-probe').onclick = async (e) => {
       e.currentTarget.disabled = true;
