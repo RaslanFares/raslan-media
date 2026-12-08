@@ -96,13 +96,16 @@ function main() {
     'favicon-192.png',
     'favicon-512.png',
     'og-cover.webp',
-    'intro-lens.mp4',
+    'intro-lens-anim.webp',
     'intro-lens-end.webp'
   ];
   for (const file of requiredBrand) {
     const p = path.join(PUBLIC_DIR, 'assets', 'brand', file);
     if (!fs.existsSync(p) || fs.statSync(p).size === 0) {
       throw new Error(`Missing brand asset: ${file}`);
+    }
+    if (file.endsWith('.webp')) {
+      assertWebpFile(p);
     }
   }
   console.log('[OK] All brand assets valid');

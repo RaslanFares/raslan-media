@@ -18,6 +18,7 @@ import seoRssHandler from "../lib/seo/handlers/seo-rss.mjs";
 import seoSearchConsoleHandler from "../lib/seo/handlers/seo-search-console.mjs";
 import seoSitemapHandler from "../lib/seo/handlers/seo-sitemap.mjs";
 import seoTrackHandler from "../lib/seo/handlers/seo-track.mjs";
+import seoVideoSitemapHandler from "../lib/seo/handlers/seo-video-sitemap.mjs";
 
 const routes = {
   "admin-auth": handleWeb(adminAuthHandler),
@@ -30,6 +31,7 @@ const routes = {
   "seo-landing": handleWeb(seoLandingHandler),
   "seo-llms": handleWeb(seoLlmsHandler),
   "seo-sitemap": handleWeb(seoSitemapHandler),
+  "seo-video-sitemap": handleWeb(seoVideoSitemapHandler),
   "seo-rss": handleWeb(seoRssHandler),
   "seo-indexnow": handleWeb(seoIndexNowHandler),
   "seo-google-index": handleWeb(seoGoogleIndexHandler),

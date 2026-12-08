@@ -67,34 +67,9 @@
             "@type": "CollectionPage",
             "name": "RASLAN MEDIA Commercial Films & Portfolio",
             "url": "https://raslanmedia.raslans.net/en/work.html",
-            "inLanguage": "en"
-          },
-          {
-            "@type": "VideoObject",
-            "name": "Capital Link Real Estate 4K Cinema Commercial",
-            "description": "4K cinema-grade commercial production directed and color graded by RASLAN MEDIA for Capital Link Real Estate.",
-            "thumbnailUrl": ["https://i.ytimg.com/vi/xdzrMQathzw/hqdefault.jpg"],
-            "uploadDate": "2026-08-01",
-            "embedUrl": "https://www.youtube.com/embed/xdzrMQathzw",
-            "contentUrl": "https://www.youtube.com/watch?v=xdzrMQathzw"
-          },
-          {
-            "@type": "VideoObject",
-            "name": "Koshary Hend Cinema Commercial",
-            "description": "Fast-paced food & hospitality commercial filmed and edited by RASLAN MEDIA.",
-            "thumbnailUrl": ["https://i.ytimg.com/vi/Nx7BgVZ8_BY/hqdefault.jpg"],
-            "uploadDate": "2026-08-15",
-            "embedUrl": "https://www.youtube.com/embed/Nx7BgVZ8_BY",
-            "contentUrl": "https://www.youtube.com/watch?v=Nx7BgVZ8_BY"
-          },
-          {
-            "@type": "VideoObject",
-            "name": "Commercial Production Behind-the-Scenes Short",
-            "description": "Vertical 9:16 behind-the-scenes commercial set capture by RASLAN MEDIA.",
-            "thumbnailUrl": ["https://i.ytimg.com/vi/GcUfFNkDR0g/hq2.jpg"],
-            "uploadDate": "2026-09-01",
-            "embedUrl": "https://www.youtube.com/embed/GcUfFNkDR0g",
-            "contentUrl": "https://www.youtube.com/shorts/GcUfFNkDR0g"
+            "inLanguage": "en",
+            "isPartOf": { "@id": "https://raslanmedia.raslans.net/#website" },
+            "about": { "@id": "https://raslanmedia.raslans.net/#organization" }
           },
           {
             "@type": "BreadcrumbList",
@@ -187,13 +162,16 @@
 
           <article class="featured-work-card" data-work-id="client-capital-link-4k">
             <div class="featured-work-player">
-              <iframe
-                src="https://www.youtube-nocookie.com/embed/xdzrMQathzw?rel=0"
-                title="Capital Link Real Estate 4K Cinema Commercial — RASLAN MEDIA"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                referrerpolicy="strict-origin-when-cross-origin"
-                allowfullscreen
-              ></iframe>
+              <button
+                type="button"
+                class="video-facade"
+                data-embed-youtube="xdzrMQathzw"
+                data-embed-title="Capital Link Real Estate 4K Cinema Commercial — RASLAN MEDIA"
+                aria-label="Play Capital Link Real Estate 4K Cinema Commercial"
+              >
+                <img src="https://i.ytimg.com/vi/xdzrMQathzw/hqdefault.jpg" alt="Capital Link 4K Cinema Commercial" width="480" height="360" loading="lazy" decoding="async" />
+                <span class="video-facade__play" aria-hidden="true">&#9654;</span>
+              </button>
             </div>
             <div class="featured-work-info">
               <span class="work-badge work-badge--client badge-inline" data-work-badge>
@@ -208,18 +186,12 @@
                 architectural framing, controlled motion, and high-impact commercial finishing.
               </p>
               <div class="btn-row btn-row--spaced">
-                <button type="button" class="btn-prism" data-open-work="client-capital-link-4k">
+                <a href="/en/videos/capital-link-4k.html" class="btn-prism" data-en="Open Watch Page" data-ar="صفحة المشاهدة الكاملة">
+                  Open Watch Page
+                </a>
+                <button type="button" class="btn-ghost" data-open-work="client-capital-link-4k">
                   <span data-i18n="portfolioSection.watchPreview">Watch Production</span>
                 </button>
-                <a
-                  href="https://youtu.be/xdzrMQathzw?si=C0PvNL7jPYYCuCXd"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="btn-ghost"
-                  data-i18n="portfolioSection.watchYouTube"
-                >
-                  Open on YouTube
-                </a>
                 <a
                   href="https://wa.me/201123300266?text=Hello%20RASLAN%20MEDIA%2C%20I%20watched%20the%20Capital%20Link%204K%20commercial%20and%20want%20a%20similar%20production."
                   target="_blank"
@@ -241,14 +213,16 @@
           <div class="youtube-examples-grid">
             <article class="yt-card" data-work-id="client-koshary-hend">
               <div class="yt-embed-box">
-                <iframe
-                  src="https://www.youtube-nocookie.com/embed/Nx7BgVZ8_BY?rel=0"
-                  title="Koshary Hend Cinema Commercial — RASLAN MEDIA"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                  referrerpolicy="strict-origin-when-cross-origin"
-                  allowfullscreen
-                  loading="lazy"
-                ></iframe>
+                <button
+                  type="button"
+                  class="video-facade"
+                  data-embed-youtube="Nx7BgVZ8_BY"
+                  data-embed-title="Koshary Hend Cinema Commercial — RASLAN MEDIA"
+                  aria-label="Play Koshary Hend Cinema Commercial"
+                >
+                  <img src="https://i.ytimg.com/vi/Nx7BgVZ8_BY/hqdefault.jpg" alt="Koshary Hend Cinema Commercial" width="480" height="360" loading="lazy" decoding="async" />
+                  <span class="video-facade__play" aria-hidden="true">&#9654;</span>
+                </button>
               </div>
               <div class="work-body">
                 <span class="work-cat" data-work-cat>Commercial Production</span>
@@ -258,32 +232,28 @@
                   editorial cuts that drive immediate appetite appeal.
                 </p>
                 <div class="btn-row">
-                  <button type="button" class="btn-prism work-action" data-open-work="client-koshary-hend">
+                  <a href="/en/videos/koshary-hend-commercial.html" class="btn-prism work-action" data-en="Watch Page" data-ar="صفحة المشاهدة">
+                    Watch Page
+                  </a>
+                  <button type="button" class="btn-ghost work-action" data-open-work="client-koshary-hend">
                     <span data-i18n="portfolioSection.watchPreview">Watch Production</span>
                   </button>
-                  <a
-                    href="https://youtu.be/Nx7BgVZ8_BY?si=5sMQfI4IIKvNxadg"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="btn-ghost work-action"
-                    data-i18n="portfolioSection.watchYouTube"
-                  >
-                    Open on YouTube
-                  </a>
                 </div>
               </div>
             </article>
 
             <article class="yt-card" data-work-id="client-commercial-bts-short">
               <div class="yt-embed-box yt-embed-box--short">
-                <iframe
-                  src="https://www.youtube-nocookie.com/embed/GcUfFNkDR0g?rel=0"
-                  title="Commercial BTS Short — RASLAN MEDIA"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                  referrerpolicy="strict-origin-when-cross-origin"
-                  allowfullscreen
-                  loading="lazy"
-                ></iframe>
+                <button
+                  type="button"
+                  class="video-facade"
+                  data-embed-youtube="GcUfFNkDR0g"
+                  data-embed-title="Commercial BTS Short — RASLAN MEDIA"
+                  aria-label="Play Commercial BTS Short"
+                >
+                  <img src="https://i.ytimg.com/vi/GcUfFNkDR0g/hq2.jpg" alt="Commercial BTS Short" width="480" height="360" loading="lazy" decoding="async" />
+                  <span class="video-facade__play" aria-hidden="true">&#9654;</span>
+                </button>
               </div>
               <div class="work-body">
                 <span class="work-cat" data-work-cat>Social Reels &amp; Commercial BTS</span>
@@ -295,18 +265,12 @@
                   conversion-focused commercial framing.
                 </p>
                 <div class="btn-row">
-                  <button type="button" class="btn-prism work-action" data-open-work="client-commercial-bts-short">
+                  <a href="/en/videos/commercial-bts-short.html" class="btn-prism work-action" data-en="Watch Page" data-ar="صفحة المشاهدة">
+                    Watch Page
+                  </a>
+                  <button type="button" class="btn-ghost work-action" data-open-work="client-commercial-bts-short">
                     <span data-i18n="portfolioSection.watchPreview">Watch Production</span>
                   </button>
-                  <a
-                    href="https://youtube.com/shorts/GcUfFNkDR0g?si=8kLrDR4idLLfSDo5"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="btn-ghost work-action"
-                    data-i18n="portfolioSection.watchYouTube"
-                  >
-                    Open on YouTube
-                  </a>
                 </div>
               </div>
             </article>
@@ -487,17 +451,7 @@
           <span id="modal-work-badge" class="modal-badge">CLIENT PRODUCTION</span>
           <button id="modal-close-btn" type="button" class="modal-close" aria-label="Close Preview">&times;</button>
         </div>
-        <div id="modal-video-wrap" class="modal-video-wrap">
-          <iframe
-            id="modal-youtube-frame"
-            title="Production Theater Player"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            referrerpolicy="strict-origin-when-cross-origin"
-            allowfullscreen
-            hidden
-          ></iframe>
-          <video id="modal-video" controls preload="metadata" poster="/assets/cinematic/poster.webp" hidden></video>
-        </div>
+        <div id="modal-video-wrap" class="modal-video-wrap"></div>
         <div class="modal-content">
           <div>
             <h3 id="modal-work-title">Project Title</h3>

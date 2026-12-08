@@ -15,7 +15,7 @@ interface FrameRequest {
 export class FrameSequenceEngine {
   private readonly canvas: HTMLCanvasElement;
   private readonly ctx: CanvasRenderingContext2D;
-  private readonly fallbackVideo: HTMLVideoElement | null;
+  private fallbackVideo: HTMLVideoElement | null;
   private readonly callbacks: EngineCallbacks;
 
   private manifest: FrameManifest | null = null;
@@ -705,6 +705,19 @@ export class FrameSequenceEngine {
     if (this.usingVideoFallback || this.destroyed) return;
     this.usingVideoFallback = true;
     this.callbacks.onFallbackActivated?.(reason);
+
+    if (!this.fallbackVideo) {
+      const vid = document.createElement('video');
+      vid.id = 'cinema-fallback-video';
+      vid.className = 'cinema-fallback-video';
+      vid.muted = true;
+      vid.playsInline = true;
+      vid.preload = 'auto';
+      vid.poster = '/assets/cinematic/poster.webp';
+      vid.setAttribute('aria-hidden', 'true');
+      this.canvas.parentElement?.appendChild(vid);
+      this.fallbackVideo = vid;
+    }
 
     if (this.fallbackVideo) {
       this.fallbackVideo.src = '/assets/cinematic/original.mp4';

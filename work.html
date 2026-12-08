@@ -59,7 +59,7 @@
       href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Dancing+Script:wght@600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@500;600;700;800&family=Playpen+Sans+Arabic:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","name":"سابقة أعمال رسلان ميديا للإنتاج السينمائي","url":"https://raslanmedia.raslans.net/work.html","inLanguage":"ar"},{"@type":"VideoObject","name":"إعلان Capital Link للتطوير العقاري 4K — رسلان ميديا","description":"إعلان عقاري سينمائي بدقة 4K من إخراج وتصوير وتلوين استوديو رسلان ميديا.","thumbnailUrl":["https://i.ytimg.com/vi/xdzrMQathzw/hqdefault.jpg"],"uploadDate":"2026-08-01","embedUrl":"https://www.youtube.com/embed/xdzrMQathzw","contentUrl":"https://www.youtube.com/watch?v=xdzrMQathzw"},{"@type":"VideoObject","name":"إعلان مطعم كشري هند السينمائي — رسلان ميديا","description":"إعلان تجاري سريع الإيقاع للأطعمة والمطاعم من إنتاج رسلان ميديا.","thumbnailUrl":["https://i.ytimg.com/vi/Nx7BgVZ8_BY/hqdefault.jpg"],"uploadDate":"2026-08-15","embedUrl":"https://www.youtube.com/embed/Nx7BgVZ8_BY","contentUrl":"https://www.youtube.com/watch?v=Nx7BgVZ8_BY"},{"@type":"VideoObject","name":"كواليس تصوير الإعلانات التجارية — رسلان ميديا","description":"مقطع طولي 9:16 من كواليس مواقع تصوير الإعلانات في رسلان ميديا.","thumbnailUrl":["https://i.ytimg.com/vi/GcUfFNkDR0g/hq2.jpg"],"uploadDate":"2026-09-01","embedUrl":"https://www.youtube.com/embed/GcUfFNkDR0g","contentUrl":"https://www.youtube.com/shorts/GcUfFNkDR0g"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://raslanmedia.raslans.net/"},{"@type":"ListItem","position":2,"name":"سابقة أعمالنا"}]}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","name":"سابقة أعمال رسلان ميديا للإنتاج السينمائي","url":"https://raslanmedia.raslans.net/work.html","inLanguage":"ar","isPartOf":{"@id":"https://raslanmedia.raslans.net/#website"},"about":{"@id":"https://raslanmedia.raslans.net/#organization"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://raslanmedia.raslans.net/"},{"@type":"ListItem","position":2,"name":"سابقة أعمالنا"}]}]}</script>
   </head>
   <body data-page="work">
     <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PRP9WTVN" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -136,13 +136,16 @@
 
           <article class="featured-work-card" data-work-id="client-capital-link-4k">
             <div class="featured-work-player">
-              <iframe
-                src="https://www.youtube-nocookie.com/embed/xdzrMQathzw?rel=0"
-                title="إعلان Capital Link العقاري 4K — رسلان ميديا"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                referrerpolicy="strict-origin-when-cross-origin"
-                allowfullscreen
-              ></iframe>
+              <button
+                type="button"
+                class="video-facade"
+                data-embed-youtube="xdzrMQathzw"
+                data-embed-title="إعلان Capital Link العقاري 4K — رسلان ميديا"
+                aria-label="تشغيل إعلان Capital Link للتطوير العقاري 4K"
+              >
+                <img src="https://i.ytimg.com/vi/xdzrMQathzw/hqdefault.jpg" alt="إعلان Capital Link للتطوير العقاري 4K" width="480" height="360" loading="lazy" decoding="async" />
+                <span class="video-facade__play" aria-hidden="true">&#9654;</span>
+              </button>
             </div>
             <div class="featured-work-info">
               <span class="work-badge work-badge--client badge-inline" data-work-badge>إنتاج عميل حقيقي</span>
@@ -150,16 +153,10 @@
               <h2 class="work-title work-title--lg" data-work-title>إعلان تجاري سينمائي لشركة Capital Link للتطوير العقاري 4K</h2>
               <p class="work-summary flex-0" data-work-summary>إعلان تجاري سينمائي متكامل بدقة 4K لشركة Capital Link للتطوير العقاري — تكوين معماري دقيق، حركة كاميرا سينمائية، ومعالجة لونية وإعلانية متكاملة.</p>
               <div class="btn-row btn-row--spaced">
-                <button type="button" class="btn-prism" data-open-work="client-capital-link-4k">
+                <a href="/videos/capital-link-4k.html" class="btn-prism" data-en="Open Watch Page" data-ar="صفحة المشاهدة الكاملة">صفحة المشاهدة الكاملة</a>
+                <button type="button" class="btn-ghost" data-open-work="client-capital-link-4k">
                   <span data-i18n="portfolioSection.watchPreview">شاهد العمل</span>
                 </button>
-                <a
-                  href="https://youtu.be/xdzrMQathzw?si=C0PvNL7jPYYCuCXd"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="btn-ghost"
-                  data-i18n="portfolioSection.watchYouTube"
-                >المشاهدة على يوتيوب</a>
                 <a
                   href="https://wa.me/201123300266?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D8%B1%D8%B3%D9%84%D8%A7%D9%86%20%D9%85%D9%8A%D8%AF%D9%8A%D8%A7%D8%8C%20%D8%B4%D8%A7%D9%87%D8%AF%D8%AA%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%20Capital%20Link%20%D8%A8%D8%AF%D9%82%D8%A9%204K%20%D9%88%D8%A3%D9%88%D8%AF%20%D8%AA%D9%86%D9%81%D9%8A%D8%B0%20%D8%B9%D9%85%D9%84%20%D8%B3%D9%8A%D9%86%D9%85%D8%A7%D8%A6%D9%8A%20%D9%85%D8%B4%D8%A7%D8%A8%D9%87."
                   target="_blank"
@@ -177,60 +174,52 @@
           <div class="youtube-examples-grid">
             <article class="yt-card" data-work-id="client-koshary-hend">
               <div class="yt-embed-box">
-                <iframe
-                  src="https://www.youtube-nocookie.com/embed/Nx7BgVZ8_BY?rel=0"
-                  title="إعلان كشري هند السينمائي — رسلان ميديا"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                  referrerpolicy="strict-origin-when-cross-origin"
-                  allowfullscreen
-                  loading="lazy"
-                ></iframe>
+                <button
+                  type="button"
+                  class="video-facade"
+                  data-embed-youtube="Nx7BgVZ8_BY"
+                  data-embed-title="إعلان كشري هند السينمائي — رسلان ميديا"
+                  aria-label="تشغيل إعلان كشري هند السينمائي"
+                >
+                  <img src="https://i.ytimg.com/vi/Nx7BgVZ8_BY/hqdefault.jpg" alt="إعلان مطعم كشري هند السينمائي" width="480" height="360" loading="lazy" decoding="async" />
+                  <span class="video-facade__play" aria-hidden="true">&#9654;</span>
+                </button>
               </div>
               <div class="work-body">
                 <span class="work-cat" data-work-cat>إعلان تجاري سينمائي</span>
                 <h3 class="work-title" data-work-title>تصوير إعلان سينمائي يفتح النفس لمطعم كشري هند</h3>
                 <p class="work-summary" data-work-summary>تصوير إعلاني سينمائي للمأكولات يعتمد على إبراز التفاصيل واللقطات القريبة والإيقاع التحريري السريع الجاذب للشهية والعملاء.</p>
                 <div class="btn-row">
-                  <button type="button" class="btn-prism work-action" data-open-work="client-koshary-hend">
+                  <a href="/videos/koshary-hend-commercial.html" class="btn-prism work-action" data-en="Watch Page" data-ar="صفحة المشاهدة">صفحة المشاهدة</a>
+                  <button type="button" class="btn-ghost work-action" data-open-work="client-koshary-hend">
                     <span data-i18n="portfolioSection.watchPreview">شاهد العمل</span>
                   </button>
-                  <a
-                    href="https://youtu.be/Nx7BgVZ8_BY?si=5sMQfI4IIKvNxadg"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="btn-ghost work-action"
-                    data-i18n="portfolioSection.watchYouTube"
-                  >المشاهدة على يوتيوب</a>
                 </div>
               </div>
             </article>
 
             <article class="yt-card" data-work-id="client-commercial-bts-short">
               <div class="yt-embed-box yt-embed-box--short">
-                <iframe
-                  src="https://www.youtube-nocookie.com/embed/GcUfFNkDR0g?rel=0"
-                  title="كواليس تصوير الإعلانات — رسلان ميديا"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                  referrerpolicy="strict-origin-when-cross-origin"
-                  allowfullscreen
-                  loading="lazy"
-                ></iframe>
+                <button
+                  type="button"
+                  class="video-facade"
+                  data-embed-youtube="GcUfFNkDR0g"
+                  data-embed-title="كواليس تصوير الإعلانات — رسلان ميديا"
+                  aria-label="تشغيل كواليس تصوير الإعلانات التجارية"
+                >
+                  <img src="https://i.ytimg.com/vi/GcUfFNkDR0g/hq2.jpg" alt="كواليس تصوير الإعلانات التجارية" width="480" height="360" loading="lazy" decoding="async" />
+                  <span class="video-facade__play" aria-hidden="true">&#9654;</span>
+                </button>
               </div>
               <div class="work-body">
                 <span class="work-cat" data-work-cat>كواليس الإنتاج ومحتوى 9:16</span>
                 <h3 class="work-title" data-work-title>إزاي بنصور إعلانات تجارية تخطف العين وتزود المبيعات؟ كواليس رسلان</h3>
                 <p class="work-summary" data-work-summary>مقطع رأسي (Shorts) يستعرض كواليس تجهيز الكاميرا والإضاءة وكيفية تحويل اللقطة إلى إعلان يخطف الانتباه ويزيد المبيعات.</p>
                 <div class="btn-row">
-                  <button type="button" class="btn-prism work-action" data-open-work="client-commercial-bts-short">
+                  <a href="/videos/commercial-bts-short.html" class="btn-prism work-action" data-en="Watch Page" data-ar="صفحة المشاهدة">صفحة المشاهدة</a>
+                  <button type="button" class="btn-ghost work-action" data-open-work="client-commercial-bts-short">
                     <span data-i18n="portfolioSection.watchPreview">شاهد العمل</span>
                   </button>
-                  <a
-                    href="https://youtube.com/shorts/GcUfFNkDR0g?si=8kLrDR4idLLfSDo5"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="btn-ghost work-action"
-                    data-i18n="portfolioSection.watchYouTube"
-                  >المشاهدة على يوتيوب</a>
                 </div>
               </div>
             </article>
@@ -385,17 +374,7 @@
           <span id="modal-work-badge" class="modal-badge">إنتاج عميل حقيقي</span>
           <button id="modal-close-btn" type="button" class="modal-close" aria-label="إغلاق المعاينة">&times;</button>
         </div>
-        <div id="modal-video-wrap" class="modal-video-wrap">
-          <iframe
-            id="modal-youtube-frame"
-            title="مشغّل العرض السينمائي"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            referrerpolicy="strict-origin-when-cross-origin"
-            allowfullscreen
-            hidden
-          ></iframe>
-          <video id="modal-video" controls preload="metadata" poster="/assets/cinematic/poster.webp" hidden></video>
-        </div>
+        <div id="modal-video-wrap" class="modal-video-wrap"></div>
         <div class="modal-content">
           <div>
             <h3 id="modal-work-title">عنوان المشروع</h3>

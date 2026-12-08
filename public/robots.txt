@@ -62,3 +62,4 @@ Allow: /llms-full.txt
 Sitemap: https://raslanmedia.raslans.net/sitemap.xml
 Sitemap: https://raslanmedia.raslans.net/sitemap-en.xml
 Sitemap: https://raslanmedia.raslans.net/sitemap-landing.xml
+Sitemap: https://raslanmedia.raslans.net/video-sitemap.xml

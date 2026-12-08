@@ -6,8 +6,8 @@ export class PortfolioSectionController {
   private readonly workCards: HTMLElement[];
   private readonly modalEl: HTMLElement | null;
   private readonly modalVideoWrap: HTMLElement | null;
-  private readonly modalVideo: HTMLVideoElement | null;
-  private readonly modalYoutubeFrame: HTMLIFrameElement | null;
+  private modalVideo: HTMLVideoElement | null = null;
+  private modalYoutubeFrame: HTMLIFrameElement | null = null;
   private readonly modalBadge: HTMLElement | null;
   private readonly modalTitle: HTMLElement | null;
   private readonly modalNotes: HTMLElement | null;
@@ -28,14 +28,6 @@ export class PortfolioSectionController {
 
     this.modalEl = document.getElementById('work-modal');
     this.modalVideoWrap = document.getElementById('modal-video-wrap');
-    this.modalVideo = document.getElementById('modal-video') as HTMLVideoElement | null;
-    if (this.modalVideo) {
-      this.modalVideo.playsInline = true;
-    }
-    if (this.modalVideo) {
-      this.modalVideo.playsInline = true;
-    }
-    this.modalYoutubeFrame = document.getElementById('modal-youtube-frame') as HTMLIFrameElement | null;
     this.modalBadge = document.getElementById('modal-work-badge');
     this.modalTitle = document.getElementById('modal-work-title');
     this.modalNotes = document.getElementById('modal-work-notes');
@@ -77,6 +69,21 @@ export class PortfolioSectionController {
       });
     });
 
+    // Click-to-play facades replace thumbnail previews in place with lazy iframes without hurting SEO gallery indexing
+    document.querySelectorAll<HTMLButtonElement>('[data-embed-youtube]').forEach((facadeBtn) => {
+      facadeBtn.addEventListener('click', () => {
+        const embedId = facadeBtn.dataset.embedYoutube;
+        if (!embedId) return;
+        const iframe = document.createElement('iframe');
+        iframe.src = `https://www.youtube-nocookie.com/embed/${embedId}?autoplay=1&rel=0`;
+        iframe.title = facadeBtn.dataset.embedTitle || 'RASLAN MEDIA Video Player';
+        iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+        iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+        iframe.allowFullscreen = true;
+        facadeBtn.replaceWith(iframe);
+      });
+    });
+
     this.modalCloseBtn?.addEventListener('click', () => this.closeModal());
     this.modalEl?.addEventListener('click', (e) => {
       if (e.target === this.modalEl) this.closeModal();
@@ -94,7 +101,6 @@ export class PortfolioSectionController {
       }
     });
 
-    this.modalVideo?.addEventListener('timeupdate', this.onTimeUpdateBind);
     window.addEventListener('keydown', this.onKeyDownBind);
   }
 
@@ -118,8 +124,27 @@ export class PortfolioSectionController {
     }
   }
 
+  private clearModalMedia(): void {
+    if (this.modalVideo) {
+      this.modalVideo.removeEventListener('timeupdate', this.onTimeUpdateBind);
+      this.modalVideo.pause();
+      this.modalVideo.removeAttribute('src');
+      this.modalVideo.remove();
+      this.modalVideo = null;
+    }
+    if (this.modalYoutubeFrame) {
+      this.modalYoutubeFrame.src = '';
+      this.modalYoutubeFrame.remove();
+      this.modalYoutubeFrame = null;
+    }
+    if (this.modalVideoWrap) {
+      this.modalVideoWrap.innerHTML = '';
+    }
+  }
+
   private openModal(item: PortfolioItem): void {
     if (!this.modalEl) return;
+    this.clearModalMedia();
     this.activeItem = item;
     this.renderModalMeta(item);
 
@@ -130,41 +155,44 @@ export class PortfolioSectionController {
       this.modalVideoWrap.classList.toggle('modal-video-wrap--short', Boolean(item.isShort));
     }
 
-    if (item.youtubeId && this.modalYoutubeFrame) {
-      // YouTube client production mode
-      if (this.modalVideo) {
-        this.modalVideo.pause();
-        this.modalVideo.hidden = true;
-      }
-      this.modalYoutubeFrame.hidden = false;
-      this.modalYoutubeFrame.src = `https://www.youtube-nocookie.com/embed/${item.youtubeId}?autoplay=1&rel=0`;
+    if (item.youtubeId && this.modalVideoWrap) {
+      const iframe = document.createElement('iframe');
+      iframe.id = 'modal-youtube-frame';
+      iframe.title = item.title[this.language];
+      iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+      iframe.allowFullscreen = true;
+      iframe.src = `https://www.youtube-nocookie.com/embed/${item.youtubeId}?autoplay=1&rel=0`;
+      this.modalVideoWrap.appendChild(iframe);
+      this.modalYoutubeFrame = iframe;
+
       if (this.modalYtLink && item.youtubeUrl) {
         this.modalYtLink.hidden = false;
         this.modalYtLink.href = item.youtubeUrl;
       }
-    } else if (this.modalVideo) {
-      // Local studio demo reel mode
-      if (this.modalYoutubeFrame) {
-        this.modalYoutubeFrame.src = '';
-        this.modalYoutubeFrame.hidden = true;
-      }
+    } else if (this.modalVideoWrap) {
       if (this.modalYtLink) this.modalYtLink.hidden = true;
+      const vid = document.createElement('video');
+      vid.id = 'modal-video';
+      vid.controls = true;
+      vid.playsInline = true;
+      vid.preload = 'metadata';
+      vid.poster = item.thumbnail;
+      vid.src = '/assets/cinematic/original.mp4';
+      vid.addEventListener('timeupdate', this.onTimeUpdateBind);
+      this.modalVideoWrap.appendChild(vid);
+      this.modalVideo = vid;
 
-      this.modalVideo.hidden = false;
-      if (!this.modalVideo.getAttribute('src')) {
-        this.modalVideo.src = '/assets/cinematic/original.mp4';
-      }
-      this.modalVideo.poster = item.thumbnail;
       const playSegment = () => {
         if (!this.modalVideo || !this.activeItem) return;
         this.modalVideo.currentTime = this.activeItem.previewStartSec;
         this.modalVideo.play().catch(() => undefined);
       };
-      if (this.modalVideo.readyState >= 1) {
+      if (vid.readyState >= 1) {
         playSegment();
       } else {
-        this.modalVideo.addEventListener('loadedmetadata', playSegment, { once: true });
-        this.modalVideo.load();
+        vid.addEventListener('loadedmetadata', playSegment, { once: true });
+        vid.load();
       }
     }
 
@@ -198,18 +226,13 @@ export class PortfolioSectionController {
     if (!this.modalEl) return;
     this.modalEl.hidden = true;
     document.body.classList.remove('modal-open');
-    if (this.modalVideo) {
-      this.modalVideo.pause();
-    }
-    if (this.modalYoutubeFrame) {
-      this.modalYoutubeFrame.src = '';
-    }
+    this.clearModalMedia();
     this.lastFocusedTrigger?.focus();
     this.activeItem = null;
   }
 
   public destroy(): void {
     window.removeEventListener('keydown', this.onKeyDownBind);
-    this.modalVideo?.removeEventListener('timeupdate', this.onTimeUpdateBind);
+    this.clearModalMedia();
   }
 }

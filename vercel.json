@@ -31,6 +31,10 @@
       "destination": "/api/index?_fn=seo-sitemap&type=landing"
     },
     {
+      "source": "/video-sitemap.xml",
+      "destination": "/api/index?_fn=seo-video-sitemap"
+    },
+    {
       "source": "/rss.xml",
       "destination": "/api/index?_fn=seo-rss"
     },
@@ -92,6 +96,12 @@
       "source": "/assets/stills/(.*)",
       "headers": [
         { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+      ]
+    },
+    {
+      "source": "/assets/brand/(.*\\.mp4)",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
       ]
     },
     {

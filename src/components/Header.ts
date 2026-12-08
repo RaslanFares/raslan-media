@@ -39,7 +39,8 @@ export class HeaderController {
     for (const link of this.navLinks) {
       const target = link.dataset.nav;
       const isBlogArticle = currentPage === 'blog-article' && target === 'blog';
-      link.classList.toggle('is-active', target === currentPage || isBlogArticle);
+      const isWatchPage = currentPage === 'watch' && target === 'work';
+      link.classList.toggle('is-active', target === currentPage || isBlogArticle || isWatchPage);
     }
 
     this.menuToggleBtn?.addEventListener('click', () => this.openDrawer());

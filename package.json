@@ -11,7 +11,8 @@
     "generate-frames": "node scripts/generate-frames.mjs",
     "generate-articles": "node scripts/generate-article-pages.mjs",
     "generate-ar-pages": "node scripts/generate-ar-pages.mjs",
-    "generate-pages": "node scripts/generate-article-pages.mjs && node scripts/generate-ar-pages.mjs",
+    "generate-videos": "node scripts/generate-video-pages.mjs",
+    "generate-pages": "node scripts/generate-article-pages.mjs && node scripts/generate-ar-pages.mjs && node scripts/generate-video-pages.mjs",
     "validate-assets": "node scripts/validate-assets.mjs",
     "index:existing": "node scripts/index-existing-pages.mjs",
     "index:articles": "node scripts/index-existing-pages.mjs --latest-articles"

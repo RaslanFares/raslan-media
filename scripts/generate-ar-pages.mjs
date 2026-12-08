@@ -173,34 +173,9 @@ const PAGE_META_AR = {
         '@type': 'CollectionPage',
         name: 'سابقة أعمال رسلان ميديا للإنتاج السينمائي',
         url: `${SITE_URL}/work.html`,
-        inLanguage: 'ar'
-      },
-      {
-        '@type': 'VideoObject',
-        name: 'إعلان Capital Link للتطوير العقاري 4K — رسلان ميديا',
-        description: 'إعلان عقاري سينمائي بدقة 4K من إخراج وتصوير وتلوين استوديو رسلان ميديا.',
-        thumbnailUrl: ['https://i.ytimg.com/vi/xdzrMQathzw/hqdefault.jpg'],
-        uploadDate: '2026-08-01',
-        embedUrl: 'https://www.youtube.com/embed/xdzrMQathzw',
-        contentUrl: 'https://www.youtube.com/watch?v=xdzrMQathzw'
-      },
-      {
-        '@type': 'VideoObject',
-        name: 'إعلان مطعم كشري هند السينمائي — رسلان ميديا',
-        description: 'إعلان تجاري سريع الإيقاع للأطعمة والمطاعم من إنتاج رسلان ميديا.',
-        thumbnailUrl: ['https://i.ytimg.com/vi/Nx7BgVZ8_BY/hqdefault.jpg'],
-        uploadDate: '2026-08-15',
-        embedUrl: 'https://www.youtube.com/embed/Nx7BgVZ8_BY',
-        contentUrl: 'https://www.youtube.com/watch?v=Nx7BgVZ8_BY'
-      },
-      {
-        '@type': 'VideoObject',
-        name: 'كواليس تصوير الإعلانات التجارية — رسلان ميديا',
-        description: 'مقطع طولي 9:16 من كواليس مواقع تصوير الإعلانات في رسلان ميديا.',
-        thumbnailUrl: ['https://i.ytimg.com/vi/GcUfFNkDR0g/hq2.jpg'],
-        uploadDate: '2026-09-01',
-        embedUrl: 'https://www.youtube.com/embed/GcUfFNkDR0g',
-        contentUrl: 'https://www.youtube.com/shorts/GcUfFNkDR0g'
+        inLanguage: 'ar',
+        isPartOf: { '@id': `${SITE_URL}/#website` },
+        about: { '@id': `${SITE_URL}/#organization` }
       },
       {
         '@type': 'BreadcrumbList',
@@ -395,6 +370,9 @@ const ATTR_REPLACEMENTS_AR = [
     'placeholder="شاركنا أهداف المشروع، المنصات المستهدفة، الجدول الزمني، وأي مراجع بصرية..."'
   ],
   ['title="Production Theater Player"', 'title="مشغّل العرض السينمائي"'],
+  ['aria-label="Play Capital Link Real Estate 4K Cinema Commercial"', 'aria-label="تشغيل إعلان Capital Link للتطوير العقاري 4K"'],
+  ['aria-label="Play Koshary Hend Cinema Commercial"', 'aria-label="تشغيل إعلان كشري هند السينمائي"'],
+  ['aria-label="Play Commercial BTS Short"', 'aria-label="تشغيل كواليس تصوير الإعلانات التجارية"'],
   ['title="Capital Link Real Estate 4K Cinema Commercial — RASLAN MEDIA"', 'title="إعلان Capital Link العقاري 4K — رسلان ميديا"'],
   ['title="Koshary Hend Cinema Commercial — RASLAN MEDIA"', 'title="إعلان كشري هند السينمائي — رسلان ميديا"'],
   ['title="Commercial BTS Short — RASLAN MEDIA"', 'title="كواليس تصوير الإعلانات — رسلان ميديا"']

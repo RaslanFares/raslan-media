@@ -210,14 +210,6 @@
             role="img"
             aria-label="Cinematic camera journey from camera awakening through studio production, color grading, and final commercial masterpiece"
           ></canvas>
-          <video
-            id="cinema-fallback-video"
-            class="cinema-fallback-video"
-            muted
-            preload="none"
-            poster="/assets/cinematic/poster.webp"
-            aria-hidden="true"
-          ></video>
 
           <div class="cinema-vignette" aria-hidden="true"></div>
 
@@ -819,17 +811,7 @@
           <span id="modal-work-badge" class="modal-badge">CLIENT PRODUCTION</span>
           <button id="modal-close-btn" type="button" class="modal-close" aria-label="Close Preview">&times;</button>
         </div>
-        <div id="modal-video-wrap" class="modal-video-wrap">
-          <iframe
-            id="modal-youtube-frame"
-            title="Production Theater Player"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            referrerpolicy="strict-origin-when-cross-origin"
-            allowfullscreen
-            hidden
-          ></iframe>
-          <video id="modal-video" controls preload="metadata" poster="/assets/cinematic/poster.webp" hidden></video>
-        </div>
+        <div id="modal-video-wrap" class="modal-video-wrap"></div>
         <div class="modal-content">
           <div>
             <h3 id="modal-work-title">Project Title</h3>
