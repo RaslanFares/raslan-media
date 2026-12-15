@@ -706,6 +706,17 @@ export class FrameSequenceEngine {
     this.usingVideoFallback = true;
     this.callbacks.onFallbackActivated?.(reason);
 
+    // Crawlers: never inject the decorative <video> (Google would report "video isn't on a watch page").
+    // Keep the poster frame and signal ready; real watch pages live under /videos/.
+    if (typeof navigator !== 'undefined' && /bot|crawl|spider|slurp|google-inspectiontool|lighthouse|headless/i.test(navigator.userAgent || '')) {
+      if (!this.readySignaled) {
+        this.readySignaled = true;
+        this.callbacks.onProgress?.(1, 1, 1);
+        this.callbacks.onReady?.();
+      }
+      return;
+    }
+
     if (!this.fallbackVideo) {
       const vid = document.createElement('video');
       vid.id = 'cinema-fallback-video';

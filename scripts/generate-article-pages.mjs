@@ -9,6 +9,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { WATCH_VIDEOS } from '../lib/seo/videos-catalog.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -264,6 +265,32 @@ function buildArticleHtml(article, allArticles, lang) {
                 </details>`
     )
     .join('');
+
+  // Link each guide to the watch pages of its real productions (gives the watch pages internal links → indexing)
+  const watchVideos = WATCH_VIDEOS.filter((v) => v.relatedServiceUrl && v.relatedServiceUrl.ar === `/pages/blog/${article.slug}.html`);
+  const watchHtml = watchVideos.length
+    ? `
+      <section class="studio-section">
+        <div class="container">
+          <p class="section-eyebrow">${lang === 'ar' ? 'شاهد أعمالاً منفذة من هذه الخدمة' : 'WATCH REAL PRODUCTIONS FROM THIS SERVICE'}</p>
+          <div class="blog-grid">${watchVideos
+            .map(
+              (v) => `
+              <a href="${route(`/videos/${v.slug}.html`)}" class="blog-card no-underline">
+                <div class="blog-card__thumb">
+                  <img src="${v.thumbnailUrl}" alt="${escapeHtml(v.shortTitle[lang])}" width="480" height="360" loading="lazy" decoding="async" />
+                </div>
+                <div class="blog-card__body">
+                  <h3 class="blog-card__title">${escapeHtml(v.shortTitle[lang])}</h3>
+                  <p class="blog-card__excerpt">${escapeHtml(v.description[lang])}</p>
+                </div>
+              </a>`
+            )
+            .join('')}
+          </div>
+        </div>
+      </section>`
+    : '';
 
   const relatedHtml = article.relatedSlugs
     .map((slug) => {
@@ -691,6 +718,7 @@ function buildArticleHtml(article, allArticles, lang) {
         </div>
       </section>
 
+      ${watchHtml}
       <div class="cinema-divider" aria-hidden="true"></div>
 
       <section class="studio-section studio-section--navy">
