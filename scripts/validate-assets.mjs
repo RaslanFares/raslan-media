@@ -98,6 +98,7 @@ function main() {
     'favicon-512.png',
     'og-cover.webp',
     'intro-lens-anim.webp',
+    'intro-lens-anim.mp4',
     'intro-lens-end.webp'
   ];
   for (const file of requiredBrand) {

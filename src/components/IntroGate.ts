@@ -73,9 +73,9 @@ function safeGetStorage(kind: 'localStorage' | 'sessionStorage'): Storage | null
 }
 
 /**
- * Displays the visitor-once white studio camera-to-logo-to-lens intro animation
- * using an optimized single-loop animated WebP (avoiding decorative `<video>` DOM
- * elements so Google Search Console never misclassifies subpages as video pages).
+ * Displays the visitor-once white studio camera-to-logo-to-lens intro animation:
+ * a small muted MP4 for visitors, and the animated WebP for search crawlers so
+ * Google Search Console never misclassifies pages as video pages.
  *
  * When finished, reveals an animated twisted calligraphic arrow positioned at the
  * upper-right corner pointing down-left into the lens alongside a crisp handwritten
@@ -120,16 +120,7 @@ export function mountIntroGate(onEntered?: () => void): IntroGateHandle {
   endImg.setAttribute('aria-hidden', 'true');
 
   const isPreviewReplay = /[?&]intro=1(?:&|$)/.test(window.location.search);
-  const animImg = document.createElement('img');
-  animImg.className = 'intro-video';
-  animImg.src = isPreviewReplay
-    ? `/assets/brand/intro-lens-anim.webp?r=${Date.now()}`
-    : '/assets/brand/intro-lens-anim.webp';
-  animImg.width = 854;
-  animImg.height = 480;
-  animImg.decoding = 'async';
-  animImg.alt = '';
-  animImg.setAttribute('aria-hidden', 'true');
+  const anim = createIntroAnimation(isPreviewReplay);
 
   const lensBtn = document.createElement('button');
   lensBtn.type = 'button';
@@ -178,7 +169,7 @@ export function mountIntroGate(onEntered?: () => void): IntroGateHandle {
     </svg>
   `;
 
-  stage.append(endImg, animImg, lensBtn, calloutBtn);
+  stage.append(endImg, anim.el, lensBtn, calloutBtn);
   gate.append(backdrop, stage);
   document.body.appendChild(gate);
 
@@ -292,14 +283,10 @@ export function mountIntroGate(onEntered?: () => void): IntroGateHandle {
 
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reducedMotion) {
+    anim.stop();
     revealInteractiveLens();
   } else {
-    animImg.addEventListener('error', revealInteractiveLens, { once: true });
-    if (animImg.complete && animImg.naturalWidth > 0) {
-      scheduleRevealFromStart();
-    } else {
-      animImg.addEventListener('load', scheduleRevealFromStart, { once: true });
-    }
+    anim.start({ onStart: scheduleRevealFromStart, onEnd: revealInteractiveLens, onError: revealInteractiveLens });
     safetyTimer = window.setTimeout(revealInteractiveLens, INTRO_SAFETY_TIMEOUT_MS);
   }
 
@@ -310,12 +297,114 @@ export function mountIntroGate(onEntered?: () => void): IntroGateHandle {
       if (safetyTimer !== null) window.clearTimeout(safetyTimer);
       if (shrinkTimer !== null) window.clearTimeout(shrinkTimer);
       if (wipeRafId !== null) window.cancelAnimationFrame(wipeRafId);
-      animImg.removeEventListener('load', scheduleRevealFromStart);
-      animImg.removeEventListener('error', revealInteractiveLens);
+      anim.stop();
       window.removeEventListener('pageshow', onPageShow);
       window.removeEventListener('keydown', onKeyDown);
       gate.remove();
       document.documentElement.classList.remove('intro-pending', 'intro-revealing');
+    }
+  };
+}
+
+interface IntroAnimationCallbacks {
+  onStart: () => void;
+  onEnd: () => void;
+  onError: () => void;
+}
+
+interface IntroAnimation {
+  el: HTMLElement;
+  start: (callbacks: IntroAnimationCallbacks) => void;
+  stop: () => void;
+}
+
+/**
+ * Search crawlers only. Lighthouse/PageSpeed deliberately get the same video real
+ * visitors get, so lab scores reflect what users actually download.
+ */
+const SEARCH_CRAWLER_UA = /bot|crawl|spider|slurp|google-inspectiontool|mediapartners|bingpreview|facebookexternalhit/i;
+
+function isSearchCrawler(): boolean {
+  return typeof navigator !== 'undefined' && SEARCH_CRAWLER_UA.test(navigator.userAgent || '');
+}
+
+/**
+ * Visitors get a 250 KB muted H.264 clip; crawlers get the 1.4 MB animated WebP so
+ * search engines never see a decorative <video> ("video isn't on a watch page").
+ */
+function createIntroAnimation(isPreviewReplay: boolean): IntroAnimation {
+  const bust = isPreviewReplay ? `?r=${Date.now()}` : '';
+
+  if (isSearchCrawler()) {
+    const img = document.createElement('img');
+    img.className = 'intro-video';
+    img.src = `/assets/brand/intro-lens-anim.webp${bust}`;
+    img.width = 854;
+    img.height = 480;
+    img.decoding = 'async';
+    img.alt = '';
+    img.setAttribute('aria-hidden', 'true');
+    let cbs: IntroAnimationCallbacks | null = null;
+    const onLoad = () => cbs?.onStart();
+    const onError = () => cbs?.onError();
+    return {
+      el: img,
+      start: (callbacks) => {
+        cbs = callbacks;
+        img.addEventListener('error', onError, { once: true });
+        if (img.complete && img.naturalWidth > 0) callbacks.onStart();
+        else img.addEventListener('load', onLoad, { once: true });
+      },
+      stop: () => {
+        cbs = null;
+        img.removeEventListener('load', onLoad);
+        img.removeEventListener('error', onError);
+      }
+    };
+  }
+
+  const video = document.createElement('video');
+  video.className = 'intro-video';
+  video.width = 854;
+  video.height = 480;
+  video.muted = true;
+  video.defaultMuted = true;
+  video.playsInline = true;
+  video.preload = 'auto';
+  video.disablePictureInPicture = true;
+  video.setAttribute('muted', '');
+  video.setAttribute('playsinline', '');
+  video.setAttribute('disableremoteplayback', '');
+  video.setAttribute('aria-hidden', 'true');
+  video.tabIndex = -1;
+  video.src = `/assets/brand/intro-lens-anim.mp4${bust}`;
+
+  let cbs: IntroAnimationCallbacks | null = null;
+  const onPlaying = () => cbs?.onStart();
+  const onEnded = () => cbs?.onEnd();
+  const onError = () => cbs?.onError();
+
+  return {
+    el: video,
+    start: (callbacks) => {
+      cbs = callbacks;
+      video.addEventListener('playing', onPlaying, { once: true });
+      video.addEventListener('ended', onEnded, { once: true });
+      video.addEventListener('error', onError, { once: true });
+      // Autoplay can be refused (e.g. iOS Low Power Mode): go straight to the lens.
+      const played = video.play();
+      if (played) played.catch(onError);
+    },
+    stop: () => {
+      cbs = null;
+      video.removeEventListener('playing', onPlaying);
+      video.removeEventListener('ended', onEnded);
+      video.removeEventListener('error', onError);
+      try {
+        video.pause();
+      } catch {
+        // Ignore
+      }
     }
   };
 }
