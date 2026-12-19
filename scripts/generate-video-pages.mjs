@@ -192,7 +192,7 @@ function renderWatchPage(video, lang) {
     <header id="site-header" class="site-header is-scrolled">
       <div class="container header-inner">
         <a href="${route('/')}" class="brand-link" aria-label="${escapeHtml(brandName)}">
-          <img src="/assets/brand/logo-mark.webp" alt="${escapeHtml(brandName)}" class="brand-mark" width="512" height="337" />
+          <img src="/assets/brand/logo-mark-160.webp" alt="${escapeHtml(brandName)}" class="brand-mark" width="160" height="105" />
           <span class="brand-wordmark">
             <span class="brand-title" data-i18n="brand.name">${escapeHtml(brandName)}</span>
             <span class="brand-sub" data-i18n="brand.tagline">${escapeHtml(brandTagline)}</span>

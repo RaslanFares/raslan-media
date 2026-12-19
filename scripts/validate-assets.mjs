@@ -90,6 +90,7 @@ function main() {
 
   const requiredBrand = [
     'logo-mark.webp',
+    'logo-mark-160.webp',
     'logo-full-dark.webp',
     'logo-full-light.webp',
     'favicon-32.png',
